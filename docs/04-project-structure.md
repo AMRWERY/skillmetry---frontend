@@ -25,11 +25,11 @@ frontend/
 │   │   ├── staff/
 │   │   └── trainee/
 │   ├── plugins/
+│   ├── i18n/locales/             # en.json, ar.json
 │   └── stores/                       # Pinia: UI/session state only
 ├── features/                         # Feature-owned UI, types, composables
 │   ├── dashboard/  trainees/  assessments/  question-bank/  evaluations/
 │   └── tracks/  roadmaps/  assignments/  reports/
-│   ├── i18n/locales/                   # en.json, ar.json
 ├── public/                           # favicon, robots.txt, svg logos
 ├── docs/
 ├── nuxt.config.ts
