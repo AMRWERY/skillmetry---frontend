@@ -23,6 +23,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    restructureDir: "app/i18n",
     defaultLocale: "en",
     strategy: "prefix",
     locales: [
