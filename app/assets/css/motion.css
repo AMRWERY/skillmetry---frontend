@@ -1,0 +1,63 @@
+/* Skillmetry motion utilities. Prefer transform/opacity; avoid animating layout. */
+:root {
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 320ms;
+  --motion-enter: 420ms;
+  --ease-standard: cubic-bezier(.2, .8, .2, 1);
+  --ease-emphasis: cubic-bezier(.16, 1, .3, 1);
+  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+}
+
+.motion-color {
+  transition: color var(--motion-base) var(--ease-standard),
+              background-color var(--motion-base) var(--ease-standard),
+              border-color var(--motion-base) var(--ease-standard),
+              box-shadow var(--motion-base) var(--ease-standard);
+}
+
+.motion-interactive {
+  transition: transform var(--motion-fast) var(--ease-standard),
+              color var(--motion-base) var(--ease-standard),
+              background-color var(--motion-base) var(--ease-standard),
+              border-color var(--motion-base) var(--ease-standard),
+              box-shadow var(--motion-base) var(--ease-standard);
+}
+.motion-interactive:hover { transform: translateY(-2px); }
+.motion-interactive:active { transform: translateY(0) scale(.985); }
+
+.motion-page-enter { animation: sm-page-enter var(--motion-enter) var(--ease-emphasis) both; }
+.motion-fade-in { animation: sm-fade-in var(--motion-base) var(--ease-standard) both; }
+.motion-slide-up { animation: sm-slide-up var(--motion-slow) var(--ease-emphasis) both; }
+.motion-progress { transform-origin: left center; animation: sm-progress-in 760ms var(--ease-emphasis) both; }
+.motion-pulse-soft { animation: sm-pulse-soft 2.8s ease-in-out infinite; }
+
+@keyframes sm-page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sm-slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sm-progress-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes sm-pulse-soft {
+  0%, 100% { opacity: .72; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
