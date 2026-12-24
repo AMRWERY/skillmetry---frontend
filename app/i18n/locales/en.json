@@ -2,5 +2,234 @@
   "app": {
     "name": "Skillmetry",
     "tagline": "Measure. Map. Grow."
+  },
+  "shell": {
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar",
+    "mainNav": "Main navigation",
+    "rubric": "Vue 3.5 / Nuxt 3.14 Rubric",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "breadcrumb": "Breadcrumb",
+    "search": "Search trainees, skills, or repos…",
+    "switchLanguage": "Switch to Arabic",
+    "switchTheme": "Switch theme",
+    "notifications": "Notifications"
+  },
+  "nav": {
+    "overview": "Overview",
+    "staffDashboard": "Staff Dashboard",
+    "trainees": "Trainees",
+    "questionBank": "Question Bank",
+    "assessmentBuilder": "Assessment Builder",
+    "reviewQueue": "Review Queue",
+    "skills": "Skills & Tracks",
+    "roadmaps": "Roadmaps",
+    "reports": "Reports",
+    "users": "Users",
+    "auditLog": "Audit Log",
+    "settings": "Settings",
+    "groups": {
+      "assessments": "Assessments",
+      "growth": "Growth",
+      "administration": "Administration"
+    }
+  },
+  "common": {
+    "notBuilt": "This screen is not built yet.",
+    "stage": "Stage {n}",
+    "notAssessed": "Not assessed",
+    "noData": "No data yet",
+    "loading": "Loading",
+    "prev": "Prev",
+    "next": "Next"
+  },
+  "bands": {
+    "beginner": "Beginner",
+    "basic": "Basic",
+    "juniorReady": "Junior-ready",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "status": {
+    "awaitingApproval": "Awaiting Approval",
+    "approved": "Approved",
+    "needsCalibration": "Needs Calibration",
+    "pendingBaseline": "Pending baseline diagnostic",
+    "awaitingReview": "Awaiting Review",
+    "calibration": "Calibration",
+    "priority": {
+      "high": "High",
+      "normal": "Normal"
+    }
+  },
+  "dashboard": {
+    "title": "Staff Dashboard",
+    "subtitle": "Cohort operations, pending evaluator reviews, and Vue.js / Nuxt.js skill-gap telemetry.",
+    "filters": {
+      "cohort": "Cohort",
+      "allCohorts": "All Cohorts (Q4 2026)",
+      "range": "Date range",
+      "lastDays": "Last {n} days",
+      "preview": "Preview state"
+    },
+    "states": {
+      "populated": "Populated",
+      "loading": "Loading",
+      "empty": "No Data"
+    },
+    "stats": {
+      "activeTrainees": {
+        "label": "Active Trainees",
+        "note": "+4 this month",
+        "description": "32 Nuxt.js track · 16 Vue Core"
+      },
+      "inProgress": {
+        "label": "Assessments In Progress",
+        "note": "11 practical",
+        "description": "8 theoretical quizzes active"
+      },
+      "waiting": {
+        "label": "Reviews Waiting",
+        "note": "4 high priority",
+        "description": "Median wait time 6.4 hours"
+      },
+      "onTrack": {
+        "label": "Roadmaps On Track",
+        "note": "39 / 48 trainees",
+        "description": "9 require stage calibration"
+      }
+    },
+    "progress": {
+      "title": "Trainee Progress Overview",
+      "subtitle": "Evidence-verified stage completion across the Vue.js / Nuxt.js roadmap",
+      "notAssessed": "{n} Not assessed",
+      "areas": {
+        "foundations": "Foundations",
+        "vueCore": "Vue 3 Core",
+        "pinia": "Pinia & State",
+        "nuxtSsr": "Nuxt 3 SSR"
+      }
+    },
+    "queue": {
+      "title": "Pending-Review Queue",
+      "subtitle": "Submissions requiring evaluator sign-off",
+      "viewAll": "View all ({n})",
+      "showing": "Showing top {n} of {total}",
+      "open": "Open Review Queue",
+      "empty": "Nothing is waiting for review.",
+      "kind": {
+        "practical": "Practical",
+        "theory": "Theory"
+      }
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "subtitle": "Latest evaluator approvals and trainee submissions",
+      "live": "Live log",
+      "empty": "No activity yet.",
+      "approved": {
+        "title": "{actor} approved Stage 2 · {stage} for {trainee}",
+        "detail": "Evidence: 4/5 verified artifacts · Score {score}%"
+      },
+      "submitted": {
+        "title": "{trainee} submitted {task}",
+        "detail": "18/18 Vitest specs passing · Queued for evaluator review"
+      },
+      "calibration": {
+        "title": "System recommended Stage 1 calibration for {trainee}",
+        "detail": "Async watcher lab scored {score}% · Requires evaluator sign-off"
+      },
+      "enrolled": {
+        "title": "{trainee} enrolled in Cohort Q4-B Baseline Diagnostic",
+        "detail": "Status: Not assessed · 0/5 artifacts"
+      }
+    },
+    "gaps": {
+      "title": "Skill-Gap Distribution",
+      "subtitle": "Trainees below 65% threshold or marked Not assessed",
+      "inspect": "Inspect skills",
+      "count": "{n} trainees ({percent}%)",
+      "breakdown": "{below} below 65% · {missing} Not assessed",
+      "empty": "No skill gaps to show yet."
+    }
+  },
+  "cohort": {
+    "name": "Cohort {id}",
+    "title": "Cohort Evaluation Overview",
+    "subtitle": "Evidence-based assessment progress across theoretical tests, practical Vue.js/Nuxt.js repositories, and stage approvals.",
+    "newAssessment": "New Assessment",
+    "tracks": {
+      "label": "Track",
+      "all": "All Tracks",
+      "vue": "Vue.js Core",
+      "nuxt": "Nuxt.js SSR"
+    },
+    "trackShort": {
+      "vue": "Vue Track",
+      "nuxt": "Nuxt Track"
+    },
+    "stats": {
+      "readiness": {
+        "label": "Cohort Readiness",
+        "note": "+6.2% vs Q3",
+        "description": "42 of 48 trainees hold ≥3 verified practical artifacts."
+      },
+      "pending": {
+        "label": "Pending Review Queue",
+        "note": "SLA < 24h",
+        "description": "6 Nuxt coding repos and 8 theory responses queued."
+      },
+      "approvals": {
+        "label": "Approvals Required",
+        "note": "Needs sign-off",
+        "description": "Stage recommendations waiting for evaluator confirmation."
+      },
+      "gaps": {
+        "label": "Unassessed Skill Gaps",
+        "note": "Not assessed",
+        "description": "Distinct from 0% scores; missing Nuxt SSR lab evidence."
+      }
+    },
+    "matrix": {
+      "title": "Trainee Skill & Evidence Matrix",
+      "subtitle": "Every score links to verified theoretical and practical artifacts.",
+      "filter": "Filter trainees",
+      "filters": {
+        "all": "All ({n})",
+        "awaitingApproval": "Awaiting Approval",
+        "notAssessed": "Not Assessed"
+      },
+      "columns": {
+        "trainee": "Trainee",
+        "score": "Primary Skill & Score",
+        "coverage": "Evidence Coverage",
+        "stage": "Recommended Stage",
+        "action": "Action"
+      },
+      "artifacts": "{verified}/{expected} artifacts",
+      "actions": {
+        "review": "Review",
+        "inspect": "Inspect",
+        "assignLab": "Assign Lab"
+      },
+      "empty": "No trainees match these filters.",
+      "showing": "Showing {n} of {total} trainees",
+      "pagination": "Pagination"
+    },
+    "recommendation": {
+      "title": "Nuxt.js SSR & Routing",
+      "for": "Recommended for {name}",
+      "why": "Why this stage was suggested",
+      "reason": "Composition API practical scored 88% (4/4 artifacts) and Pinia store architecture scored 82%, while SSR hydration theory is 64%. Evaluator sign-off is required before unlocking Stage 3.",
+      "inspect": "Inspect Evidence",
+      "approve": "Approve Stage",
+      "approvedDemo": "Approved in this demo only; nothing is saved."
+    },
+    "coverage": {
+      "title": "Vue.js / Nuxt.js Skill Coverage",
+      "subtitle": "Cohort average across verified rubrics",
+      "assessed": "{n}/{total} assessed, {missing} not assessed"
+    }
   }
 }

@@ -64,14 +64,12 @@ export default defineNuxtConfig({
   },
   components: [
     {
-      path: "components",
-      // path: resolve(layerDir, "components"),
+      path: "~/components",
       pathPrefix: false,
     },
   ],
   css: [
     "~/assets/css/tailwind.css",
-    "~/assets/css/design-tokens.css",
     "~/assets/css/motion.css",
   ],
   app: {
@@ -90,7 +88,5 @@ export default defineNuxtConfig({
         },
       ],
     },
-    pageTransition: { name: "page", mode: "out-in" },
-    layoutTransition: { name: "layout", mode: "out-in" },
   },
 });

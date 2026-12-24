@@ -14,7 +14,7 @@ frontend/
 │   │       ├── design-tokens.css     # Theme variables (dark/light)
 │   │       └── motion.css            # Motion utilities
 │   ├── components/
-│   │   ├── ui/                       # Buttons, inputs, dialogs, badges
+│   │   ├── shared/                   # VButton, VBadge: reusable inputs, dialogs, badges
 │   │   ├── layout/                   # Sidebar, topbar, breadcrumbs
 │   │   └── feedback/                 # Empty states, errors, skeletons
 │   ├── composables/
@@ -26,40 +26,38 @@ frontend/
 │   │   └── trainee/
 │   ├── plugins/
 │   ├── i18n/locales/             # en.json, ar.json
+│   ├── types/                    # App-wide interfaces and types
 │   └── stores/                       # Pinia: UI/session state only
-├── features/                         # Feature-owned UI, types, composables
-│   ├── dashboard/  trainees/  assessments/  question-bank/  evaluations/
-│   └── tracks/  roadmaps/  assignments/  reports/
 ├── public/                           # favicon, robots.txt, svg logos
 ├── docs/
 ├── nuxt.config.ts
 └── package.json
 ```
 
-`features/` sits outside Nuxt's `app/` folder; add an alias/`components` dir entry in `nuxt.config.ts` when the first feature lands.
+## 2. Where feature code goes
 
-## 2. Feature folder conventions
-
-Example `features/trainees/`:
+There is no separate `features/` folder. Group by feature inside the Nuxt folders:
 
 ```text
-trainees/
-├── api/          trainees.api.ts        # typed calls to /api/v1/trainees
-├── components/   TraineeCard.vue, TraineeFilters.vue, TraineeForm.vue, TraineeStatusBadge.vue
-├── composables/  useTrainees.ts, useTraineeFilters.ts
-├── schemas/      trainee.schema.ts      # VeeValidate/Zod form schemas
-├── types/        trainee.types.ts       # API DTO types used by this feature
-└── utils/        trainee-labels.ts
+app/
+├── components/<feature>/   # trainee-card.vue, trainee-filters.vue
+├── composables/            # useTrainees.ts
+├── mocks/                  # <feature>.mock.ts, until the API exists
+├── plugins/                # app start-up hooks
+├── stores/                 # Pinia: shared UI state
+├── types/                  # <feature>.ts
+└── utils/                  # pure helpers
 ```
 
-Keep page files thin: route metadata, layout selection, and feature composition. Business logic belongs in composables and API modules, not in page templates. The API is the security boundary; route middleware is navigation UX only.
+Keep page files thin: route metadata, layout selection, and feature composition. Business logic belongs in composables and stores, not in page templates. The API is the security boundary; route middleware is navigation UX only.
 
 ## 3. Naming rules
 
-- Vue components: PascalCase (`SkillScoreCard.vue`).
+- Shared components live in `app/components/shared/`, PascalCase with a `V` prefix (`VButton.vue`).
+- Every other component uses a kebab-case file name (`test-component.vue`).
 - Composables: `useX` (`useAssessmentAttempt.ts`).
 - API files: `<feature>.api.ts`.
-- Types/interfaces: descriptive nouns; no `I` prefix.
+- Types/interfaces: descriptive nouns; no `I` prefix. Never declare them inside components, composables or utils: put them in `app/types/`.
 - Use logical CSS utilities (`ms-*`, `ps-*`, `text-start`) so EN/AR RTL needs no duplicated styles.
 - Use explicit domain terms: `assessment_attempt`, `skill_evaluation`, `roadmap_item`.
 
@@ -73,4 +71,4 @@ Never put secrets or answer keys in the frontend. Do not commit real `.env` file
 
 ## 5. Shared contracts
 
-Request/response types are not shared through a package any more. Mirror the backend DTOs in each feature's `types/` folder, or generate them from the backend contracts later.
+Request/response types are not shared through a package any more. Mirror the backend DTOs in `app/types/`, or generate them from the backend contracts later.

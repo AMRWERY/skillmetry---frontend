@@ -20,6 +20,9 @@
   --sm-warning: #F5BE55;
   --sm-danger: #FF7185;
   --sm-info: #55B8F2;
+  --sm-on-primary: #0A0D18;
+  --sm-primary-soft: color-mix(in srgb, #9488FF 18%, transparent);
+  --sm-on-primary-soft: #E5E2FF;
   --sm-brand-50: #F2F1FF;
   --sm-brand-100: #E5E2FF;
   --sm-brand-300: #B6AEFF;
@@ -55,6 +58,9 @@
   --sm-primary: #6253E8;
   --sm-primary-hover: #5142D4;
   --sm-focus: #7667F7;
+  --sm-on-primary: #FFFFFF;
+  --sm-primary-soft: #E5E2FF;
+  --sm-on-primary-soft: #1D1466;
   --sm-success: #138A60;
   --sm-warning: #A96A08;
   --sm-danger: #D13F58;
@@ -74,14 +80,38 @@
   --color-content-secondary: var(--sm-text-secondary);
   --color-content-muted: var(--sm-text-muted);
   --color-primary: var(--sm-primary);
+  --color-primary-hover: var(--sm-primary-hover);
+  --color-on-primary: var(--sm-on-primary);
+  --color-primary-soft: var(--sm-primary-soft);
+  --color-on-primary-soft: var(--sm-on-primary-soft);
   --color-success: var(--sm-success);
   --color-warning: var(--sm-warning);
   --color-danger: var(--sm-danger);
   --color-info: var(--sm-info);
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat", "Alexandria", ui-sans-serif, system-ui, sans-serif;
 }
 
 html { background: var(--sm-canvas); color: var(--sm-text); }
-body { font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif; }
+body { font-family: "Montserrat", "Alexandria", ui-sans-serif, system-ui, sans-serif; }
 :focus-visible { outline: 2px solid var(--sm-focus); outline-offset: 3px; }
 ::selection { background: color-mix(in srgb, var(--sm-primary) 35%, transparent); }
+
+/* Themed scrollbars for the page and every scrollable area (scrollbar-color is inherited). */
+:root {
+  --sm-scrollbar-thumb: color-mix(in srgb, var(--sm-primary) 55%, var(--sm-canvas));
+  --sm-scrollbar-track: var(--sm-canvas);
+  scrollbar-color: var(--sm-scrollbar-thumb) var(--sm-scrollbar-track);
+}
+* { scrollbar-width: thin; }
+html { scrollbar-width: auto; }
+
+/* Older Safari has no scrollbar-color. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--sm-scrollbar-track); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--sm-scrollbar-thumb);
+    border: 2px solid var(--sm-scrollbar-track);
+    border-radius: 999px;
+  }
+}

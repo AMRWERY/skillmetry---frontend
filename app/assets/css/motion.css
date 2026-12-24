@@ -30,6 +30,7 @@
 .motion-fade-in { animation: sm-fade-in var(--motion-base) var(--ease-standard) both; }
 .motion-slide-up { animation: sm-slide-up var(--motion-slow) var(--ease-emphasis) both; }
 .motion-progress { transform-origin: left center; animation: sm-progress-in 760ms var(--ease-emphasis) both; }
+[dir="rtl"] .motion-progress { transform-origin: right center; }
 .motion-pulse-soft { animation: sm-pulse-soft 2.8s ease-in-out infinite; }
 
 @keyframes sm-page-enter {
@@ -61,3 +62,36 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* Page-wide theme and language changes, driven by app/utils/view-transition.ts. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Theme: the new look grows out of the click point. */
+html[data-vt="theme"]::view-transition-old(root) { z-index: 1; }
+html[data-vt="theme"]::view-transition-new(root) { z-index: 2; }
+/* Language: the old page fades and blurs away, the new one settles in. */
+html[data-vt="locale"]::view-transition-old(root) { animation: sm-vt-out .3s ease both; }
+html[data-vt="locale"]::view-transition-new(root) { animation: sm-vt-in .45s ease .1s both; }
+@keyframes sm-vt-out {
+  to { opacity: 0; filter: blur(8px); transform: scale(.985); }
+}
+@keyframes sm-vt-in {
+  from { opacity: 0; filter: blur(8px); transform: scale(1.015); }
+}
+
+/* Mobile sidebar drawer: the panel slides in from the inline-start edge over a fading backdrop. */
+.sm-drawer-enter-active,
+.sm-drawer-leave-active { transition: visibility var(--motion-slow); }
+.sm-drawer-panel,
+.sm-drawer-backdrop {
+  transition: transform var(--motion-slow) var(--ease-emphasis), opacity var(--motion-slow) var(--ease-standard);
+}
+.sm-drawer-enter-from .sm-drawer-backdrop,
+.sm-drawer-leave-to .sm-drawer-backdrop { opacity: 0; }
+.sm-drawer-enter-from .sm-drawer-panel,
+.sm-drawer-leave-to .sm-drawer-panel { transform: translateX(-100%); }
+[dir="rtl"] .sm-drawer-enter-from .sm-drawer-panel,
+[dir="rtl"] .sm-drawer-leave-to .sm-drawer-panel { transform: translateX(100%); }

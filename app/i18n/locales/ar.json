@@ -2,5 +2,234 @@
   "app": {
     "name": "Skillmetry",
     "tagline": "قِس. خطِّط. انمُ."
+  },
+  "shell": {
+    "expand": "توسيع الشريط الجانبي",
+    "collapse": "طي الشريط الجانبي",
+    "mainNav": "التنقل الرئيسي",
+    "rubric": "معايير Vue 3.5 / Nuxt 3.14",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "breadcrumb": "مسار التنقل",
+    "search": "ابحث عن متدربين أو مهارات أو مستودعات…",
+    "switchLanguage": "التبديل إلى الإنجليزية",
+    "switchTheme": "تبديل المظهر",
+    "notifications": "الإشعارات"
+  },
+  "nav": {
+    "overview": "نظرة عامة",
+    "staffDashboard": "لوحة فريق التدريب",
+    "trainees": "المتدربون",
+    "questionBank": "بنك الأسئلة",
+    "assessmentBuilder": "منشئ التقييمات",
+    "reviewQueue": "قائمة المراجعة",
+    "skills": "المهارات والمسارات",
+    "roadmaps": "خرائط التعلم",
+    "reports": "التقارير",
+    "users": "المستخدمون",
+    "auditLog": "سجل التدقيق",
+    "settings": "الإعدادات",
+    "groups": {
+      "assessments": "التقييمات",
+      "growth": "التطوير",
+      "administration": "الإدارة"
+    }
+  },
+  "common": {
+    "notBuilt": "هذه الشاشة لم تُبنَ بعد.",
+    "stage": "المرحلة {n}",
+    "notAssessed": "لم يُقيَّم",
+    "noData": "لا توجد بيانات بعد",
+    "loading": "جارٍ التحميل",
+    "prev": "السابق",
+    "next": "التالي"
+  },
+  "bands": {
+    "beginner": "مبتدئ",
+    "basic": "أساسي",
+    "juniorReady": "جاهز للعمل المبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم"
+  },
+  "status": {
+    "awaitingApproval": "بانتظار الاعتماد",
+    "approved": "معتمد",
+    "needsCalibration": "يحتاج إلى معايرة",
+    "pendingBaseline": "بانتظار التقييم التشخيصي الأولي",
+    "awaitingReview": "بانتظار المراجعة",
+    "calibration": "معايرة",
+    "priority": {
+      "high": "عالية",
+      "normal": "عادية"
+    }
+  },
+  "dashboard": {
+    "title": "لوحة فريق التدريب",
+    "subtitle": "عمليات الدفعات ومراجعات المقيّمين المعلقة وفجوات مهارات Vue.js و Nuxt.js.",
+    "filters": {
+      "cohort": "الدفعة",
+      "allCohorts": "كل الدفعات (الربع الرابع 2026)",
+      "range": "الفترة الزمنية",
+      "lastDays": "آخر {n} يومًا",
+      "preview": "معاينة الحالة"
+    },
+    "states": {
+      "populated": "ببيانات",
+      "loading": "تحميل",
+      "empty": "بلا بيانات"
+    },
+    "stats": {
+      "activeTrainees": {
+        "label": "المتدربون النشطون",
+        "note": "+4 هذا الشهر",
+        "description": "32 في مسار Nuxt.js · 16 في Vue Core"
+      },
+      "inProgress": {
+        "label": "تقييمات قيد التنفيذ",
+        "note": "11 عمليًا",
+        "description": "8 اختبارات نظرية نشطة"
+      },
+      "waiting": {
+        "label": "مراجعات منتظرة",
+        "note": "4 ذات أولوية عالية",
+        "description": "متوسط الانتظار 6.4 ساعة"
+      },
+      "onTrack": {
+        "label": "خرائط التعلم في مسارها",
+        "note": "39 من 48 متدربًا",
+        "description": "9 تحتاج إلى معايرة المرحلة"
+      }
+    },
+    "progress": {
+      "title": "تقدم المتدربين",
+      "subtitle": "إتمام المراحل الموثّق بالأدلة في خريطة Vue.js و Nuxt.js",
+      "notAssessed": "{n} لم يُقيَّموا",
+      "areas": {
+        "foundations": "الأساسيات",
+        "vueCore": "أساسيات Vue 3",
+        "pinia": "Pinia وإدارة الحالة",
+        "nuxtSsr": "Nuxt 3 SSR"
+      }
+    },
+    "queue": {
+      "title": "المراجعات المعلقة",
+      "subtitle": "تسليمات تحتاج إلى اعتماد المقيّم",
+      "viewAll": "عرض الكل ({n})",
+      "showing": "عرض أول {n} من {total}",
+      "open": "فتح قائمة المراجعة",
+      "empty": "لا يوجد ما ينتظر المراجعة.",
+      "kind": {
+        "practical": "عملي",
+        "theory": "نظري"
+      }
+    },
+    "activity": {
+      "title": "آخر الأنشطة",
+      "subtitle": "أحدث اعتمادات المقيّمين وتسليمات المتدربين",
+      "live": "سجل مباشر",
+      "empty": "لا يوجد نشاط بعد.",
+      "approved": {
+        "title": "اعتمد {actor} المرحلة 2 · {stage} للمتدرب {trainee}",
+        "detail": "الأدلة: 4 من 5 موثقة · الدرجة {score}%"
+      },
+      "submitted": {
+        "title": "تسليم من {trainee}: {task}",
+        "detail": "نجاح 18 من 18 اختبار Vitest · في قائمة مراجعة المقيّم"
+      },
+      "calibration": {
+        "title": "أوصى النظام بمعايرة المرحلة 1 للمتدرب {trainee}",
+        "detail": "درجة معمل المراقِبات غير المتزامنة {score}% · يتطلب اعتماد المقيّم"
+      },
+      "enrolled": {
+        "title": "انضمام {trainee} إلى التقييم التشخيصي للدفعة Q4-B",
+        "detail": "الحالة: لم يُقيَّم · 0 من 5 أدلة"
+      }
+    },
+    "gaps": {
+      "title": "توزيع فجوات المهارات",
+      "subtitle": "المتدربون دون حد 65% أو غير المقيَّمين",
+      "inspect": "استعراض المهارات",
+      "count": "المتدربون: {n} ({percent}%)",
+      "breakdown": "{below} دون 65% · {missing} لم يُقيَّموا",
+      "empty": "لا توجد فجوات مهارات لعرضها بعد."
+    }
+  },
+  "cohort": {
+    "name": "الدفعة {id}",
+    "title": "نظرة عامة على تقييم الدفعة",
+    "subtitle": "تقدم التقييم المبني على الأدلة في الاختبارات النظرية ومستودعات Vue.js و Nuxt.js العملية واعتمادات المراحل.",
+    "newAssessment": "تقييم جديد",
+    "tracks": {
+      "label": "المسار",
+      "all": "كل المسارات",
+      "vue": "Vue.js Core",
+      "nuxt": "Nuxt.js SSR"
+    },
+    "trackShort": {
+      "vue": "مسار Vue",
+      "nuxt": "مسار Nuxt"
+    },
+    "stats": {
+      "readiness": {
+        "label": "جاهزية الدفعة",
+        "note": "+6.2% مقارنة بالربع الثالث",
+        "description": "لدى 42 من 48 متدربًا 3 أدلة عملية موثقة على الأقل."
+      },
+      "pending": {
+        "label": "قائمة المراجعة المعلقة",
+        "note": "المهلة أقل من 24 ساعة",
+        "description": "6 مستودعات Nuxt و 8 إجابات نظرية في الانتظار."
+      },
+      "approvals": {
+        "label": "اعتمادات مطلوبة",
+        "note": "تحتاج إلى اعتماد",
+        "description": "توصيات مراحل بانتظار تأكيد المقيّم."
+      },
+      "gaps": {
+        "label": "مهارات غير مقيَّمة",
+        "note": "لم تُقيَّم",
+        "description": "تختلف عن درجة 0%؛ أدلة معمل Nuxt SSR مفقودة."
+      }
+    },
+    "matrix": {
+      "title": "مصفوفة مهارات المتدربين وأدلتهم",
+      "subtitle": "كل درجة مرتبطة بأدلة نظرية وعملية موثقة.",
+      "filter": "تصفية المتدربين",
+      "filters": {
+        "all": "الكل ({n})",
+        "awaitingApproval": "بانتظار الاعتماد",
+        "notAssessed": "لم يُقيَّم"
+      },
+      "columns": {
+        "trainee": "المتدرب",
+        "score": "المهارة الأساسية والدرجة",
+        "coverage": "تغطية الأدلة",
+        "stage": "المرحلة الموصى بها",
+        "action": "الإجراء"
+      },
+      "artifacts": "الأدلة: {verified}/{expected}",
+      "actions": {
+        "review": "مراجعة",
+        "inspect": "فحص",
+        "assignLab": "إسناد معمل"
+      },
+      "empty": "لا يوجد متدربون يطابقون التصفية.",
+      "showing": "عرض {n} من {total} متدربًا",
+      "pagination": "ترقيم الصفحات"
+    },
+    "recommendation": {
+      "title": "Nuxt.js SSR والتوجيه",
+      "for": "موصى به للمتدرب {name}",
+      "why": "سبب اقتراح هذه المرحلة",
+      "reason": "درجة Composition API العملية 88% (4 من 4 أدلة)، ومعمارية مخازن Pinia 82%، بينما نظرية SSR hydration 64%. يلزم اعتماد المقيّم قبل فتح المرحلة 3.",
+      "inspect": "فحص الأدلة",
+      "approve": "اعتماد المرحلة",
+      "approvedDemo": "اعتُمد في هذه النسخة التجريبية فقط ولم يُحفظ شيء."
+    },
+    "coverage": {
+      "title": "تغطية مهارات Vue.js و Nuxt.js",
+      "subtitle": "متوسط الدفعة وفق المعايير الموثقة",
+      "assessed": "قُيِّم {n}/{total}، ولم يُقيَّم {missing}"
+    }
   }
 }
