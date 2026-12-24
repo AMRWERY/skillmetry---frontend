@@ -80,19 +80,6 @@
     </button>
     <button
       type="button"
-      :class="iconButton"
-      class="relative"
-      :aria-label="t('shell.notifications')"
-      @click="notBuilt"
-    >
-      <Icon name="material-symbols:notifications-outline" class="size-5" />
-      <span
-        class="absolute end-1.5 top-1.5 size-2 rounded-full bg-primary"
-        aria-hidden="true"
-      />
-    </button>
-    <button
-      type="button"
       class="sm-btn sm-btn-secondary rounded-full ps-1"
       @click="notBuilt"
     >
@@ -110,18 +97,20 @@
 </template>
 
 <script lang="ts" setup>
-defineEmits<{ openMenu: [] }>();
-
 const route = useRoute();
 const { t, locale, setLocale } = useI18n();
 const ui = useUiStore();
 const { theme } = storeToRefs(ui);
 const { notBuilt } = useToastStore();
 
+defineEmits<{ openMenu: [] }>();
+
 const crumbs = computed(() =>
   (route.meta.crumbs ?? []).map((key) => t(key, route.params)),
 );
+
 const otherLocale = computed(() => (locale.value === "en" ? "ar" : "en"));
+
 const switchLanguage = () =>
   withViewTransition(async () => {
     await setLocale(otherLocale.value);

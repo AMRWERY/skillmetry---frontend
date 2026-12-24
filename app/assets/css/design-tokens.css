@@ -89,6 +89,7 @@
   --color-danger: var(--sm-danger);
   --color-info: var(--sm-info);
   --font-sans: "Montserrat", "Alexandria", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Alexandria", monospace;
 }
 
 html { background: var(--sm-canvas); color: var(--sm-text); }

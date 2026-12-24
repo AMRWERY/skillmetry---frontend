@@ -120,7 +120,7 @@ const groups: NavGroup[] = [
   {
     items: [
       { key: "overview", icon: "dashboard-outline", to: "/staff" },
-      { key: "trainees", icon: "group-outline" },
+      { key: "trainees", icon: "group-outline", to: "/staff/trainees" },
     ],
   },
   {
@@ -149,9 +149,13 @@ const groups: NavGroup[] = [
   },
 ];
 
-// The cohort pages sit under Overview, so it stays highlighted on them.
-const isActive = (item: NavItem) =>
-  item.to !== undefined && route.path.includes(item.to);
+// Cohort pages sit under Overview, so it stays highlighted on them.
+const isActive = (item: NavItem) => {
+  if (!item.to) return false;
+  const path = route.path.replace(/^\/(en|ar)/, "");
+  if (item.to === "/staff") return path === "/staff" || path.startsWith("/staff/cohorts");
+  return path.startsWith(item.to);
+};
 
 const fadeClass = computed(() => [
   "transition-opacity duration-(--motion-base) ease-(--ease-standard)",

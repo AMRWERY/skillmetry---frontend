@@ -56,6 +56,7 @@ Keep page files thin: route metadata, layout selection, and feature composition.
 - Shared components live in `app/components/shared/`, PascalCase with a `V` prefix (`VButton.vue`).
 - Every other component uses a kebab-case file name (`test-component.vue`).
 - Composables: `useX` (`useAssessmentAttempt.ts`).
+- Pinia store files end in `Store` (`testStore.ts`, exporting `useTestStore`).
 - API files: `<feature>.api.ts`.
 - Types/interfaces: descriptive nouns; no `I` prefix. Never declare them inside components, composables or utils: put them in `app/types/`.
 - Use logical CSS utilities (`ms-*`, `ps-*`, `text-start`) so EN/AR RTL needs no duplicated styles.

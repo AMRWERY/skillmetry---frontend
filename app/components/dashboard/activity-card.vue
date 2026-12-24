@@ -36,7 +36,7 @@
         </div>
         <time
           class="whitespace-nowrap font-mono text-xs text-content-secondary"
-          >{{ formatAge(item.minutesAgo) }}</time
+          >{{ formatAge(item.minutesAgo, locale) }}</time
         >
       </li>
     </ul>
@@ -49,16 +49,6 @@ import type { Activity } from "~/types/dashboard";
 defineProps<{ items: Activity[] }>();
 
 const { t, locale } = useI18n();
-const relativeTime = computed(
-  () =>
-    new Intl.RelativeTimeFormat(`${locale.value}-u-nu-latn`, {
-      style: "narrow",
-    }),
-);
-const formatAge = (minutes: number) =>
-  minutes < 60
-    ? relativeTime.value.format(-minutes, "minute")
-    : relativeTime.value.format(-Math.round(minutes / 60), "hour");
 
 const appearance: Record<Activity["type"], { icon: string; class: string }> = {
   approved: {

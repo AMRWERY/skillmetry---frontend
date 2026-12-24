@@ -28,11 +28,11 @@
         </select>
         <VSegmented
           v-model="viewState"
-          :label="t('dashboard.filters.preview')"
+          :label="t('common.previewState')"
           :options="
             viewStates.map((value) => ({
               value,
-              label: t(`dashboard.states.${value}`),
+              label: t(`common.states.${value}`),
             }))
           "
         />

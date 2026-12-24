@@ -134,33 +134,9 @@
       class="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-canvas px-5 py-3"
     >
       <p class="text-xs text-content-secondary">
-        {{ t("cohort.matrix.showing", { n: rows.length, total }) }}
+        {{ t("common.showingTrainees", { n: rows.length, total }) }}
       </p>
-      <!-- Only the first page exists until the list comes from the API. -->
-      <nav class="flex gap-2" :aria-label="t('cohort.matrix.pagination')">
-        <button type="button" class="sm-btn sm-btn-secondary min-h-7" disabled>
-          {{ t("common.prev") }}
-        </button>
-        <button
-          type="button"
-          class="sm-btn sm-btn-primary min-h-7"
-          aria-current="page"
-        >
-          1
-        </button>
-        <button
-          v-for="page in [2, 3]"
-          :key="page"
-          type="button"
-          class="sm-btn sm-btn-secondary min-h-7"
-          disabled
-        >
-          {{ page }}
-        </button>
-        <button type="button" class="sm-btn sm-btn-secondary min-h-7" disabled>
-          {{ t("common.next") }}
-        </button>
-      </nav>
+      <VPagination />
     </div>
   </section>
 </template>

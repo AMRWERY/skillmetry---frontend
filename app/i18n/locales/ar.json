@@ -42,7 +42,16 @@
     "noData": "لا توجد بيانات بعد",
     "loading": "جارٍ التحميل",
     "prev": "السابق",
-    "next": "التالي"
+    "next": "التالي",
+    "all": "الكل",
+    "pagination": "ترقيم الصفحات",
+    "showingTrainees": "عرض {n} من {total} متدربًا",
+    "previewState": "معاينة الحالة",
+    "states": {
+      "populated": "ببيانات",
+      "loading": "تحميل",
+      "empty": "بلا بيانات"
+    }
   },
   "bands": {
     "beginner": "مبتدئ",
@@ -61,7 +70,9 @@
     "priority": {
       "high": "عالية",
       "normal": "عادية"
-    }
+    },
+    "active": "نشط",
+    "notAssessed": "لم يُقيَّم"
   },
   "dashboard": {
     "title": "لوحة فريق التدريب",
@@ -70,13 +81,7 @@
       "cohort": "الدفعة",
       "allCohorts": "كل الدفعات (الربع الرابع 2026)",
       "range": "الفترة الزمنية",
-      "lastDays": "آخر {n} يومًا",
-      "preview": "معاينة الحالة"
-    },
-    "states": {
-      "populated": "ببيانات",
-      "loading": "تحميل",
-      "empty": "بلا بيانات"
+      "lastDays": "آخر {n} يومًا"
     },
     "stats": {
       "activeTrainees": {
@@ -213,9 +218,7 @@
         "inspect": "فحص",
         "assignLab": "إسناد معمل"
       },
-      "empty": "لا يوجد متدربون يطابقون التصفية.",
-      "showing": "عرض {n} من {total} متدربًا",
-      "pagination": "ترقيم الصفحات"
+      "empty": "لا يوجد متدربون يطابقون التصفية."
     },
     "recommendation": {
       "title": "Nuxt.js SSR والتوجيه",
@@ -231,5 +234,45 @@
       "subtitle": "متوسط الدفعة وفق المعايير الموثقة",
       "assessed": "قُيِّم {n}/{total}، ولم يُقيَّم {missing}"
     }
+  },
+  "trainees": {
+    "title": "المتدربون",
+    "subtitle": "تابع قائمة الدفعة ومؤشرات التقييم الموثقة بالأدلة والمقيّمين المعيّنين ومراحل خريطة Vue.js و Nuxt.js.",
+    "add": "إضافة متدرب",
+    "filters": {
+      "search": "ابحث بالاسم أو الرقم…",
+      "evaluator": "المقيّم",
+      "stage": "المرحلة",
+      "cohort": "الدفعة"
+    },
+    "columns": {
+      "trainee": "المتدرب",
+      "stage": "المرحلة الحالية",
+      "assessment": "آخر تقييم",
+      "signal": "المؤشر العام",
+      "progress": "تقدم خريطة التعلم",
+      "evaluator": "المقيّم المعيّن",
+      "status": "الحالة",
+      "activity": "آخر نشاط",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "review": "مراجعة",
+      "inspect": "فحص",
+      "assign": "إسناد"
+    },
+    "bulk": {
+      "selectAll": "تحديد كل المتدربين",
+      "select": "تحديد {name}",
+      "selected": "المحدد: {n}",
+      "assign": "تعيين مقيّم",
+      "export": "تصدير",
+      "clear": "إلغاء التحديد"
+    },
+    "pendingBaseline": "بانتظار التقييم الأولي",
+    "unassigned": "غير معيّن",
+    "progressFor": "تقدم خريطة التعلم للمتدرب {name}",
+    "empty": "لا يوجد متدربون بعد. أضف أول متدرب للبدء.",
+    "noMatch": "لا يوجد متدربون يطابقون التصفية."
   }
 }
