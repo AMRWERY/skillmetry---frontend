@@ -5,6 +5,8 @@ export const useUiStore = defineStore("ui", () => {
   const theme = useCookie<ThemeName>("skillmetry_theme", { default: () => "dark" });
   const sidebarCollapsed = useCookie<boolean>("skillmetry_sidebar_collapsed", { default: () => false });
 
+  const switchingLocale = ref(false);
+
   const toggleTheme = () =>
     withViewTransition(() => {
       theme.value = theme.value === "dark" ? "light" : "dark";
@@ -16,5 +18,5 @@ export const useUiStore = defineStore("ui", () => {
     sidebarCollapsed.value = !sidebarCollapsed.value;
   };
 
-  return { theme, sidebarCollapsed, toggleTheme, toggleSidebar };
+  return { theme, sidebarCollapsed, switchingLocale, toggleTheme, toggleSidebar };
 });

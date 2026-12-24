@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Skillmetry",
-    "tagline": "Measure. Map. Grow."
+    "tagline": "Measure. Map. Grow.",
+    "description": "Internal frontend assessment and learning platform: evidence-based skill evaluation and Vue.js / Nuxt.js roadmaps."
   },
   "shell": {
     "expand": "Expand sidebar",
@@ -274,5 +275,67 @@
     "progressFor": "Roadmap progress for {name}",
     "empty": "No trainees yet. Add the first one to get started.",
     "noMatch": "No trainees match these filters."
+  },
+  "profile": {
+    "back": "Back to Trainees",
+    "started": "Started {date}",
+    "assign": "Assign Assessment",
+    "edit": "Edit Profile",
+    "addNote": "Add Note",
+    "empty": "No profile details for this trainee yet.",
+    "timeline": "Chronological Timeline",
+    "tabs": {
+      "label": "Profile sections",
+      "overview": "Overview",
+      "assessments": "Assessments",
+      "skills": "Skills",
+      "roadmap": "Roadmap",
+      "activity": "Activity"
+    },
+    "recommendation": {
+      "title": "Stage Recommendation",
+      "subtitle": "Requires evaluator sign-off before updating trainee roadmap",
+      "pending": "Pending Evaluator Approval",
+      "advance": "Advance to Stage {n}",
+      "signal": "Signal: {score}%",
+      "confidence": {
+        "high": "High Confidence",
+        "medium": "Medium Confidence",
+        "low": "Low Confidence"
+      },
+      "why": "Why suggested:",
+      "generated": "Generated {date} · Model Rubric {rubric}",
+      "hold": "Hold & Adjust",
+      "approve": "Approve Stage {n}"
+    },
+    "skills": {
+      "title": "Skill Snapshot & Evidence Coverage",
+      "subtitle": "Every score displays verified artifact coverage; unassessed skills are separated from zero.",
+      "matrix": "Full Skill Matrix",
+      "coverage": "{verified}/{expected} artifacts ({percent}% coverage)",
+      "evidence": "View evidence",
+      "awaiting": "Awaiting Stage {n}"
+    },
+    "roadmap": {
+      "title": "Roadmap Progress",
+      "now": "Now"
+    },
+    "submission": {
+      "title": "Recent Submission",
+      "reviewed": "Reviewed",
+      "meta": "Submitted {date} · {passed}/{total} Vitest specs passed",
+      "score": "Score: {score}%",
+      "inspect": "Inspect Submission"
+    },
+    "feedback": {
+      "title": "Trainee-Visible Feedback",
+      "shared": "Shared with {name}"
+    },
+    "note": {
+      "title": "Private Evaluator Notes",
+      "staffOnly": "Staff-Only · Hidden from Trainee",
+      "coaching": "Internal Coaching Note"
+    },
+    "seoDescription": "Assessment results, skill evidence and roadmap progress for {name}."
   }
 }

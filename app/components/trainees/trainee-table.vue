@@ -1,13 +1,15 @@
 <template>
   <section class="sm-card overflow-hidden">
-    <div v-if="selected.length" class="motion-fade-in flex flex-wrap items-center gap-2 border-b border-border bg-primary-soft px-4 py-2">
-      <p class="me-auto text-xs font-semibold text-on-primary-soft">
-        {{ t("trainees.bulk.selected", { n: selected.length }) }}
-      </p>
-      <button type="button" class="sm-btn sm-btn-secondary min-h-7" @click="notBuilt">{{ t("trainees.bulk.assign") }}</button>
-      <button type="button" class="sm-btn sm-btn-secondary min-h-7" @click="notBuilt">{{ t("trainees.bulk.export") }}</button>
-      <button type="button" class="sm-btn sm-btn-secondary min-h-7" @click="selected = []">{{ t("trainees.bulk.clear") }}</button>
-    </div>
+    <Transition name="sm-reveal">
+      <div v-if="selected.length" class="flex flex-wrap items-center gap-2 border-b border-border bg-primary-soft px-4 py-2">
+        <p class="me-auto text-xs font-semibold text-on-primary-soft">
+          {{ t("trainees.bulk.selected", { n: selected.length }) }}
+        </p>
+        <button type="button" class="sm-btn sm-btn-secondary min-h-7" @click="notBuilt">{{ t("trainees.bulk.assign") }}</button>
+        <button type="button" class="sm-btn sm-btn-secondary min-h-7" @click="notBuilt">{{ t("trainees.bulk.export") }}</button>
+        <button type="button" class="sm-btn sm-btn-secondary min-h-7" @click="selected = []">{{ t("trainees.bulk.clear") }}</button>
+      </div>
+    </Transition>
 
     <p v-if="!rows.length" class="px-4 py-10 text-center text-sm text-content-secondary">
       {{ emptyText }}
@@ -40,7 +42,7 @@
               </th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-border">
+          <TransitionGroup tag="tbody" name="sm-list" class="divide-y divide-border">
             <tr v-for="row in rows" :key="row.id" class="motion-color hover:bg-surface-hover">
               <td class="px-4 py-3">
                 <input
@@ -52,7 +54,9 @@
                 />
               </td>
               <th scope="row" class="px-3 py-3 text-start">
-                <TraineeIdentity :name="row.name" :id="row.id" :cohort="row.cohort" />
+                <nuxt-link-locale :to="`/staff/trainees/${row.id}`" class="inline-block rounded-lg hover:text-primary">
+                  <TraineeIdentity :name="row.name" :id="row.id" :cohort="row.cohort" />
+                </nuxt-link-locale>
               </th>
               <td class="px-3 py-3">
                 <template v-if="row.stage">
@@ -88,16 +92,21 @@
               </td>
               <td class="px-3 py-3 font-mono">{{ formatAge(row.minutesSinceActivity, locale) }}</td>
               <td class="px-3 py-3 text-end">
-                <button type="button" class="sm-btn" :class="actions[row.status].class" @click="notBuilt">
+                <component
+                  :is="row.status === 'notAssessed' ? 'button' : NuxtLinkLocale"
+                  v-bind="row.status === 'notAssessed' ? { type: 'button', onClick: notBuilt } : { to: `/staff/trainees/${row.id}` }"
+                  class="sm-btn"
+                  :class="actions[row.status].class"
+                >
                   {{ t(`trainees.actions.${actions[row.status].key}`) }}
-                </button>
+                </component>
               </td>
             </tr>
-          </tbody>
+          </TransitionGroup>
         </table>
       </div>
 
-      <ul class="divide-y divide-border md:hidden">
+      <TransitionGroup tag="ul" name="sm-list" class="divide-y divide-border md:hidden">
         <li v-for="row in rows" :key="row.id" class="space-y-3 p-4 text-xs">
           <div class="flex items-start gap-3">
             <input
@@ -107,7 +116,9 @@
               :value="row.id"
               :aria-label="t('trainees.bulk.select', { name: row.name })"
             />
-            <TraineeIdentity class="me-auto" :name="row.name" :id="row.id" :cohort="row.cohort" />
+            <nuxt-link-locale :to="`/staff/trainees/${row.id}`" class="me-auto rounded-lg">
+              <TraineeIdentity :name="row.name" :id="row.id" :cohort="row.cohort" />
+            </nuxt-link-locale>
             <VBadge :tone="statusTone[row.status]">{{ t(`status.${row.status}`) }}</VBadge>
           </div>
           <dl class="grid grid-cols-2 gap-2">
@@ -145,11 +156,16 @@
               <dd class="font-mono">{{ formatAge(row.minutesSinceActivity, locale) }}</dd>
             </div>
           </dl>
-          <button type="button" class="sm-btn w-full" :class="actions[row.status].class" @click="notBuilt">
+          <component
+            :is="row.status === 'notAssessed' ? 'button' : NuxtLinkLocale"
+            v-bind="row.status === 'notAssessed' ? { type: 'button', onClick: notBuilt } : { to: `/staff/trainees/${row.id}` }"
+            class="sm-btn w-full"
+            :class="actions[row.status].class"
+          >
             {{ t(`trainees.actions.${actions[row.status].key}`) }}
-          </button>
+          </component>
         </li>
-      </ul>
+      </TransitionGroup>
     </template>
 
     <div class="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-canvas px-5 py-3">
@@ -160,6 +176,7 @@
 </template>
 
 <script lang="ts" setup>
+import { NuxtLinkLocale } from "#components";
 import type { Trainee, TraineeStatus } from "~/types/trainee";
 
 const { t, locale } = useI18n();

@@ -105,19 +105,23 @@ const { notBuilt } = useToastStore();
 
 defineEmits<{ openMenu: [] }>();
 
-const crumbs = computed(() =>
-  (route.meta.crumbs ?? []).map((key) => t(key, route.params)),
-);
+const crumbs = computed(() => {
+  const trail = (route.meta.crumbs ?? []).map((key) => t(key, route.params));
+  return route.meta.crumbTitle ? [...trail, route.meta.crumbTitle] : trail;
+});
 
 const otherLocale = computed(() => (locale.value === "en" ? "ar" : "en"));
 
-const switchLanguage = () =>
-  withViewTransition(async () => {
+const switchLanguage = async () => {
+  ui.switchingLocale = true;
+  await withViewTransition(async () => {
     await setLocale(otherLocale.value);
     // Same as the theme: apply direction now so the captured page is already mirrored.
     document.documentElement.lang = locale.value;
     document.documentElement.dir = locale.value === "ar" ? "rtl" : "ltr";
   }, "locale");
+  ui.switchingLocale = false;
+};
 
 const iconButton = "sm-btn sm-btn-secondary min-w-9 px-2";
 </script>

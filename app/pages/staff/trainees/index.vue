@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-5">
+  <div class="sm-stagger space-y-5">
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div class="max-w-2xl">
         <h1 class="text-3xl font-bold">{{ t("trainees.title") }}</h1>
@@ -20,16 +20,21 @@
 
     <TraineeFilters v-model="filters" :options="options" />
 
-    <div v-if="viewState === 'loading'" class="sm-card space-y-3 p-4" aria-busy="true">
-      <span class="sr-only" role="status">{{ t("common.loading") }}</span>
-      <div v-for="n in 5" :key="n" class="motion-pulse-soft h-14 rounded-lg bg-surface-hover" />
+    <!-- Wrapper: keeps the page's entrance animation off the elements being swapped. -->
+    <div>
+      <Transition name="sm-swap" mode="out-in">
+        <div v-if="viewState === 'loading'" class="sm-card space-y-3 p-4" aria-busy="true">
+          <span class="sr-only" role="status">{{ t("common.loading") }}</span>
+          <div v-for="n in 5" :key="n" class="motion-pulse-soft h-14 rounded-lg bg-surface-hover" />
+        </div>
+        <TraineeTable
+          v-else
+          :rows="rows"
+          :total="viewState === 'empty' ? 0 : traineeTotal"
+          :empty-text="viewState === 'empty' ? t('trainees.empty') : t('trainees.noMatch')"
+        />
+      </Transition>
     </div>
-    <TraineeTable
-      v-else
-      :rows="rows"
-      :total="viewState === 'empty' ? 0 : traineeTotal"
-      :empty-text="viewState === 'empty' ? t('trainees.empty') : t('trainees.noMatch')"
-    />
   </div>
 </template>
 
@@ -42,7 +47,12 @@ definePageMeta({ layout: "staff", crumbs: ["nav.trainees"] });
 
 const { t } = useI18n();
 const { notBuilt } = useToastStore();
-useHead({ title: () => `${t("trainees.title")} · Skillmetry` });
+useSeoMeta({
+  title: () => t("trainees.title"),
+  ogTitle: () => t("trainees.title"),
+  description: () => t("trainees.subtitle"),
+  ogDescription: () => t("trainees.subtitle"),
+});
 
 const viewStates: ViewState[] = ["populated", "loading", "empty"];
 const viewState = ref<ViewState>("populated");

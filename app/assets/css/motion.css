@@ -60,6 +60,8 @@
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -95,3 +97,81 @@ html[data-vt="locale"]::view-transition-new(root) { animation: sm-vt-in .45s eas
 .sm-drawer-leave-to .sm-drawer-panel { transform: translateX(-100%); }
 [dir="rtl"] .sm-drawer-enter-from .sm-drawer-panel,
 [dir="rtl"] .sm-drawer-leave-to .sm-drawer-panel { transform: translateX(100%); }
+
+/* Every control answers hover and press. In the base layer so utility classes can override it. */
+@layer base {
+  button, a, input, select, textarea {
+    transition: color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard),
+      border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard),
+      opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
+  }
+  button:not(:disabled):active, a[href]:active { transform: scale(.98); }
+  input[type="checkbox"]:checked { animation: sm-pop var(--motion-base) var(--ease-emphasis); }
+}
+@keyframes sm-pop {
+  50% { transform: scale(1.2); }
+}
+
+/* Moving between pages: the old screen breaks like glass (app/utils/glass-shatter.ts). */
+.sm-shatter {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1400px;
+}
+.sm-shard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sm-canvas);
+  will-change: transform, opacity;
+}
+/* The copy is a still picture: nothing in it may animate in again. */
+.sm-shatter *:not(.sm-shard, .sm-shard-edge, .sm-shard-edge *) {
+  animation: none !important;
+  transition: none !important;
+}
+.sm-shard-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.sm-shard-edge polygon {
+  fill: color-mix(in srgb, var(--sm-cyan-400) 7%, transparent);
+  stroke: color-mix(in srgb, var(--sm-primary) 45%, white);
+  stroke-width: 2.5px;
+}
+.sm-shatter-cracked .sm-shard-edge { opacity: 1; transition: opacity 80ms linear; }
+
+/* A page's sections arrive one after another. "backwards" leaves no transform behind afterwards. */
+.sm-stagger > * { animation: sm-slide-up var(--motion-slow) var(--ease-emphasis) backwards; }
+.sm-stagger > :nth-child(2) { animation-delay: 60ms; }
+.sm-stagger > :nth-child(3) { animation-delay: 120ms; }
+.sm-stagger > :nth-child(4) { animation-delay: 180ms; }
+.sm-stagger > :nth-child(n + 5) { animation-delay: 240ms; }
+
+/* Swapping content in place: tabs, loading states, status badges. */
+.sm-swap-enter-active,
+.sm-swap-leave-active { transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard); }
+.sm-swap-enter-from { opacity: 0; transform: translateY(8px); }
+.sm-swap-leave-to { opacity: 0; }
+
+/* Rows that appear or reorder after filtering. Removed rows leave at once so tables never jump. */
+.sm-list-enter-active { transition: opacity var(--motion-slow) var(--ease-standard), transform var(--motion-slow) var(--ease-emphasis); }
+.sm-list-move { transition: transform var(--motion-slow) var(--ease-emphasis); }
+.sm-list-enter-from { opacity: 0; transform: translateY(8px); }
+.sm-list-leave-active { display: none; }
+
+/* Bars that open above content, and toasts. */
+.sm-reveal-enter-active,
+.sm-reveal-leave-active,
+.sm-toast-enter-active,
+.sm-toast-leave-active { transition: opacity var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-emphasis); }
+.sm-reveal-enter-from,
+.sm-reveal-leave-to { opacity: 0; transform: translateY(-8px); }
+.sm-toast-enter-from,
+.sm-toast-leave-to { opacity: 0; transform: translateY(14px) scale(.96); }

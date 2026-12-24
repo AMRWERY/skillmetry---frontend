@@ -9,9 +9,9 @@
           {{ t("cohort.recommendation.for", { name: trainee.name }) }}
         </p>
       </div>
-      <VBadge :tone="trainee.status === 'approved' ? 'success' : 'warning'">{{
-        t(`status.${trainee.status}`)
-      }}</VBadge>
+      <Transition name="sm-swap" mode="out-in">
+        <VBadge :key="trainee.status" :tone="trainee.status === 'approved' ? 'success' : 'warning'">{{ t(`status.${trainee.status}`) }}</VBadge>
+      </Transition>
     </div>
     <div class="mt-4 rounded-xl border border-border bg-canvas p-3">
       <h3 class="text-xs font-bold">{{ t("cohort.recommendation.why") }}</h3>

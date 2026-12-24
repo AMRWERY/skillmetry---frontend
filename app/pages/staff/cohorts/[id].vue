@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-6">
+  <div class="sm-stagger space-y-6">
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div class="max-w-2xl">
         <h1 class="text-3xl font-bold">{{ t("cohort.title") }}</h1>
@@ -65,7 +65,12 @@ definePageMeta({ layout: "staff", crumbs: ["cohort.name", "nav.overview"] });
 
 const { t } = useI18n();
 const { show, notBuilt } = useToastStore();
-useHead({ title: () => `${t("cohort.title")} · Skillmetry` });
+useSeoMeta({
+  title: () => t("cohort.title"),
+  ogTitle: () => t("cohort.title"),
+  description: () => t("cohort.subtitle"),
+  ogDescription: () => t("cohort.subtitle"),
+});
 
 const tracks = ["all", "vue", "nuxt"] as const;
 const track = ref<"all" | Track>("all");

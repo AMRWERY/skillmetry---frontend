@@ -15,6 +15,11 @@ export function trackPointer() {
   });
 }
 
+/** Where the user last pressed; the top centre before any press. */
+export function lastPointer() {
+  return point ?? { x: window.innerWidth / 2, y: window.innerHeight / 3 };
+}
+
 function revealFromPointer(root: HTMLElement) {
   const x = point?.x ?? window.innerWidth / 2;
   const y = point?.y ?? 0;

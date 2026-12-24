@@ -45,7 +45,7 @@
             </th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-border">
+        <TransitionGroup tag="tbody" name="sm-list" class="divide-y divide-border">
           <tr v-if="!rows.length">
             <td
               :colspan="columns.length"
@@ -126,7 +126,7 @@
               </button>
             </td>
           </tr>
-        </tbody>
+        </TransitionGroup>
       </table>
     </div>
 
