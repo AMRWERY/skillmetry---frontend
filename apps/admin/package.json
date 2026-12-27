@@ -1,0 +1,25 @@
+{
+  "name": "@skillmetry/admin",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "dev:admin": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
+    "clean": "rm -rf .nuxt .output",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@skillmetry/core": "workspace:*",
+    "@skillmetry/ui": "workspace:*",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.5.3",
+    "@vueuse/core": "^15.1.0",
+    "pinia": "^4.1.1",
+    "vee-validate": "^4.15.1"
+  }
+}

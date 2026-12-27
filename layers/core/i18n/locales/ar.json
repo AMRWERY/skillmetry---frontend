@@ -1,0 +1,53 @@
+{
+  "app": {
+    "name": "Skillmetry",
+    "tagline": "قِس. خطِّط. انمُ.",
+    "description": "منصة داخلية لتقييم مطوري الواجهات وتعلمهم: تقييم مهارات مبني على الأدلة وخرائط تعلم Vue.js و Nuxt.js."
+  },
+  "common": {
+    "notBuilt": "هذه الشاشة لم تُبنَ بعد.",
+    "stage": "المرحلة {n}",
+    "notAssessed": "لم يُقيَّم",
+    "noData": "لا توجد بيانات بعد",
+    "loading": "جارٍ التحميل",
+    "prev": "السابق",
+    "next": "التالي",
+    "all": "الكل",
+    "pagination": "ترقيم الصفحات",
+    "showingTrainees": "عرض {n} من {total} متدربًا",
+    "previewState": "معاينة الحالة",
+    "states": {
+      "populated": "ببيانات",
+      "loading": "تحميل",
+      "empty": "بلا بيانات"
+    }
+  },
+  "bands": {
+    "beginner": "مبتدئ",
+    "basic": "أساسي",
+    "juniorReady": "جاهز للعمل المبتدئ",
+    "intermediate": "متوسط",
+    "advanced": "متقدم"
+  },
+  "status": {
+    "awaitingApproval": "بانتظار الاعتماد",
+    "approved": "معتمد",
+    "needsCalibration": "يحتاج إلى معايرة",
+    "pendingBaseline": "بانتظار التقييم التشخيصي الأولي",
+    "awaitingReview": "بانتظار المراجعة",
+    "calibration": "معايرة",
+    "priority": {
+      "high": "عالية",
+      "normal": "عادية"
+    },
+    "active": "نشط",
+    "notAssessed": "لم يُقيَّم"
+  },
+  "shell": {
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "switchLanguage": "التبديل إلى الإنجليزية",
+    "switchTheme": "تبديل المظهر",
+    "mainNav": "التنقل الرئيسي"
+  }
+}

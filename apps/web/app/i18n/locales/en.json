@@ -1,0 +1,213 @@
+{
+  "site": {
+    "skip": "Skip to content",
+    "footerNote": "An internal learning platform. Results are used to plan learning, not as a hiring verdict."
+  },
+  "nav": {
+    "home": "Home",
+    "assessments": "Assessments",
+    "results": "Results",
+    "roadmap": "Roadmap",
+    "profile": "Profile",
+    "signIn": "Sign in",
+    "how": "How it works",
+    "measure": "What we measure",
+    "fairness": "Fairness"
+  },
+  "landing": {
+    "seo": {
+      "title": "Frontend skills, measured with evidence",
+      "description": "Take a Vue and Nuxt assessment, submit real work and follow a learning roadmap built from your evidence."
+    },
+    "eyebrow": "For Vue and Nuxt trainees",
+    "headline": "Know what you can build.",
+    "headlineAccent": "Then build what's next.",
+    "lead": "A short test and real practical work show where you stand, skill by skill. Your evaluator turns that into a roadmap that fits you.",
+    "start": "Sign in to start",
+    "continue": "Continue learning",
+    "seeHow": "See how it works",
+    "invite": "Accounts are created by invitation. There is no public registration.",
+    "sampleTitle": "Your skill profile",
+    "sample": "Sample",
+    "howTitle": "Four steps from assessment to growth",
+    "steps": {
+      "assess": {
+        "title": "Take the assessment",
+        "text": "A timed, focused test. Answers save as you go."
+      },
+      "build": {
+        "title": "Build something real",
+        "text": "Submit a repository and a preview of your practical task."
+      },
+      "review": {
+        "title": "Get reviewed",
+        "text": "An evaluator scores it against a clear rubric and writes feedback."
+      },
+      "grow": {
+        "title": "Follow your roadmap",
+        "text": "Work through stages chosen from your results, then get reassessed."
+      }
+    },
+    "measureTitle": "What gets measured",
+    "measureLead": "Assessments are modular. You are only tested on what your assigned version covers.",
+    "bandsTitle": "Proficiency bands",
+    "bandText": {
+      "beginner": "Needs guided practice.",
+      "basic": "Understands some concepts.",
+      "juniorReady": "Delivers scoped work with review.",
+      "intermediate": "Ships common features with little help.",
+      "advanced": "Works independently with depth."
+    },
+    "fairTitle": "How we keep it fair",
+    "fair": {
+      "missing": {
+        "title": "Not assessed is not zero",
+        "text": "A skill without evidence is shown as not assessed, never as a failure."
+      },
+      "evidence": {
+        "title": "Every score shows its evidence",
+        "text": "You see how much of the expected evidence a score is based on."
+      },
+      "human": {
+        "title": "People decide",
+        "text": "Stage recommendations take effect only after an evaluator approves them."
+      }
+    }
+  },
+  "signIn": {
+    "seo": {
+      "title": "Sign in",
+      "description": "Sign in to your Skillmetry trainee account."
+    },
+    "heading": "Welcome back",
+    "lead": "Sign in with your invited account.",
+    "email": "Work email",
+    "password": "Password",
+    "submit": "Sign in",
+    "emailError": "Enter a valid email address.",
+    "passwordError": "Use at least 8 characters.",
+    "demo": "Demo mode: there is no server yet. Any valid email and an 8-character password open the sample account. Do not type a real password."
+  },
+  "home": {
+    "seo": {
+      "title": "My home",
+      "description": "Your next assessment, task, feedback and roadmap progress."
+    },
+    "greeting": "Hi, {name}",
+    "lead": "Here is what is waiting for you.",
+    "next": "Next assessment",
+    "allDone": "Nothing to take right now.",
+    "open": "Open",
+    "roadmap": "Roadmap progress",
+    "viewRoadmap": "View roadmap",
+    "task": "Practical task",
+    "feedback": "Latest feedback from {name}"
+  },
+  "assessments": {
+    "seo": {
+      "title": "My assessments",
+      "description": "Assessments assigned to you, with due dates and status."
+    },
+    "heading": "Assessments",
+    "lead": "Only assessments assigned to you appear here.",
+    "meta": "{minutes} minutes · {count} questions · due {date}",
+    "back": "Back to assessments",
+    "state": {
+      "open": "To do",
+      "submitted": "Awaiting results",
+      "published": "Published"
+    }
+  },
+  "intro": {
+    "description": "Timed assessment with automatic saving.",
+    "before": "Before you start",
+    "start": "Start assessment",
+    "resume": "Resume assessment",
+    "rules": {
+      "time": "You have {minutes} minutes for {count} questions. The clock keeps running if you leave.",
+      "save": "Answers are saved as you choose them.",
+      "flag": "Flag a question to come back to it.",
+      "final": "Submitting is final. When time runs out it is submitted for you."
+    }
+  },
+  "runner": {
+    "seo": {
+      "title": "Assessment in progress"
+    },
+    "exit": "Save and exit",
+    "progress": "Questions answered",
+    "position": "Question {n} of {total}",
+    "saved": "Saved",
+    "yourAnswer": "Your answer",
+    "flag": "Flag",
+    "unflag": "Remove flag",
+    "submit": "Submit",
+    "navigator": "Question list",
+    "answered": "answered",
+    "flagged": "flagged",
+    "timeLeft": "remaining",
+    "confirmTitle": "Submit your answers?",
+    "confirmText": "Answered {answered} of {total}. Flagged: {flagged}. You cannot change answers after submitting.",
+    "keepGoing": "Keep working",
+    "done": "Submitted",
+    "doneText": "Your answers are in. Results appear after your evaluator publishes them.",
+    "backHome": "Back to home"
+  },
+  "task": {
+    "description": "Submit your practical work for review.",
+    "due": "Due {date}",
+    "awaiting": "Awaiting review",
+    "requirements": "Requirements",
+    "repository": "Repository URL",
+    "preview": "Preview URL (optional)",
+    "notes": "Notes for your evaluator (optional)",
+    "submit": "Submit for review",
+    "submitted": "Submitted on {date}",
+    "urlError": "Enter a full link starting with https://"
+  },
+  "results": {
+    "seo": {
+      "title": "My results and skills",
+      "description": "Published scores, evidence coverage and evaluator feedback."
+    },
+    "heading": "Results and skills",
+    "lead": "Only results your evaluator has published.",
+    "skills": "Skill profile",
+    "evidence": "Evidence: {verified} of {expected} ({coverage}% coverage)",
+    "pending": "{name} is reviewing your next stage. You will see it once it is approved.",
+    "published": "Published assessments",
+    "feedback": "Feedback"
+  },
+  "roadmap": {
+    "seo": {
+      "title": "My roadmap",
+      "description": "Your stages, modules and learning resources."
+    },
+    "heading": "Learning roadmap",
+    "lead": "Stages assigned from your results.",
+    "state": {
+      "done": "Completed",
+      "current": "In progress",
+      "locked": "Locked"
+    },
+    "locked": "Unlocks after {name} approves it.",
+    "later": "Resources appear when the stage unlocks."
+  },
+  "profile": {
+    "seo": {
+      "title": "My profile",
+      "description": "Your account details and preferences."
+    },
+    "heading": "Profile",
+    "lead": "Ask your administrator to correct these details.",
+    "id": "Trainee ID",
+    "cohort": "Cohort",
+    "evaluator": "Evaluator",
+    "started": "Started",
+    "preferences": "Language and theme",
+    "demo": "Demo data is stored in this browser.",
+    "reset": "Reset demo",
+    "resetDone": "Demo data reset.",
+    "signOut": "Sign out"
+  }
+}

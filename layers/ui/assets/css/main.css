@@ -1,0 +1,6 @@
+/* The one stylesheet both apps load: Tailwind, theme tokens and motion. */
+@import "./tailwind.css";
+@import "./motion.css";
+
+@source "../../../../apps";
+@source "../../../../layers";

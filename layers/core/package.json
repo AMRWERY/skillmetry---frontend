@@ -1,0 +1,36 @@
+{
+  "name": "@skillmetry/core",
+  "type": "module",
+  "private": true,
+  "main": "./nuxt.config.ts",
+  "exports": {
+    ".": "./nuxt.config.ts",
+    "./types/*": "./types/*.ts",
+    "./*": "./*"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./*"
+      ]
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf .nuxt"
+  },
+  "dependencies": {
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@pinia/nuxt": "^1.0.4",
+    "@vee-validate/nuxt": "^4.15.1",
+    "@vueuse/core": "^15.1.0",
+    "@vueuse/nuxt": "^15.1.0",
+    "pinia": "^4.1.1",
+    "vee-validate": "^4.15.1"
+  },
+  "devDependencies": {
+    "vue": "^3.5.48",
+    "nuxt": "^4.7.1"
+  }
+}

@@ -1,75 +1,65 @@
 # 04 — Frontend Project Structure
 
-The frontend is a standalone Nuxt 4 project (npm). It talks to the backend only through the HTTP API (`/api/v1`). See the backend project for API, database and scoring logic.
+A pnpm + Turborepo monorepo with two Nuxt 4 apps and two shared Nuxt layers. It talks to the backend only through the HTTP API (`/api/v1`); the backend lives outside this repository.
 
 ## 1. Layout
 
 ```text
 frontend/
-├── app/
-│   ├── assets/
-│   │   ├── brand/
-│   │   └── css/
-│   │       ├── tailwind.css          # @import "tailwindcss"; @plugin "tailwindcss-rtl"
-│   │       ├── design-tokens.css     # Theme variables (dark/light)
-│   │       └── motion.css            # Motion utilities
-│   ├── components/
-│   │   ├── shared/                   # VButton, VBadge: reusable inputs, dialogs, badges
-│   │   ├── layout/                   # Sidebar, topbar, breadcrumbs
-│   │   └── feedback/                 # Empty states, errors, skeletons
-│   ├── composables/
-│   ├── layouts/                      # auth.vue, staff.vue, trainee.vue
-│   ├── middleware/
-│   ├── pages/
-│   │   ├── auth/
-│   │   ├── staff/
-│   │   └── trainee/
-│   ├── plugins/
-│   ├── i18n/locales/             # en.json, ar.json
-│   ├── types/                    # App-wide interfaces and types
-│   └── stores/                       # Pinia: UI/session state only
-├── public/                           # favicon, robots.txt, svg logos
+├── apps/
+│   ├── web/        # @skillmetry/web   — trainee website (port 3002)
+│   └── admin/      # @skillmetry/admin — staff dashboard (port 3001)
+├── layers/
+│   ├── core/       # @skillmetry/core  — modules, i18n, theme store, page transitions, utils, public files
+│   └── ui/         # @skillmetry/ui    — Tailwind, design tokens, motion, V* components, toast
 ├── docs/
-├── nuxt.config.ts
-└── package.json
+├── pnpm-workspace.yaml
+├── turbo.json
+└── tsconfig.base.json
 ```
 
-## 2. Where feature code goes
+Each app does `extends: ["@skillmetry/ui", "@skillmetry/core"]` and depends on both with `workspace:*`.
 
-There is no separate `features/` folder. Group by feature inside the Nuxt folders:
+## 2. Commands (from the root)
 
-```text
-app/
-├── components/<feature>/   # trainee-card.vue, trainee-filters.vue
-├── composables/            # useTrainees.ts
-├── mocks/                  # <feature>.mock.ts, until the API exists
-├── plugins/                # app start-up hooks
-├── stores/                 # Pinia: shared UI state
-├── types/                  # <feature>.ts
-└── utils/                  # pure helpers
-```
+| Command | What it does |
+|---|---|
+| `pnpm install` | Installs every workspace |
+| `pnpm dev:web` / `pnpm dev:admin` | Runs one app |
+| `pnpm build` / `build:web` / `build:admin` | Production build |
+| `pnpm typecheck` | Type checks both apps |
 
-Keep page files thin: route metadata, layout selection, and feature composition. Business logic belongs in composables and stores, not in page templates. The API is the security boundary; route middleware is navigation UX only.
+## 3. Where code goes
 
-## 3. Naming rules
+- Shared by both apps: a layer. Used by one app: that app.
+- **Never use `~` inside `layers/`**: it resolves to the consuming app. Use relative imports.
+- Apps import shared types as `@skillmetry/ui/types/<name>` or `@skillmetry/core/types/<name>`.
+- A package used by layer code must be listed in that layer's `package.json` (`shamefully-hoist=false`).
+- Inside an app there is no `features/` folder. Group by feature inside `app/components`, `mocks`, `stores`, `types`, `utils`.
+- Each app keeps its own messages in `app/i18n/locales`; strings both apps use are in `layers/core/i18n/locales`.
 
-- Shared components live in `app/components/shared/`, PascalCase with a `V` prefix (`VButton.vue`).
+Route middleware is navigation UX only. The API is the security boundary.
+
+## 4. Naming rules
+
+- Shared components live in `layers/ui/components`, PascalCase with a `V` prefix (`VButton.vue`).
 - Every other component uses a kebab-case file name (`test-component.vue`).
-- Composables: `useX` (`useAssessmentAttempt.ts`).
-- Pinia store files end in `Store` (`testStore.ts`, exporting `useTestStore`).
-- API files: `<feature>.api.ts`.
-- Types/interfaces: descriptive nouns; no `I` prefix. Never declare them inside components, composables or utils: put them in `app/types/`.
-- Use logical CSS utilities (`ms-*`, `ps-*`, `text-start`) so EN/AR RTL needs no duplicated styles.
-- Use explicit domain terms: `assessment_attempt`, `skill_evaluation`, `roadmap_item`.
+- Composables: `useX`. Pinia store files end in `Store` (`testStore.ts`, exporting `useTestStore`).
+- Types and interfaces go in a `types/` folder, never inside components, composables or utils.
+- Translations: `const { t } = useI18n()`, never `$t`. Links: `NuxtLinkLocale`.
+- Every page sets a translated title and description with `useSeoMeta`.
+- Use logical CSS utilities (`ms-*`, `ps-*`, `text-start`) so RTL needs no duplicated styles.
 
-## 4. Environment variables
+## 5. Environment variables
+
+One `.env` per app, in the app folder (see its `.env.example`):
 
 ```dotenv
 NUXT_PUBLIC_API_BASE_URL=http://localhost:4000/api/v1
 ```
 
-Never put secrets or answer keys in the frontend. Do not commit real `.env` files.
+Never put secrets, answer keys or evaluator notes in a frontend. Do not commit real `.env` files.
 
-## 5. Shared contracts
+## 6. Current limits
 
-Request/response types are not shared through a package any more. Mirror the backend DTOs in `app/types/`, or generate them from the backend contracts later.
+Both apps run on mock data. The trainee sign-in is a demo session, not authentication, and `/staff` has no sign-in at all. Do not deploy either app with real records before the backend enforces access.

@@ -1,0 +1,30 @@
+{
+  "name": "@skillmetry/ui",
+  "type": "module",
+  "private": true,
+  "main": "./nuxt.config.ts",
+  "exports": {
+    ".": "./nuxt.config.ts",
+    "./types/*": "./types/*.ts",
+    "./*": "./*"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./*"
+      ]
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf .nuxt"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-rtl": "^1.0.0"
+  },
+  "devDependencies": {
+    "vue": "^3.5.48",
+    "nuxt": "^4.7.1"
+  }
+}

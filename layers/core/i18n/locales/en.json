@@ -1,0 +1,53 @@
+{
+  "app": {
+    "name": "Skillmetry",
+    "tagline": "Measure. Map. Grow.",
+    "description": "Internal frontend assessment and learning platform: evidence-based skill evaluation and Vue.js / Nuxt.js roadmaps."
+  },
+  "common": {
+    "notBuilt": "This screen is not built yet.",
+    "stage": "Stage {n}",
+    "notAssessed": "Not assessed",
+    "noData": "No data yet",
+    "loading": "Loading",
+    "prev": "Prev",
+    "next": "Next",
+    "all": "All",
+    "pagination": "Pagination",
+    "showingTrainees": "Showing {n} of {total} trainees",
+    "previewState": "Preview state",
+    "states": {
+      "populated": "Populated",
+      "loading": "Loading",
+      "empty": "No Data"
+    }
+  },
+  "bands": {
+    "beginner": "Beginner",
+    "basic": "Basic",
+    "juniorReady": "Junior-ready",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced"
+  },
+  "status": {
+    "awaitingApproval": "Awaiting Approval",
+    "approved": "Approved",
+    "needsCalibration": "Needs Calibration",
+    "pendingBaseline": "Pending baseline diagnostic",
+    "awaitingReview": "Awaiting Review",
+    "calibration": "Calibration",
+    "priority": {
+      "high": "High",
+      "normal": "Normal"
+    },
+    "active": "Active",
+    "notAssessed": "Not Assessed"
+  },
+  "shell": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch to Arabic",
+    "switchTheme": "Switch theme",
+    "mainNav": "Main navigation"
+  }
+}
