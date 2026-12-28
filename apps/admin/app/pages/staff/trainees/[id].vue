@@ -6,7 +6,7 @@
     >
       <Icon
         name="material-symbols:arrow-back"
-        class="size-4 rtl:-scale-x-100"
+        class="sm-arrow-back size-4 rtl:-scale-x-100"
       />
       {{ t("profile.back") }}
     </nuxt-link-locale>
@@ -25,8 +25,13 @@
           :aria-labelledby="`tab-${tab}`"
           class="space-y-5"
         >
+          <TraineeTests v-if="tab === 'assessments'" :trainee-id="trainee.id" />
+          <TraineeCourses
+            v-else-if="tab === 'courses'"
+            :trainee-id="trainee.id"
+          />
           <p
-            v-if="tab !== 'overview'"
+            v-else-if="tab !== 'overview'"
             class="sm-card p-10 text-center text-sm text-content-secondary"
           >
             {{ t("common.notBuilt") }}
@@ -77,6 +82,7 @@ const { t } = useI18n();
 const route = useRoute();
 
 const { show } = useToastStore();
+const reviews = useReviewStore();
 
 // The middleware above has already rejected unknown ids.
 const trainee = trainees.find((x) => x.id === route.params.id)!;
@@ -85,10 +91,13 @@ const profile = traineeProfiles[trainee.id];
 const tab = ref("overview");
 
 const tabs = computed<TabItem[]>(() =>
-  ["overview", "assessments", "skills", "roadmap", "activity"].map((value) => ({
+  ["overview", "assessments", "courses", "skills", "roadmap", "activity"].map((value) => ({
     value,
     label: t(`profile.tabs.${value}`),
-    count: value === "assessments" ? profile?.assessmentCount : undefined,
+    count:
+      value === "assessments"
+        ? reviews.byTrainee(trainee.id).length
+        : undefined,
   })),
 );
 

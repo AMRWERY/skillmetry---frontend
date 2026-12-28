@@ -2,8 +2,8 @@
   <div v-if="task" class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
     <nuxt-link-locale to="/home" class="text-xs font-semibold text-primary">{{ t("runner.backHome") }}</nuxt-link-locale>
     <PageHeading class="mt-4" :title="task.title" :lead="task.brief">
-      <VBadge :tone="store.submission ? 'info' : 'warning'">
-        {{ store.submission ? t("task.awaiting") : t("task.due", { date: formatDate(task.dueOn, locale) }) }}
+      <VBadge :tone="submission ? 'info' : 'warning'">
+        {{ submission ? t("task.awaiting") : t("task.due", { date: formatDate(task.dueOn, locale) }) }}
       </VBadge>
     </PageHeading>
 
@@ -18,20 +18,20 @@
         </ul>
       </section>
 
-      <section v-if="store.submission" class="sm-card motion-slide-up h-fit p-5">
-        <h2 class="text-sm font-bold">{{ t("task.submitted", { date: formatDate(store.submission.submittedOn, locale) }) }}</h2>
+      <section v-if="submission" class="sm-card motion-slide-up h-fit p-5">
+        <h2 class="text-sm font-bold">{{ t("task.submitted", { date: formatDate(submission.submittedOn, locale) }) }}</h2>
         <dl class="mt-3 grid gap-3 text-sm">
           <div>
             <dt class="text-xs text-content-secondary">{{ t("task.repository") }}</dt>
-            <dd class="break-all" dir="ltr">{{ store.submission.repositoryUrl }}</dd>
+            <dd class="break-all" dir="ltr">{{ submission.repositoryUrl }}</dd>
           </div>
-          <div v-if="store.submission.previewUrl">
+          <div v-if="submission.previewUrl">
             <dt class="text-xs text-content-secondary">{{ t("task.preview") }}</dt>
-            <dd class="break-all" dir="ltr">{{ store.submission.previewUrl }}</dd>
+            <dd class="break-all" dir="ltr">{{ submission.previewUrl }}</dd>
           </div>
-          <div v-if="store.submission.notes">
+          <div v-if="submission.notes">
             <dt class="text-xs text-content-secondary">{{ t("task.notes") }}</dt>
-            <dd class="whitespace-pre-line" dir="auto">{{ store.submission.notes }}</dd>
+            <dd class="whitespace-pre-line" dir="auto">{{ submission.notes }}</dd>
           </div>
         </dl>
       </section>
@@ -52,7 +52,7 @@
           <textarea v-model="notes" rows="4" maxlength="500" dir="auto" class="sm-input" />
         </label>
         <button type="submit" class="sm-btn sm-btn-primary min-h-11 text-sm">
-          <Icon name="material-symbols:upload" class="size-4" />{{ t("task.submit") }}
+          <Icon name="material-symbols:upload" class="sm-arrow-up size-4" />{{ t("task.submit") }}
         </button>
       </form>
     </div>
@@ -71,11 +71,14 @@ definePageMeta({ middleware: "trainee" });
 const task = tasks.find((item) => item.id === route.params.id);
 if (!task) throw createError({ statusCode: 404, fatal: true });
 
-const isUrl = (value: string) => /^https?:\/\/[^\s/]+\.[^\s]+$/.test(value);
+const retests = useRetestStore();
+const key = computed(() => retests.keyFor(task.id));
+const submission = computed(() => store.get(key.value));
+
 const { handleSubmit, errors, defineField } = useForm<{ repositoryUrl: string; previewUrl: string; notes: string }>({
   validationSchema: {
-    repositoryUrl: (value: string) => isUrl(value ?? "") || t("task.urlError"),
-    previewUrl: (value: string) => !value || isUrl(value) || t("task.urlError"),
+    repositoryUrl: (value: string) => isWebUrl(value ?? "") || t("task.urlError"),
+    previewUrl: (value: string) => !value || isWebUrl(value) || t("task.urlError"),
   },
 });
 const [repositoryUrl] = defineField("repositoryUrl");
@@ -83,7 +86,7 @@ const [previewUrl] = defineField("previewUrl");
 const [notes] = defineField("notes");
 
 const onSubmit = handleSubmit((values) =>
-  store.submit({ repositoryUrl: values.repositoryUrl, previewUrl: values.previewUrl ?? "", notes: values.notes ?? "" }),
+  store.submit(key.value, { repositoryUrl: values.repositoryUrl, previewUrl: values.previewUrl ?? "", notes: values.notes ?? "" }),
 );
 
 useSeoMeta({

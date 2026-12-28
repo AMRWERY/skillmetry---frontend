@@ -1,19 +1,17 @@
 import type { TaskSubmission } from "~/types/portal";
 
 export const useTaskStore = defineStore("task", () => {
-  const submission = useCookie<TaskSubmission | null>("skillmetry_task", {
-    default: () => null,
+  const submissions = useCookie<Record<string, TaskSubmission>>("skillmetry_tasks", {
+    default: () => ({}),
   });
 
-  const submit = (values: Omit<TaskSubmission, "submittedOn">) => {
-    submission.value = {
-      ...values,
-      submittedOn: new Date().toISOString().slice(0, 10),
-    };
+  const get = (key: string): TaskSubmission | undefined => submissions.value[key];
+  const submit = (key: string, values: Omit<TaskSubmission, "submittedOn">) => {
+    submissions.value[key] = { ...values, submittedOn: todayIso() };
   };
   const reset = () => {
-    submission.value = null;
+    submissions.value = {};
   };
 
-  return { submission, submit, reset };
+  return { get, submit, reset };
 });

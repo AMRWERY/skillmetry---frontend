@@ -49,6 +49,15 @@
       </p>
     </div>
     <div class="flex flex-wrap gap-2">
+      <button
+        type="button"
+        class="sm-btn sm-btn-secondary"
+        @click="assigning = true"
+      >
+        <Icon name="material-symbols:menu-book-outline" class="size-4" />{{
+          t("courses.assign")
+        }}
+      </button>
       <button type="button" class="sm-btn sm-btn-secondary" @click="notBuilt">
         <Icon name="material-symbols:assignment-add-outline" class="size-4" />{{
           t("profile.assign")
@@ -65,6 +74,7 @@
         }}
       </button>
     </div>
+    <AssignDialog v-model="assigning" :trainee-ids="[trainee.id]" />
   </section>
 </template>
 
@@ -74,6 +84,8 @@ import type { Trainee, TraineeProfile } from "~/types/trainee";
 const { t, locale } = useI18n();
 
 const { notBuilt } = useToastStore();
+
+const assigning = ref(false);
 
 defineProps<{ trainee: Trainee; profile?: TraineeProfile }>();
 

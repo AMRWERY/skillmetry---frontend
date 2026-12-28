@@ -1,33 +1,36 @@
 import type { Attempt } from "~/types/portal";
 
-/** The one open demo attempt, kept in a cookie so a reload or a closed tab loses nothing. */
+/** Demo attempts, one per test and try, kept in a cookie so a reload loses nothing. */
 export const useAttemptStore = defineStore("attempt", () => {
-  const attempt = useCookie<Attempt | null>("skillmetry_attempt", {
-    default: () => null,
+  const attempts = useCookie<Record<string, Attempt>>("skillmetry_attempts", {
+    default: () => ({}),
   });
-  const submitted = computed(() => !!attempt.value?.submittedAt);
 
-  const start = () => {
-    attempt.value ??= { startedAt: Date.now(), answers: {}, flagged: [] };
+  const get = (key: string): Attempt | undefined => attempts.value[key];
+  const isSubmitted = (key: string) => !!get(key)?.submittedAt;
+
+  const start = (key: string) => {
+    attempts.value[key] ??= { startedAt: Date.now(), answers: {}, flagged: [] };
   };
-  const answer = (questionId: string, value: string[]) => {
-    if (attempt.value && !submitted.value)
-      attempt.value.answers[questionId] = value;
+  const answer = (key: string, questionId: string, value: string[]) => {
+    const attempt = get(key);
+    if (attempt && !attempt.submittedAt) attempt.answers[questionId] = value;
   };
-  const toggleFlag = (questionId: string) => {
-    if (!attempt.value) return;
-    const { flagged } = attempt.value;
-    attempt.value.flagged = flagged.includes(questionId)
-      ? flagged.filter((id) => id !== questionId)
-      : [...flagged, questionId];
+  const toggleFlag = (key: string, questionId: string) => {
+    const attempt = get(key);
+    if (!attempt) return;
+    attempt.flagged = attempt.flagged.includes(questionId)
+      ? attempt.flagged.filter((id) => id !== questionId)
+      : [...attempt.flagged, questionId];
   };
   // Submitting twice keeps the first submission time.
-  const submit = () => {
-    if (attempt.value) attempt.value.submittedAt ??= Date.now();
+  const submit = (key: string) => {
+    const attempt = get(key);
+    if (attempt) attempt.submittedAt ??= Date.now();
   };
   const reset = () => {
-    attempt.value = null;
+    attempts.value = {};
   };
 
-  return { attempt, submitted, start, answer, toggleFlag, submit, reset };
+  return { get, isSubmitted, start, answer, toggleFlag, submit, reset };
 });

@@ -1,0 +1,101 @@
+/* Card and arrow hover, matching the portfolio. The pointer position and tilt come from
+   layers/core/plugins/interactions.client.ts. Touch screens have no hover, so none of it applies. */
+@property --glow-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --sheen-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.06;
+}
+@property --sheen-size {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 45%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sm-card:not(dialog) {
+    background-image:
+      radial-gradient(
+        16rem circle at var(--mx, 50%) var(--my, 50%),
+        rgb(118 103 247 / var(--glow-alpha)),
+        transparent 70%
+      ),
+      linear-gradient(
+        225deg,
+        rgb(190 220 255 / var(--sheen-alpha)),
+        transparent var(--sheen-size)
+      );
+  }
+  /* Entering and reordering list items keep their own transition. */
+  .sm-card:not(dialog, .sm-list-move, .sm-list-enter-active) {
+    transition:
+      translate 200ms var(--ease-standard),
+      border-color 200ms var(--ease-standard),
+      box-shadow 200ms var(--ease-standard),
+      --glow-alpha 200ms var(--ease-standard),
+      --sheen-alpha 200ms var(--ease-standard),
+      --sheen-size 200ms var(--ease-standard);
+  }
+  .sm-card:not(dialog):hover {
+    translate: 0 -0.25rem;
+    border-color: var(--sm-primary);
+    box-shadow:
+      0 20px 25px -5px rgb(0 0 0 / 0.18),
+      0 8px 10px -6px rgb(0 0 0 / 0.18);
+    --glow-alpha: 0.16;
+    --sheen-alpha: 0.18;
+    --sheen-size: 75%;
+  }
+  .sm-card:not(dialog):hover :is(h2, h3) {
+    color: var(--sm-primary);
+  }
+  /* The older two-pixel lift would stack on top of this one. */
+  .sm-card.motion-interactive:hover {
+    transform: none;
+  }
+
+  /* Arrows move the way they point. translate is in screen space, so RTL flips the sign. */
+  [class*="sm-arrow"] {
+    transition: translate 140ms var(--ease-standard);
+  }
+  :is(a, button):hover .sm-arrow {
+    translate: 0.25rem 0;
+  }
+  :is(a, button):hover .sm-arrow-back {
+    translate: -0.25rem 0;
+  }
+  :is(a, button):hover .sm-arrow-diag {
+    translate: 0.125rem -0.125rem;
+  }
+  :is(a, button):hover .sm-arrow-up {
+    translate: 0 -0.25rem;
+  }
+  :is(a, button):hover .sm-arrow-down {
+    translate: 0 0.125rem;
+  }
+  [dir="rtl"] :is(a, button):hover .sm-arrow {
+    translate: -0.25rem 0;
+  }
+  [dir="rtl"] :is(a, button):hover .sm-arrow-back {
+    translate: 0.25rem 0;
+  }
+  [dir="rtl"] :is(a, button):hover .sm-arrow-diag {
+    translate: -0.125rem -0.125rem;
+  }
+  .sm-btn:has([class*="sm-arrow"]):hover:not(:disabled) {
+    filter: brightness(1.1);
+    translate: 0 -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-card:hover,
+  .sm-btn:hover,
+  :is(a, button):hover [class*="sm-arrow"] {
+    translate: none !important;
+  }
+}

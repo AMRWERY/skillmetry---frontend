@@ -1,4 +1,10 @@
 import type {
+  Assignment,
+  Course,
+  Retest,
+  SkillScore,
+} from "@skillmetry/core/types/learning";
+import type {
   Assessment,
   Feedback,
   PracticalTask,
@@ -41,9 +47,31 @@ export const assessments: Assessment[] = [
     score: 88,
     publishedOn: "2026-12-16",
   },
+  {
+    id: "typescript-generics-quiz",
+    title: "Quiz: TypeScript Generics",
+    summary: "Generic composables, constraints and inference.",
+    minutes: 10,
+    dueOn: "2026-12-20",
+    questionCount: 3,
+    state: "published",
+    score: 52,
+    publishedOn: "2026-12-20",
+  },
+  {
+    id: "pinia-quiz",
+    title: "Quiz: Pinia Stores",
+    summary: "State, getters, actions and store composition.",
+    minutes: 10,
+    dueOn: "2026-12-22",
+    questionCount: 3,
+    state: "published",
+    score: 84,
+    publishedOn: "2026-12-22",
+  },
 ];
 
-export const questions: Question[] = [
+const checkpointQuestions: Question[] = [
   {
     id: "q1",
     kind: "single",
@@ -105,6 +133,129 @@ export const questions: Question[] = [
     section: "Debugging",
     prompt:
       "A composable returns data typed as any. Explain how you would give it a useful type and why that matters.",
+  },
+];
+
+const genericsQuestions: Question[] = [
+  {
+    id: "g1",
+    kind: "single",
+    section: "Generics",
+    prompt: "What does T extends { id: string } require of T?",
+    options: [
+      "T has at least a string id",
+      "T has only a string id",
+      "T is a class",
+      "T is a string",
+    ],
+  },
+  {
+    id: "g2",
+    kind: "single",
+    section: "Generics",
+    prompt: "What type does first([1, 2]) return for function first<T>(list: T[]): T?",
+    options: ["number", "unknown", "any", "number[]"],
+  },
+  {
+    id: "g3",
+    kind: "short",
+    section: "Generics",
+    prompt: "Explain when a composable should be generic.",
+  },
+];
+
+const piniaQuestions: Question[] = [
+  {
+    id: "p1",
+    kind: "single",
+    section: "Pinia",
+    prompt: "What keeps reactivity when destructuring state from a store?",
+    options: ["storeToRefs", "toRaw", "Object spread", "markRaw"],
+  },
+  {
+    id: "p2",
+    kind: "single",
+    section: "Pinia",
+    prompt: "Where should an API call that changes store state live?",
+    options: ["In an action", "In a getter", "In a template", "In a plugin"],
+  },
+  {
+    id: "p3",
+    kind: "short",
+    section: "Pinia",
+    prompt: "Explain how you would roll back a failed optimistic update.",
+  },
+];
+
+export const questionsByTest: Record<string, Question[]> = {
+  "typescript-checkpoint": checkpointQuestions,
+  "typescript-generics-quiz": genericsQuestions,
+  "pinia-quiz": piniaQuestions,
+};
+
+export const courses: Course[] = [
+  {
+    id: "c-ts-generics",
+    title: "TypeScript handbook: Generics",
+    kind: "docs",
+    url: "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+    skill: "typescript",
+    minutes: 40,
+    description: "Type parameters, constraints and inference.",
+  },
+  {
+    id: "c-ts-vue",
+    title: "Vue with TypeScript",
+    kind: "video",
+    url: "https://vuejs.org/guide/typescript/composition-api.html",
+    skill: "typescript",
+    minutes: 30,
+    description: "Typing props, emits, refs and composables.",
+  },
+  {
+    id: "c-pinia",
+    title: "Pinia core concepts",
+    kind: "course",
+    url: "https://pinia.vuejs.org/core-concepts/",
+    skill: "pinia",
+    minutes: 60,
+    description: "Stores, state, getters and actions.",
+  },
+  {
+    id: "c-nuxt-data",
+    title: "Nuxt data fetching",
+    kind: "article",
+    url: "https://nuxt.com/docs/getting-started/data-fetching",
+    skill: "nuxtSsr",
+    minutes: 45,
+    description: "useFetch, useAsyncData and the server boundary.",
+  },
+];
+
+const assigned = { traineeId: "TRN-2041", assignedOn: "2026-12-23", dueOn: "2027-01-05" };
+const genericsReason = "Your TypeScript generics score was 52%.";
+
+export const assignments: Assignment[] = [
+  { ...assigned, id: "a-101", courseId: "c-ts-generics", reason: genericsReason, status: "done" },
+  { ...assigned, id: "a-102", courseId: "c-ts-vue", reason: genericsReason, status: "inProgress" },
+  { ...assigned, id: "a-103", courseId: "c-pinia", reason: "Your first Pinia quiz scored 55%.", status: "done" },
+];
+
+export const retests: Retest[] = [
+  {
+    id: "rt-1",
+    traineeId: "TRN-2041",
+    testId: "typescript-generics-quiz",
+    trigger: { type: "courses", assignmentIds: ["a-101", "a-102"] },
+  },
+];
+
+/** Published results of tests that have already been re-taken. */
+export const comparisons: { testId: string; first: SkillScore[]; latest: SkillScore[] }[] = [
+  {
+    testId: "pinia-quiz",
+    first: [{ skill: "pinia", score: 55 }],
+    latest: [{ skill: "pinia", score: 84 }],
   },
 ];
 

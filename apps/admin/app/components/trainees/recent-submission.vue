@@ -30,7 +30,7 @@
         {{ t("profile.submission.inspect") }}
         <Icon
           name="material-symbols:arrow-forward"
-          class="size-4 rtl:-scale-x-100"
+          class="sm-arrow size-4 rtl:-scale-x-100"
         />
       </button>
     </div>

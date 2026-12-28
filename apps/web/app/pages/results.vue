@@ -65,6 +65,13 @@
       </ul>
     </section>
 
+    <section v-for="item in compared" :key="item.testId" class="sm-card mt-4 p-5">
+      <h2 class="text-sm font-bold">
+        {{ t("comparison.heading") }} · <bdi>{{ item.title }}</bdi>
+      </h2>
+      <VScoreComparison class="mt-3" :rows="item.rows" />
+    </section>
+
     <section class="sm-card mt-4 p-5">
       <h2 class="text-sm font-bold">{{ t("results.feedback") }}</h2>
       <article v-for="item in feedback" :key="item.title" class="mt-3">
@@ -81,11 +88,23 @@
 </template>
 
 <script lang="ts" setup>
-import { account, assessments, feedback, skills } from "~/mocks/portal.mock";
+import {
+  account,
+  assessments,
+  comparisons,
+  feedback,
+  skills,
+} from "~/mocks/portal.mock";
 
 const { t, locale } = useI18n();
 
 const published = assessments.filter((item) => item.state === "published");
+
+const compared = comparisons.map((item) => ({
+  testId: item.testId,
+  title: assessments.find((x) => x.id === item.testId)?.title ?? item.testId,
+  rows: compareScores(item.first, item.latest),
+}));
 
 useSeoMeta({
   title: () => t("results.seo.title"),

@@ -24,7 +24,8 @@
       "assessments": "Assessments",
       "growth": "Growth",
       "administration": "Administration"
-    }
+    },
+    "courses": "Courses"
   },
   "dashboard": {
     "title": "Staff Dashboard",
@@ -241,7 +242,8 @@
       "assessments": "Assessments",
       "skills": "Skills",
       "roadmap": "Roadmap",
-      "activity": "Activity"
+      "activity": "Activity",
+      "courses": "Courses"
     },
     "recommendation": {
       "title": "Stage Recommendation",
@@ -288,5 +290,127 @@
       "coaching": "Internal Coaching Note"
     },
     "seoDescription": "Assessment results, skill evidence and roadmap progress for {name}."
+  },
+  "reviews": {
+    "title": "Review Queue",
+    "subtitle": "Tests and practical tasks from every trainee.",
+    "back": "Back to Review Queue",
+    "empty": "Nothing matches these filters.",
+    "review": "Review",
+    "view": "View",
+    "attempt": "Attempt {n}",
+    "filters": {
+      "state": "State",
+      "all": "All",
+      "needsReview": "Needs review",
+      "published": "Published",
+      "cohort": "Cohort",
+      "search": "Search trainee or test…"
+    },
+    "kind": {
+      "quiz": "Quiz",
+      "task": "Practical task"
+    },
+    "state": {
+      "needsReview": "Needs review",
+      "published": "Published"
+    },
+    "stats": {
+      "waiting": {
+        "label": "Waiting for review",
+        "description": "Submissions not yet published"
+      },
+      "published": {
+        "label": "Published",
+        "description": "Reviews the trainee can see"
+      },
+      "average": {
+        "label": "Average score",
+        "description": "Across published reviews"
+      }
+    },
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "expected": "Expected:",
+    "noAnswer": "No answer",
+    "mark": "Mark (0–4)",
+    "needMark": "Give this answer a mark.",
+    "needComment": "Mark this criterion. Below 3 needs a comment.",
+    "work": "Submitted work",
+    "repository": "Repository",
+    "previewUrl": "Preview",
+    "comment": "Comment",
+    "criteria": {
+      "correctness": "Functional correctness",
+      "structure": "Code structure and component boundaries",
+      "reactivity": "Reactivity, state and data flow",
+      "readability": "Readability and maintainability",
+      "accessibility": "Responsive behavior and accessibility",
+      "errors": "Error handling and edge cases"
+    },
+    "score": "Score",
+    "scoreSoFar": "Score so far",
+    "feedback": "Feedback for the trainee",
+    "publish": "Publish review",
+    "publishedOn": "Published {date}",
+    "publishedToast": "Review published (demo only).",
+    "gaps": "Complete the highlighted items before publishing."
+  },
+  "courses": {
+    "title": "Courses",
+    "subtitle": "Courses and resources you can assign to trainees.",
+    "add": "Add course",
+    "edit": "Edit",
+    "assign": "Assign courses",
+    "assignOne": "Assign",
+    "empty": "No courses match these filters.",
+    "openCount": "Open assignments: {n}",
+    "openLink": "Open {title}",
+    "saved": "Course saved (demo only).",
+    "form": {
+      "title": "Title",
+      "url": "Link",
+      "kind": "Type",
+      "skill": "Skill",
+      "minutes": "Minutes",
+      "description": "Description",
+      "titleError": "Enter a title.",
+      "urlError": "Enter a full link starting with https://",
+      "minutesError": "Enter a number above 0."
+    }
+  },
+  "assign": {
+    "title": "Assign courses",
+    "courses": "Courses",
+    "trainees": "Trainees",
+    "cohort": "All of {id}",
+    "reason": "Reason (the trainee sees this)",
+    "due": "Due date",
+    "submit": "Assign",
+    "invalid": "Pick a course and a trainee, give a reason and a date from today on.",
+    "result": "Assigned: {created}. Skipped because already open: {skipped}.",
+    "score": "Current score {score}%"
+  },
+  "tests": {
+    "empty": "No tests submitted yet.",
+    "schedule": "Schedule re-test",
+    "retestTitle": "Re-test",
+    "byDate": "On a date",
+    "byCourses": "After courses",
+    "in2weeks": "In 2 weeks",
+    "in1month": "In 1 month",
+    "noCourses": "This trainee has no unfinished courses.",
+    "invalid": "Pick a date from today on, or at least one course.",
+    "scheduled": "Re-test scheduled (demo only).",
+    "reschedule": "Reschedule",
+    "cancel": "Cancel re-test",
+    "cancelled": "Re-test cancelled."
+  },
+  "assigned": {
+    "empty": "No courses assigned yet.",
+    "remove": "Remove",
+    "removed": "Assignment removed.",
+    "saved": "Due date changed.",
+    "badDate": "Pick a date from today on."
   }
 }

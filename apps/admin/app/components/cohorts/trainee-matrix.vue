@@ -98,7 +98,7 @@
                 {{ t("cohort.matrix.artifacts", row.artifacts) }}
                 <Icon
                   name="material-symbols:open-in-new"
-                  class="size-3.5 rtl:-scale-x-100"
+                  class="sm-arrow-diag size-3.5 rtl:-scale-x-100"
                 />
               </button>
               <span v-else class="text-content-secondary">{{

@@ -28,10 +28,14 @@
         <nuxt-link-locale
           v-if="auth.signedIn"
           to="/profile"
-          class="sm-btn sm-btn-secondary size-9 rounded-full p-0"
+          class="rounded-full"
           :aria-label="t('nav.profile')"
         >
-          {{ initials(account.name) }}
+          <VAvatar
+            :name="profile.name"
+            :src="profile.avatar"
+            class="size-9 rounded-full border border-border-strong text-xs pointer-coarse:size-11"
+          />
         </nuxt-link-locale>
         <nuxt-link-locale
           v-else
@@ -77,11 +81,10 @@
 </template>
 
 <script lang="ts" setup>
-import { account } from "~/mocks/portal.mock";
-
 const { t } = useI18n();
 const route = useRoute();
 const auth = useAuthStore();
+const profile = useProfileStore();
 const open = ref(false);
 
 const links = computed(() =>
@@ -89,6 +92,7 @@ const links = computed(() =>
     ? [
         { to: "/home", label: "nav.home" },
         { to: "/assessments", label: "nav.assessments" },
+        { to: "/courses", label: "nav.courses" },
         { to: "/results", label: "nav.results" },
         { to: "/roadmap", label: "nav.roadmap" },
       ]

@@ -7,13 +7,12 @@
           {{ t("dashboard.queue.subtitle") }}
         </p>
       </div>
-      <button
-        type="button"
-        class="cursor-pointer whitespace-nowrap text-xs font-semibold text-primary"
-        @click="notBuilt"
+      <nuxt-link-locale
+        to="/staff/reviews"
+        class="whitespace-nowrap text-xs font-semibold text-primary"
       >
         {{ t("dashboard.queue.viewAll", { n: total }) }}
-      </button>
+      </nuxt-link-locale>
     </div>
 
     <p
@@ -53,9 +52,9 @@
       <p class="text-xs text-content-secondary">
         {{ t("dashboard.queue.showing", { n: reviews.length, total }) }}
       </p>
-      <button type="button" class="sm-btn sm-btn-primary" @click="notBuilt">
+      <nuxt-link-locale to="/staff/reviews" class="sm-btn sm-btn-primary">
         {{ t("dashboard.queue.open") }}
-      </button>
+      </nuxt-link-locale>
     </div>
   </section>
 </template>
@@ -64,8 +63,6 @@
 import type { PendingReview } from "~/types/dashboard";
 
 const { t } = useI18n();
-
-const { notBuilt } = useToastStore();
 
 defineProps<{ reviews: PendingReview[]; total: number }>();
 </script>

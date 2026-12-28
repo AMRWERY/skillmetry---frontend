@@ -46,12 +46,44 @@
         </div>
       </li>
     </ul>
+
+    <ul v-if="retestRows.length" class="sm-stagger mt-4 grid gap-4">
+      <li
+        v-for="item in retestRows"
+        :key="item.id"
+        class="sm-card flex flex-wrap items-center justify-between gap-4 p-5"
+      >
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-primary">{{ t("learning.retest.label") }}</p>
+          <h2 class="text-base font-bold" dir="auto">{{ item.title }}</h2>
+          <p v-if="item.state === 'scheduled'" class="mt-1 text-xs text-content-muted">
+            {{
+              item.trigger.type === "date"
+                ? t("learning.retest.opensOn", { date: formatDate(item.trigger.opensOn, locale) })
+                : t("learning.retest.courses", item.progress)
+            }}
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <VBadge :tone="retestTones[item.state]">{{
+            t(`learning.retest.state.${item.state}`)
+          }}</VBadge>
+          <nuxt-link-locale
+            v-if="item.state === 'open'"
+            :to="item.to"
+            class="sm-btn sm-btn-primary"
+            >{{ t("home.open") }}</nuxt-link-locale
+          >
+        </div>
+      </li>
+    </ul>
   </div>
 </template>
 
 <script lang="ts" setup>
 import type { Tone } from "@skillmetry/ui/types/proficiency";
-import { assessments } from "~/mocks/portal.mock";
+import { assessments, tasks } from "~/mocks/portal.mock";
+import type { RetestState } from "@skillmetry/core/types/learning";
 import type { AssessmentState } from "~/types/portal";
 
 const { t, locale } = useI18n();
@@ -67,10 +99,33 @@ const rows = computed(() =>
   assessments.map((item) => ({
     ...item,
     state:
-      item.state === "open" && attempt.submitted
+      item.state === "open" && attempt.isSubmitted(item.id)
         ? ("submitted" as const)
         : item.state,
   })),
+);
+
+const retests = useRetestStore();
+
+const retestTones: Record<RetestState, Tone> = {
+  scheduled: "neutral",
+  open: "warning",
+  submitted: "info",
+  published: "success",
+};
+
+const retestRows = computed(() =>
+  retests.rows
+    .filter((item) => item.state !== "published")
+    .map((item) => {
+      const task = tasks.find((x) => x.id === item.testId);
+      const test = assessments.find((x) => x.id === item.testId);
+      return {
+        ...item,
+        title: task?.title ?? test?.title ?? item.testId,
+        to: task ? `/tasks/${item.testId}` : `/assessments/${item.testId}`,
+      };
+    }),
 );
 
 useSeoMeta({

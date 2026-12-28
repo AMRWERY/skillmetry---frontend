@@ -31,7 +31,7 @@
               {{ auth.signedIn ? t("landing.continue") : t("landing.start") }}
               <Icon
                 name="material-symbols:arrow-forward"
-                class="size-4 rtl:-scale-x-100"
+                class="sm-arrow size-4 rtl:-scale-x-100"
               />
             </nuxt-link-locale>
             <nuxt-link-locale

@@ -1,0 +1,103 @@
+<template>
+  <div class="space-y-3">
+    <div class="flex justify-end">
+      <button
+        type="button"
+        class="sm-btn sm-btn-primary"
+        @click="assigning = true"
+      >
+        <Icon name="material-symbols:add" class="size-4" />{{
+          t("courses.assign")
+        }}
+      </button>
+    </div>
+    <p
+      v-if="!rows.length"
+      class="sm-card p-10 text-center text-sm text-content-secondary"
+    >
+      {{ t("assigned.empty") }}
+    </p>
+    <ul v-else class="space-y-3">
+      <li v-for="row in rows" :key="row.id" class="sm-card space-y-2 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold" dir="auto">{{ row.title }}</h2>
+          <VBadge :tone="row.overdue ? 'danger' : tones[row.status]">{{
+            row.overdue
+              ? t("learning.overdue")
+              : t(`learning.status.${row.status}`)
+          }}</VBadge>
+        </div>
+        <p class="text-xs text-content-secondary" dir="auto">{{ row.reason }}</p>
+        <p v-if="row.status === 'done'" class="text-xs text-content-muted">
+          {{ t("learning.due", { date: formatDate(row.dueOn, locale) }) }}
+        </p>
+        <div v-else class="flex flex-wrap items-center gap-2">
+          <label class="flex items-center gap-2 text-xs font-semibold">
+            {{ t("assign.due") }}
+            <input
+              type="date"
+              class="sm-input"
+              :value="row.dueOn"
+              :min="todayIso()"
+              @change="changeDue(row.id, $event)"
+            />
+          </label>
+          <button
+            type="button"
+            class="sm-btn sm-btn-secondary ms-auto"
+            @click="remove(row.id)"
+          >
+            <Icon name="material-symbols:delete-outline" class="size-4" />{{
+              t("assigned.remove")
+            }}
+          </button>
+        </div>
+      </li>
+    </ul>
+    <AssignDialog v-model="assigning" :trainee-ids="[traineeId]" />
+  </div>
+</template>
+
+<script lang="ts" setup>
+import type { AssignmentStatus } from "@skillmetry/core/types/learning";
+import type { Tone } from "@skillmetry/ui/types/proficiency";
+
+const { t, locale } = useI18n();
+const store = useCourseStore();
+const { show } = useToastStore();
+
+const props = defineProps<{ traineeId: string }>();
+
+const tones: Record<AssignmentStatus, Tone> = {
+  notStarted: "neutral",
+  inProgress: "info",
+  done: "success",
+};
+
+const rows = computed(() =>
+  store.assignments
+    .filter((item) => item.traineeId === props.traineeId)
+    .map((item) => ({
+      ...item,
+      title:
+        store.courses.find((x) => x.id === item.courseId)?.title ??
+        item.courseId,
+      overdue: isOverdue(item, todayIso()),
+    })),
+);
+
+const assigning = ref(false);
+
+const changeDue = (id: string, event: Event) => {
+  const input = event.target as HTMLInputElement;
+  if (store.changeDue(id, input.value)) return show(t("assigned.saved"));
+  // Put the old date back when the new one is refused.
+  input.value = rows.value.find((row) => row.id === id)?.dueOn ?? "";
+  show(t("assigned.badDate"));
+};
+
+const remove = (id: string) => {
+  store.remove(id);
+  show(t("assigned.removed"));
+};
+</script>

@@ -1,7 +1,7 @@
 <template>
   <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <PageHeading
-      :title="t('home.greeting', { name: account.name.split(' ')[0] })"
+      :title="t('home.greeting', { name: profile.name.split(' ')[0] })"
       :lead="t('home.lead')"
     />
 
@@ -61,10 +61,10 @@
             <p class="text-sm font-bold" dir="auto">{{ task.title }}</p>
             <VBadge
               class="mt-2"
-              :tone="taskStore.submission ? 'info' : 'warning'"
+              :tone="taskStore.get(retestStore.keyFor(task.id)) ? 'info' : 'warning'"
             >
               {{
-                taskStore.submission
+                taskStore.get(retestStore.keyFor(task.id))
                   ? t("task.awaiting")
                   : t("task.due", { date: formatDate(task.dueOn, locale) })
               }}
@@ -95,6 +95,35 @@
           </p>
         </div>
       </article>
+
+      <article class="sm-card p-5 lg:col-span-3">
+        <h2 class="text-xs font-semibold text-content-secondary">
+          {{ t("home.courses") }}
+        </h2>
+        <ul v-if="openCourses.length" class="mt-2 divide-y divide-border">
+          <li
+            v-for="row in openCourses"
+            :key="row.id"
+            class="flex flex-wrap items-center justify-between gap-2 py-2"
+          >
+            <p class="text-sm font-bold" dir="auto">{{ row.course.title }}</p>
+            <VBadge :tone="row.overdue ? 'danger' : 'neutral'">{{
+              row.overdue
+                ? t("learning.overdue")
+                : t("learning.due", { date: formatDate(row.dueOn, locale) })
+            }}</VBadge>
+          </li>
+        </ul>
+        <p v-else class="mt-2 text-sm">{{ t("home.noCourses") }}</p>
+        <p v-if="nextRetest" class="mt-3 text-xs text-content-secondary">
+          {{ t("learning.retest.label") }} ·
+          <bdi>{{ titleOf(nextRetest.testId) }}</bdi> ·
+          {{ t(`learning.retest.state.${nextRetest.state}`) }}
+        </p>
+        <nuxt-link-locale to="/courses" class="sm-btn sm-btn-secondary mt-4">{{
+          t("home.viewCourses")
+        }}</nuxt-link-locale>
+      </article>
     </div>
   </div>
 </template>
@@ -111,11 +140,24 @@ import {
 
 const { t, locale } = useI18n();
 const attempt = useAttemptStore();
+const profile = useProfileStore();
 const taskStore = useTaskStore();
 
+const retestStore = useRetestStore();
+const courseStore = useCourseStore();
+
 const next = computed(() =>
-  assessments.find((item) => item.state === "open" && !attempt.submitted),
+  assessments.find((item) => item.state === "open" && !attempt.isSubmitted(item.id)),
 );
+
+const openCourses = computed(() =>
+  courseStore.rows.filter((row) => row.status !== "done").slice(0, 3),
+);
+const nextRetest = computed(() =>
+  retestStore.rows.find((row) => row.state !== "published"),
+);
+const titleOf = (testId: string) =>
+  [...assessments, ...tasks].find((item) => item.id === testId)?.title ?? testId;
 
 const stage = stages.find((item) => item.state === "current");
 

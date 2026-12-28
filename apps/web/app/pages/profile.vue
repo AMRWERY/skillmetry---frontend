@@ -3,20 +3,10 @@
     <PageHeading :title="t('profile.heading')" :lead="t('profile.lead')" />
 
     <div class="sm-stagger grid gap-4">
+      <ProfileEditor />
+
       <section class="sm-card p-5">
-        <div class="flex items-center gap-4">
-          <span
-            class="grid size-16 place-items-center rounded-2xl bg-primary-soft text-xl font-bold text-on-primary-soft"
-            >{{ initials(account.name) }}</span
-          >
-          <div class="min-w-0">
-            <h2 class="text-lg font-bold">{{ account.name }}</h2>
-            <p class="break-all text-sm text-content-secondary" dir="ltr">
-              {{ account.email }}
-            </p>
-          </div>
-        </div>
-        <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+        <dl class="grid gap-4 text-sm sm:grid-cols-2">
           <div v-for="row in details" :key="row.label">
             <dt class="text-xs text-content-secondary">{{ row.label }}</dt>
             <dd class="mt-0.5 font-semibold">{{ row.value }}</dd>
@@ -39,7 +29,7 @@
           >
             <Icon
               name="material-symbols:logout"
-              class="size-4 rtl:-scale-x-100"
+              class="sm-arrow size-4 rtl:-scale-x-100"
             />{{ t("profile.signOut") }}
           </button>
         </div>
@@ -56,6 +46,8 @@ const localePath = useLocalePath();
 const auth = useAuthStore();
 const attempt = useAttemptStore();
 const task = useTaskStore();
+const course = useCourseStore();
+const profile = useProfileStore();
 const { show } = useToastStore();
 
 const details = computed(() => [
@@ -71,6 +63,8 @@ const details = computed(() => [
 const reset = () => {
   attempt.reset();
   task.reset();
+  course.reset();
+  profile.reset();
   show(t("profile.resetDone"));
 };
 const signOut = async () => {

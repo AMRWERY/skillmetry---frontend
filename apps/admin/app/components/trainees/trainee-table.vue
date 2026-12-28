@@ -17,6 +17,13 @@
         </button>
         <button
           type="button"
+          class="sm-btn sm-btn-primary min-h-7"
+          @click="assigning = true"
+        >
+          {{ t("courses.assign") }}
+        </button>
+        <button
+          type="button"
           class="sm-btn sm-btn-secondary min-h-7"
           @click="notBuilt"
         >
@@ -291,6 +298,7 @@
       </p>
       <VPagination />
     </div>
+    <AssignDialog v-model="assigning" :trainee-ids="selected" />
   </section>
 </template>
 
@@ -348,6 +356,8 @@ const scoreClass = (score: number | null) => {
   if (score === null) return "text-content-secondary";
   return score < 40 ? "text-danger" : "text-primary";
 };
+
+const assigning = ref(false);
 
 const selected = ref<string[]>([]);
 // A row hidden by a filter must not stay selected for a bulk action.

@@ -30,7 +30,7 @@
       </ul>
 
       <p
-        v-if="attempt.submitted"
+        v-if="attempts.isSubmitted(key)"
         class="mt-5 rounded-lg bg-info/15 p-3 text-sm"
       >
         {{ t("runner.doneText") }}
@@ -41,7 +41,7 @@
         class="sm-btn sm-btn-primary mt-6 min-h-11 px-5 text-sm"
         @click="start"
       >
-        {{ attempt.attempt ? t("intro.resume") : t("intro.start") }}
+        {{ attempts.get(key) ? t("intro.resume") : t("intro.start") }}
       </button>
     </div>
   </div>
@@ -53,12 +53,14 @@ import { assessments } from "~/mocks/portal.mock";
 const { t } = useI18n();
 const route = useRoute();
 const localePath = useLocalePath();
-const attempt = useAttemptStore();
+const attempts = useAttemptStore();
+const retests = useRetestStore();
 
-const assessment = assessments.find(
-  (item) => item.id === route.params.id && item.state === "open",
-);
-if (!assessment) throw createError({ statusCode: 404, fatal: true });
+const assessment = assessments.find((item) => item.id === route.params.id);
+if (!assessment || (assessment.state !== "open" && !retests.find(assessment.id)))
+  throw createError({ statusCode: 404, fatal: true });
+
+const key = computed(() => retests.keyFor(assessment.id));
 
 const rules = [
   { key: "time", icon: "material-symbols:timer-outline" },
@@ -68,7 +70,7 @@ const rules = [
 ];
 
 const start = async () => {
-  attempt.start();
+  attempts.start(key.value);
   await navigateTo(localePath(`/assessments/${assessment.id}/attempt`));
 };
 
@@ -80,6 +82,13 @@ useSeoMeta({
 });
 
 definePageMeta({
-  middleware: "trainee",
+  middleware: [
+    "trainee",
+    (to) => {
+      // A locked re-test cannot be opened by typing its address.
+      if (useRetestStore().find(String(to.params.id))?.state === "scheduled")
+        return navigateTo(useLocalePath()("/assessments"));
+    },
+  ],
 });
 </script>

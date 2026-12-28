@@ -20,7 +20,9 @@
       "populated": "Populated",
       "loading": "Loading",
       "empty": "No Data"
-    }
+    },
+    "save": "Save",
+    "cancel": "Cancel"
   },
   "bands": {
     "beginner": "Beginner",
@@ -49,5 +51,40 @@
     "switchLanguage": "Switch to Arabic",
     "switchTheme": "Switch theme",
     "mainNav": "Main navigation"
+  },
+  "comparison": {
+    "heading": "Before and after",
+    "skill": "Skill",
+    "first": "First",
+    "latest": "Latest",
+    "change": "Change",
+    "empty": "Nothing to compare yet."
+  },
+  "learning": {
+    "kind": {
+      "course": "Course",
+      "video": "Video",
+      "article": "Article",
+      "docs": "Documentation"
+    },
+    "status": {
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "done": "Done"
+    },
+    "overdue": "Overdue",
+    "minutes": "{n} min",
+    "due": "Due {date}",
+    "retest": {
+      "label": "Re-test",
+      "opensOn": "Opens on {date}",
+      "courses": "{done} of {total} courses done",
+      "state": {
+        "scheduled": "Locked",
+        "open": "Open",
+        "submitted": "Submitted",
+        "published": "Published"
+      }
+    }
   }
 }

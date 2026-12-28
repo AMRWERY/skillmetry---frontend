@@ -117,7 +117,9 @@ defineEmits<{ toggle: [] }>();
 const route = useRoute();
 const { notBuilt } = useToastStore();
 
-const groups: NavGroup[] = [
+const reviews = useReviewStore();
+
+const groups = computed<NavGroup[]>(() => [
   {
     items: [
       { key: "overview", icon: "dashboard-outline", to: "/staff" },
@@ -129,12 +131,18 @@ const groups: NavGroup[] = [
     items: [
       { key: "questionBank", icon: "quiz-outline" },
       { key: "assessmentBuilder", icon: "edit-document-outline" },
-      { key: "reviewQueue", icon: "fact-check-outline", badge: 14 },
+      {
+        key: "reviewQueue",
+        icon: "fact-check-outline",
+        to: "/staff/reviews",
+        badge: reviews.waiting,
+      },
     ],
   },
   {
     key: "growth",
     items: [
+      { key: "courses", icon: "menu-book-outline", to: "/staff/courses" },
       { key: "skills", icon: "hub-outline" },
       { key: "roadmaps", icon: "route-outline" },
       { key: "reports", icon: "bar-chart" },
@@ -148,7 +156,7 @@ const groups: NavGroup[] = [
       { key: "settings", icon: "settings-outline" },
     ],
   },
-];
+]);
 
 // Cohort pages sit under Overview, so it stays highlighted on them.
 const isActive = (item: NavItem) => {

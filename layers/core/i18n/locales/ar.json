@@ -20,7 +20,9 @@
       "populated": "ببيانات",
       "loading": "تحميل",
       "empty": "بلا بيانات"
-    }
+    },
+    "save": "حفظ",
+    "cancel": "إلغاء"
   },
   "bands": {
     "beginner": "مبتدئ",
@@ -49,5 +51,40 @@
     "switchLanguage": "التبديل إلى الإنجليزية",
     "switchTheme": "تبديل المظهر",
     "mainNav": "التنقل الرئيسي"
+  },
+  "comparison": {
+    "heading": "قبل وبعد",
+    "skill": "المهارة",
+    "first": "الأولى",
+    "latest": "الأحدث",
+    "change": "التغيّر",
+    "empty": "لا يوجد ما يُقارَن بعد."
+  },
+  "learning": {
+    "kind": {
+      "course": "دورة",
+      "video": "فيديو",
+      "article": "مقال",
+      "docs": "توثيق"
+    },
+    "status": {
+      "notStarted": "لم يبدأ",
+      "inProgress": "قيد التقدّم",
+      "done": "مكتمل"
+    },
+    "overdue": "متأخر",
+    "minutes": "{n} دقيقة",
+    "due": "الموعد {date}",
+    "retest": {
+      "label": "إعادة الاختبار",
+      "opensOn": "يُفتح في {date}",
+      "courses": "اكتملت {done} من {total} دورات",
+      "state": {
+        "scheduled": "مقفل",
+        "open": "متاح",
+        "submitted": "أُرسل",
+        "published": "منشور"
+      }
+    }
   }
 }

@@ -12,7 +12,8 @@
     "signIn": "Sign in",
     "how": "How it works",
     "measure": "What we measure",
-    "fairness": "Fairness"
+    "fairness": "Fairness",
+    "courses": "Courses"
   },
   "landing": {
     "seo": {
@@ -101,7 +102,10 @@
     "roadmap": "Roadmap progress",
     "viewRoadmap": "View roadmap",
     "task": "Practical task",
-    "feedback": "Latest feedback from {name}"
+    "feedback": "Latest feedback from {name}",
+    "courses": "Assigned to you",
+    "noCourses": "No open courses.",
+    "viewCourses": "View courses"
   },
   "assessments": {
     "seo": {
@@ -199,7 +203,7 @@
       "description": "Your account details and preferences."
     },
     "heading": "Profile",
-    "lead": "Ask your administrator to correct these details.",
+    "lead": "You can change your name and photo. Ask your administrator to correct other details.",
     "id": "Trainee ID",
     "cohort": "Cohort",
     "evaluator": "Evaluator",
@@ -208,6 +212,31 @@
     "demo": "Demo data is stored in this browser.",
     "reset": "Reset demo",
     "resetDone": "Demo data reset.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "name": "Display name",
+    "nameError": "Use 2 to 60 characters.",
+    "saved": "Profile saved (demo only).",
+    "photo": {
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "type": "Choose a PNG, JPEG or WebP image.",
+      "size": "Choose an image up to 10 MB.",
+      "read": "That image could not be read.",
+      "formats": "PNG, JPEG or WebP, up to 10 MB",
+      "updated": "Photo updated (demo only).",
+      "removed": "Photo removed."
+    }
+  },
+  "courses": {
+    "seo": {
+      "title": "My courses",
+      "description": "Courses and resources assigned to you, with reasons and due dates."
+    },
+    "heading": "Courses and resources",
+    "lead": "Assigned by your evaluator.",
+    "empty": "Nothing has been assigned to you yet.",
+    "why": "Why:",
+    "open": "Open",
+    "statusFor": "Progress for {title}"
   }
 }

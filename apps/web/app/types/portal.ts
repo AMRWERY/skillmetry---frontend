@@ -1,3 +1,5 @@
+import type { Assignment, Course } from "@skillmetry/core/types/learning";
+
 export type QuestionKind = "single" | "multiple" | "short";
 
 /** Trainee-facing shape: it has no correct answer, rationale or evaluator note by design (PRD §7.2). */
@@ -69,6 +71,8 @@ export interface TraineeAccount {
   evaluator: string;
   startedOn: string;
 }
+
+export type AssignedCourse = Assignment & { course: Course; overdue: boolean };
 
 export interface TaskSubmission {
   repositoryUrl: string;

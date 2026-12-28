@@ -1,7 +1,7 @@
 <template>
   <div v-if="assessment">
     <section
-      v-if="attempt.submitted"
+      v-if="attempts.isSubmitted(key)"
       class="mx-auto max-w-md px-4 py-24 text-center"
     >
       <Icon
@@ -24,7 +24,7 @@
             {{ assessment.title }}
           </p>
           <ClientOnly>
-            <AttemptTimer :ends-at="endsAt" @expired="attempt.submit" />
+            <AttemptTimer :ends-at="endsAt" @expired="attempts.submit(key)" />
           </ClientOnly>
           <nuxt-link-locale to="/home" class="sm-btn sm-btn-secondary">{{
             t("runner.exit")
@@ -63,7 +63,7 @@
                 :key="current.id"
                 :question="current"
                 :answer="answers[current.id] ?? []"
-                @answer="attempt.answer(current.id, $event)"
+                @answer="attempts.answer(key, current.id, $event)"
               />
             </Transition>
           </div>
@@ -81,7 +81,7 @@
               type="button"
               class="sm-btn sm-btn-secondary"
               :aria-pressed="flagged.includes(current.id)"
-              @click="attempt.toggleFlag(current.id)"
+              @click="attempts.toggleFlag(key, current.id)"
             >
               <Icon
                 :name="
@@ -179,28 +179,31 @@
 </template>
 
 <script lang="ts" setup>
-import { assessments, questions } from "~/mocks/portal.mock";
+import { assessments, questionsByTest } from "~/mocks/portal.mock";
 
 const { t } = useI18n();
 const route = useRoute();
-const attempt = useAttemptStore();
+const attempts = useAttemptStore();
+const retests = useRetestStore();
 
-const assessment = assessments.find(
-  (item) => item.id === route.params.id && item.state === "open",
-);
-if (!assessment) throw createError({ statusCode: 404, fatal: true });
+const assessment = assessments.find((item) => item.id === route.params.id);
+if (!assessment || (assessment.state !== "open" && !retests.find(assessment.id)))
+  throw createError({ statusCode: 404, fatal: true });
+
+const key = computed(() => retests.keyFor(assessment.id));
+const questions = questionsByTest[assessment.id] ?? [];
 
 const index = ref(0);
 const confirming = ref(false);
 const current = computed(() => questions[index.value]);
-const answers = computed(() => attempt.attempt?.answers ?? {});
-const flagged = computed(() => attempt.attempt?.flagged ?? []);
+const answers = computed(() => attempts.get(key.value)?.answers ?? {});
+const flagged = computed(() => attempts.get(key.value)?.flagged ?? []);
 const answeredCount = computed(
   () =>
     questions.filter((question) => answers.value[question.id]?.length).length,
 );
 const endsAt = computed(
-  () => (attempt.attempt?.startedAt ?? 0) + assessment.minutes * 60_000,
+  () => (attempts.get(key.value)?.startedAt ?? 0) + assessment.minutes * 60_000,
 );
 
 const navigatorLabel = (id: string, position: number) => {
@@ -214,7 +217,7 @@ const navigatorLabel = (id: string, position: number) => {
 
 const submit = () => {
   confirming.value = false;
-  attempt.submit();
+  attempts.submit(key.value);
 };
 
 useSeoMeta({
@@ -229,8 +232,12 @@ definePageMeta({
   middleware: [
     "trainee",
     (to) => {
+      const testId = String(to.params.id);
+      const retests = useRetestStore();
+      if (retests.find(testId)?.state === "scheduled")
+        return navigateTo(useLocalePath()("/assessments"));
       // The timer only starts from the instructions page.
-      if (!useAttemptStore().attempt)
+      if (!useAttemptStore().get(retests.keyFor(testId)))
         return navigateTo(to.path.replace(/\/attempt\/?$/, ""));
     },
   ],
