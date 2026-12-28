@@ -9,7 +9,11 @@
   >
     <div
       class="motion-progress h-full rounded-full"
-      :class="tone === 'warning' ? 'bg-warning' : 'bg-linear-to-r from-[#7667F7] to-[#42D6E8] rtl:bg-linear-to-l'"
+      :class="
+        tone === 'warning'
+          ? 'bg-warning'
+          : 'bg-linear-to-r from-[#7667F7] to-[#42D6E8] rtl:bg-linear-to-l'
+      "
       :style="{ width: `${value}%` }"
     />
   </div>

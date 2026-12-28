@@ -1,5 +1,9 @@
 <template>
-  <div ref="box" class="transition duration-700" :class="hidden && 'translate-y-6 opacity-0'">
+  <div
+    ref="box"
+    class="transition duration-700"
+    :class="hidden && 'translate-y-6 opacity-0'"
+  >
     <slot />
   </div>
 </template>

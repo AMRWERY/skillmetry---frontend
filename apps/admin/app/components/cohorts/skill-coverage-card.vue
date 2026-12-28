@@ -30,5 +30,6 @@
 import type { SkillCoverageItem } from "~/types/cohort";
 
 const { t } = useI18n();
+
 defineProps<{ items: SkillCoverageItem[]; total: number }>();
 </script>

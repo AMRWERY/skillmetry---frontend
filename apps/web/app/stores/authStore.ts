@@ -1,6 +1,9 @@
 /** Demo session only: there is no backend yet, so this is not real authentication. */
 export const useAuthStore = defineStore("auth", () => {
-  const session = useCookie<boolean>("skillmetry_trainee", { default: () => false, sameSite: "lax" });
+  const session = useCookie<boolean>("skillmetry_trainee", {
+    default: () => false,
+    sameSite: "lax",
+  });
   const signedIn = computed(() => session.value === true);
 
   const signIn = () => {

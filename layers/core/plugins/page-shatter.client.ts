@@ -17,7 +17,13 @@ export default defineNuxtPlugin((nuxtApp) => {
     pane?.remove();
     pane = undefined;
     // Not on first load, not for query or hash changes, not while the language transition runs.
-    if (!started || to.path === from.path || ui.switchingLocale || reducedMotion.matches) return;
+    if (
+      !started ||
+      to.path === from.path ||
+      ui.switchingLocale ||
+      reducedMotion.matches
+    )
+      return;
     const screen = document.getElementById("__nuxt");
     if (screen) pane = freezePage(screen, lastPointer());
   });

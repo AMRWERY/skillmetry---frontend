@@ -1,4 +1,8 @@
-export type TraineeStatus = "awaitingApproval" | "active" | "needsCalibration" | "notAssessed";
+export type TraineeStatus =
+  | "awaitingApproval"
+  | "active"
+  | "needsCalibration"
+  | "notAssessed";
 
 export interface Trainee {
   id: string;
@@ -6,7 +10,12 @@ export interface Trainee {
   cohort: string;
   /** null until the baseline diagnostic places the trainee. */
   stage: { number: number; name: string } | null;
-  assessment: { name: string; score: number | null; verified: number; expected: number };
+  assessment: {
+    name: string;
+    score: number | null;
+    verified: number;
+    expected: number;
+  };
   roadmapProgress: number | null;
   evaluator: string | null;
   status: TraineeStatus;
@@ -54,7 +63,13 @@ export interface TraineeProfile {
     rubric: string;
   };
   roadmap: { progress: number; stages: { number: number; name: string }[] };
-  submission: { title: string; submittedOn: string; passed: number; total: number; score: number };
+  submission: {
+    title: string;
+    submittedOn: string;
+    passed: number;
+    total: number;
+    score: number;
+  };
   skills: SkillSnapshotItem[];
   timeline: TimelineEvent[];
   feedback: { title: string; date: string; body: string };

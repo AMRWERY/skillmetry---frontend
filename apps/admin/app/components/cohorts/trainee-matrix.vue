@@ -45,7 +45,11 @@
             </th>
           </tr>
         </thead>
-        <TransitionGroup tag="tbody" name="sm-list" class="divide-y divide-border">
+        <TransitionGroup
+          tag="tbody"
+          name="sm-list"
+          class="divide-y divide-border"
+        >
           <tr v-if="!rows.length">
             <td
               :colspan="columns.length"
@@ -145,11 +149,13 @@
 import type { CohortTrainee, StageStatus } from "~/types/cohort";
 
 const { t } = useI18n();
-const props = defineProps<{ trainees: CohortTrainee[]; total: number }>();
 
 const { notBuilt } = useToastStore();
 
+const props = defineProps<{ trainees: CohortTrainee[]; total: number }>();
+
 const filters = ["all", "awaitingApproval", "notAssessed"] as const;
+
 const filter = ref<(typeof filters)[number]>("all");
 
 const matches: Record<
@@ -160,6 +166,7 @@ const matches: Record<
   awaitingApproval: (trainee) => trainee.status === "awaitingApproval",
   notAssessed: (trainee) => trainee.score === null,
 };
+
 const rows = computed(() => props.trainees.filter(matches[filter.value]));
 
 const statusTone = {

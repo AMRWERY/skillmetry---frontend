@@ -8,7 +8,9 @@
     </span>
     <span>
       <span class="block text-[13px] font-semibold">{{ name }}</span>
-      <span class="block whitespace-nowrap font-mono text-[11px] font-normal text-content-secondary">
+      <span
+        class="block whitespace-nowrap font-mono text-[11px] font-normal text-content-secondary"
+      >
         <bdi>{{ id }}</bdi> · <bdi>{{ cohort }}</bdi>
       </span>
     </span>

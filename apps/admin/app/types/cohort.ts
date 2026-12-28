@@ -1,6 +1,10 @@
 export type Track = "vue" | "nuxt";
 
-export type StageStatus = "awaitingApproval" | "approved" | "needsCalibration" | "pendingBaseline";
+export type StageStatus =
+  | "awaitingApproval"
+  | "approved"
+  | "needsCalibration"
+  | "pendingBaseline";
 
 export interface CohortTrainee {
   id: string;

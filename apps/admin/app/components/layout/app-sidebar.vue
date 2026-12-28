@@ -109,6 +109,7 @@ import { NuxtLinkLocale } from "#components";
 import type { NavGroup, NavItem } from "~/types/navigation";
 
 const { t } = useI18n();
+
 const props = defineProps<{ collapsed: boolean }>();
 
 defineEmits<{ toggle: [] }>();
@@ -153,7 +154,8 @@ const groups: NavGroup[] = [
 const isActive = (item: NavItem) => {
   if (!item.to) return false;
   const path = route.path.replace(/^\/(en|ar)/, "");
-  if (item.to === "/staff") return path === "/staff" || path.startsWith("/staff/cohorts");
+  if (item.to === "/staff")
+    return path === "/staff" || path.startsWith("/staff/cohorts");
   return path.startsWith(item.to);
 };
 

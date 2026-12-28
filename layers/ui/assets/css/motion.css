@@ -4,62 +4,108 @@
   --motion-base: 220ms;
   --motion-slow: 320ms;
   --motion-enter: 420ms;
-  --ease-standard: cubic-bezier(.2, .8, .2, 1);
-  --ease-emphasis: cubic-bezier(.16, 1, .3, 1);
-  --ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 .motion-color {
-  transition: color var(--motion-base) var(--ease-standard),
-              background-color var(--motion-base) var(--ease-standard),
-              border-color var(--motion-base) var(--ease-standard),
-              box-shadow var(--motion-base) var(--ease-standard);
+  transition:
+    color var(--motion-base) var(--ease-standard),
+    background-color var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard);
 }
 
 .motion-interactive {
-  transition: transform var(--motion-fast) var(--ease-standard),
-              color var(--motion-base) var(--ease-standard),
-              background-color var(--motion-base) var(--ease-standard),
-              border-color var(--motion-base) var(--ease-standard),
-              box-shadow var(--motion-base) var(--ease-standard);
+  transition:
+    transform var(--motion-fast) var(--ease-standard),
+    color var(--motion-base) var(--ease-standard),
+    background-color var(--motion-base) var(--ease-standard),
+    border-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard);
 }
-.motion-interactive:hover { transform: translateY(-2px); }
-.motion-interactive:active { transform: translateY(0) scale(.985); }
+.motion-interactive:hover {
+  transform: translateY(-2px);
+}
+.motion-interactive:active {
+  transform: translateY(0) scale(0.985);
+}
 
-.motion-page-enter { animation: sm-page-enter var(--motion-enter) var(--ease-emphasis) both; }
-.motion-fade-in { animation: sm-fade-in var(--motion-base) var(--ease-standard) both; }
-.motion-slide-up { animation: sm-slide-up var(--motion-slow) var(--ease-emphasis) both; }
-.motion-progress { transform-origin: left center; animation: sm-progress-in 760ms var(--ease-emphasis) both; }
-[dir="rtl"] .motion-progress { transform-origin: right center; }
-.motion-pulse-soft { animation: sm-pulse-soft 2.8s ease-in-out infinite; }
+.motion-page-enter {
+  animation: sm-page-enter var(--motion-enter) var(--ease-emphasis) both;
+}
+.motion-fade-in {
+  animation: sm-fade-in var(--motion-base) var(--ease-standard) both;
+}
+.motion-slide-up {
+  animation: sm-slide-up var(--motion-slow) var(--ease-emphasis) both;
+}
+.motion-progress {
+  transform-origin: left center;
+  animation: sm-progress-in 760ms var(--ease-emphasis) both;
+}
+[dir="rtl"] .motion-progress {
+  transform-origin: right center;
+}
+.motion-pulse-soft {
+  animation: sm-pulse-soft 2.8s ease-in-out infinite;
+}
 
 @keyframes sm-page-enter {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes sm-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes sm-slide-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @keyframes sm-progress-in {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 @keyframes sm-pulse-soft {
-  0%, 100% { opacity: .72; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     transition-delay: 0ms !important;
   }
@@ -72,44 +118,85 @@
   mix-blend-mode: normal;
 }
 /* Theme: the new look grows out of the click point. */
-html[data-vt="theme"]::view-transition-old(root) { z-index: 1; }
-html[data-vt="theme"]::view-transition-new(root) { z-index: 2; }
+html[data-vt="theme"]::view-transition-old(root) {
+  z-index: 1;
+}
+html[data-vt="theme"]::view-transition-new(root) {
+  z-index: 2;
+}
 /* Language: the old page fades and blurs away, the new one settles in. */
-html[data-vt="locale"]::view-transition-old(root) { animation: sm-vt-out .3s ease both; }
-html[data-vt="locale"]::view-transition-new(root) { animation: sm-vt-in .45s ease .1s both; }
+html[data-vt="locale"]::view-transition-old(root) {
+  animation: sm-vt-out 0.3s ease both;
+}
+html[data-vt="locale"]::view-transition-new(root) {
+  animation: sm-vt-in 0.45s ease 0.1s both;
+}
 @keyframes sm-vt-out {
-  to { opacity: 0; filter: blur(8px); transform: scale(.985); }
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.985);
+  }
 }
 @keyframes sm-vt-in {
-  from { opacity: 0; filter: blur(8px); transform: scale(1.015); }
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(1.015);
+  }
 }
 
 /* Mobile sidebar drawer: the panel slides in from the inline-start edge over a fading backdrop. */
 .sm-drawer-enter-active,
-.sm-drawer-leave-active { transition: visibility var(--motion-slow); }
+.sm-drawer-leave-active {
+  transition: visibility var(--motion-slow);
+}
 .sm-drawer-panel,
 .sm-drawer-backdrop {
-  transition: transform var(--motion-slow) var(--ease-emphasis), opacity var(--motion-slow) var(--ease-standard);
+  transition:
+    transform var(--motion-slow) var(--ease-emphasis),
+    opacity var(--motion-slow) var(--ease-standard);
 }
 .sm-drawer-enter-from .sm-drawer-backdrop,
-.sm-drawer-leave-to .sm-drawer-backdrop { opacity: 0; }
+.sm-drawer-leave-to .sm-drawer-backdrop {
+  opacity: 0;
+}
 .sm-drawer-enter-from .sm-drawer-panel,
-.sm-drawer-leave-to .sm-drawer-panel { transform: translateX(-100%); }
+.sm-drawer-leave-to .sm-drawer-panel {
+  transform: translateX(-100%);
+}
 [dir="rtl"] .sm-drawer-enter-from .sm-drawer-panel,
-[dir="rtl"] .sm-drawer-leave-to .sm-drawer-panel { transform: translateX(100%); }
+[dir="rtl"] .sm-drawer-leave-to .sm-drawer-panel {
+  transform: translateX(100%);
+}
 
 /* Every control answers hover and press. In the base layer so utility classes can override it. */
 @layer base {
-  button, a, input, select, textarea {
-    transition: color var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard),
-      border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard),
-      opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition:
+      color var(--motion-fast) var(--ease-standard),
+      background-color var(--motion-fast) var(--ease-standard),
+      border-color var(--motion-fast) var(--ease-standard),
+      box-shadow var(--motion-fast) var(--ease-standard),
+      opacity var(--motion-fast) var(--ease-standard),
+      transform var(--motion-fast) var(--ease-standard);
   }
-  button:not(:disabled):active, a[href]:active { transform: scale(.98); }
-  input[type="checkbox"]:checked { animation: sm-pop var(--motion-base) var(--ease-emphasis); }
+  button:not(:disabled):active,
+  a[href]:active {
+    transform: scale(0.98);
+  }
+  input[type="checkbox"]:checked {
+    animation: sm-pop var(--motion-base) var(--ease-emphasis);
+  }
 }
 @keyframes sm-pop {
-  50% { transform: scale(1.2); }
+  50% {
+    transform: scale(1.2);
+  }
 }
 
 /* Moving between pages: the old screen breaks like glass (app/utils/glass-shatter.ts). */
@@ -145,33 +232,76 @@ html[data-vt="locale"]::view-transition-new(root) { animation: sm-vt-in .45s eas
   stroke: color-mix(in srgb, var(--sm-primary) 45%, white);
   stroke-width: 2.5px;
 }
-.sm-shatter-cracked .sm-shard-edge { opacity: 1; transition: opacity 80ms linear; }
+.sm-shatter-cracked .sm-shard-edge {
+  opacity: 1;
+  transition: opacity 80ms linear;
+}
 
 /* A page's sections arrive one after another. "backwards" leaves no transform behind afterwards. */
-.sm-stagger > * { animation: sm-slide-up var(--motion-slow) var(--ease-emphasis) backwards; }
-.sm-stagger > :nth-child(2) { animation-delay: 60ms; }
-.sm-stagger > :nth-child(3) { animation-delay: 120ms; }
-.sm-stagger > :nth-child(4) { animation-delay: 180ms; }
-.sm-stagger > :nth-child(n + 5) { animation-delay: 240ms; }
+.sm-stagger > * {
+  animation: sm-slide-up var(--motion-slow) var(--ease-emphasis) backwards;
+}
+.sm-stagger > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.sm-stagger > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.sm-stagger > :nth-child(4) {
+  animation-delay: 180ms;
+}
+.sm-stagger > :nth-child(n + 5) {
+  animation-delay: 240ms;
+}
 
 /* Swapping content in place: tabs, loading states, status badges. */
 .sm-swap-enter-active,
-.sm-swap-leave-active { transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard); }
-.sm-swap-enter-from { opacity: 0; transform: translateY(8px); }
-.sm-swap-leave-to { opacity: 0; }
+.sm-swap-leave-active {
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
+}
+.sm-swap-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.sm-swap-leave-to {
+  opacity: 0;
+}
 
 /* Rows that appear or reorder after filtering. Removed rows leave at once so tables never jump. */
-.sm-list-enter-active { transition: opacity var(--motion-slow) var(--ease-standard), transform var(--motion-slow) var(--ease-emphasis); }
-.sm-list-move { transition: transform var(--motion-slow) var(--ease-emphasis); }
-.sm-list-enter-from { opacity: 0; transform: translateY(8px); }
-.sm-list-leave-active { display: none; }
+.sm-list-enter-active {
+  transition:
+    opacity var(--motion-slow) var(--ease-standard),
+    transform var(--motion-slow) var(--ease-emphasis);
+}
+.sm-list-move {
+  transition: transform var(--motion-slow) var(--ease-emphasis);
+}
+.sm-list-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.sm-list-leave-active {
+  display: none;
+}
 
 /* Bars that open above content, and toasts. */
 .sm-reveal-enter-active,
 .sm-reveal-leave-active,
 .sm-toast-enter-active,
-.sm-toast-leave-active { transition: opacity var(--motion-base) var(--ease-standard), transform var(--motion-base) var(--ease-emphasis); }
+.sm-toast-leave-active {
+  transition:
+    opacity var(--motion-base) var(--ease-standard),
+    transform var(--motion-base) var(--ease-emphasis);
+}
 .sm-reveal-enter-from,
-.sm-reveal-leave-to { opacity: 0; transform: translateY(-8px); }
+.sm-reveal-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
 .sm-toast-enter-from,
-.sm-toast-leave-to { opacity: 0; transform: translateY(14px) scale(.96); }
+.sm-toast-leave-to {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}

@@ -54,7 +54,8 @@
 import type { SkillGap } from "~/types/dashboard";
 
 const { t } = useI18n();
-defineProps<{ gaps: SkillGap[]; total: number }>();
 
 const { notBuilt } = useToastStore();
+
+defineProps<{ gaps: SkillGap[]; total: number }>();
 </script>

@@ -35,7 +35,9 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 const route = useRoute();
+
 const sidebar = useSidebarStore();
+
 const menuOpen = ref(false);
 
 watch(

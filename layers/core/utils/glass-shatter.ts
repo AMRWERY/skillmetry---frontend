@@ -22,7 +22,9 @@ function copyScreen(source: HTMLElement): HTMLElement {
   copy.removeAttribute("id");
   copy.style.cssText = `position:absolute;left:0;top:${-window.scrollY}px;width:100%`;
   // Sticky elements cannot stick inside the copy, so move them down by the scroll distance.
-  copy.querySelector("aside")?.style.setProperty("transform", `translateY(${window.scrollY}px)`);
+  copy
+    .querySelector("aside")
+    ?.style.setProperty("transform", `translateY(${window.scrollY}px)`);
   return copy;
 }
 
@@ -37,7 +39,10 @@ function createShard(shard: Shard, screen: HTMLElement): HTMLElement {
   const edge = document.createElementNS(SVG, "svg");
   edge.classList.add("sm-shard-edge");
   const outline = document.createElementNS(SVG, "polygon");
-  outline.setAttribute("points", shard.corners.map((c) => `${c.x},${c.y}`).join(" "));
+  outline.setAttribute(
+    "points",
+    shard.corners.map((c) => `${c.x},${c.y}`).join(" "),
+  );
   edge.append(outline);
 
   piece.append(screen.cloneNode(true), edge);
@@ -53,7 +58,10 @@ function fall(piece: HTMLElement, shard: Shard, impact: Point, reach: number) {
 
   return piece.animate(
     [
-      { transform: "translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0)", opacity: 1 },
+      {
+        transform: "translate3d(0,0,0) rotateX(0) rotateY(0) rotateZ(0)",
+        opacity: 1,
+      },
       {
         offset: 0.35,
         transform: `translate3d(${(dx / distance) * push * 0.4}px, ${(dy / distance) * push * 0.4}px, 60px) rotateX(${spin() * 0.3}deg) rotateY(${spin() * 0.3}deg) rotateZ(${spin() * 0.1}deg)`,
@@ -65,16 +73,30 @@ function fall(piece: HTMLElement, shard: Shard, impact: Point, reach: number) {
       },
     ],
     // Shards near the impact let go first.
-    { duration: 750, delay: 110 + (distance / reach) * 180, easing: "cubic-bezier(.45,.05,.75,.6)", fill: "forwards" },
+    {
+      duration: 750,
+      delay: 110 + (distance / reach) * 180,
+      easing: "cubic-bezier(.45,.05,.75,.6)",
+      fill: "forwards",
+    },
   ).finished;
 }
 
-export function freezePage(source: HTMLElement, impact: Point): { shatter: () => void; remove: () => void } {
+export function freezePage(
+  source: HTMLElement,
+  impact: Point,
+): { shatter: () => void; remove: () => void } {
   const width = document.documentElement.clientWidth;
   const height = window.innerHeight;
   // Each shard holds a full copy of the screen, so small screens get fewer of them.
   const small = width < 768;
-  const shards = fracture(width, height, impact, small ? 6 : 8, small ? [0.3, 1] : [0.14, 0.42, 1]);
+  const shards = fracture(
+    width,
+    height,
+    impact,
+    small ? 6 : 8,
+    small ? [0.3, 1] : [0.14, 0.42, 1],
+  );
 
   const pane = document.createElement("div");
   pane.className = "sm-shatter";
@@ -90,7 +112,9 @@ export function freezePage(source: HTMLElement, impact: Point): { shatter: () =>
     pane.classList.add("sm-shatter-cracked");
     const reach = Math.hypot(width, height);
     // Remove the pane even if an animation is cancelled, so it can never stay on screen.
-    Promise.allSettled(pieces.map((piece, i) => fall(piece, shards[i]!, impact, reach))).then(remove);
+    Promise.allSettled(
+      pieces.map((piece, i) => fall(piece, shards[i]!, impact, reach)),
+    ).then(remove);
   };
   return { shatter, remove };
 }

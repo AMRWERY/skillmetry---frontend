@@ -10,7 +10,11 @@
         </p>
       </div>
       <Transition name="sm-swap" mode="out-in">
-        <VBadge :key="trainee.status" :tone="trainee.status === 'approved' ? 'success' : 'warning'">{{ t(`status.${trainee.status}`) }}</VBadge>
+        <VBadge
+          :key="trainee.status"
+          :tone="trainee.status === 'approved' ? 'success' : 'warning'"
+          >{{ t(`status.${trainee.status}`) }}</VBadge
+        >
       </Transition>
     </div>
     <div class="mt-4 rounded-xl border border-border bg-canvas p-3">
@@ -39,9 +43,10 @@
 import type { CohortTrainee } from "~/types/cohort";
 
 const { t } = useI18n();
+
+const { notBuilt } = useToastStore();
+
 defineProps<{ trainee: CohortTrainee }>();
 
 defineEmits<{ approve: [] }>();
-
-const { notBuilt } = useToastStore();
 </script>

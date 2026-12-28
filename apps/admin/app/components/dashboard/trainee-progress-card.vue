@@ -67,6 +67,7 @@
 import type { StageProgress } from "~/types/dashboard";
 
 const { t } = useI18n();
+
 defineProps<{ stages: StageProgress[]; notAssessed: number }>();
 
 const barColors = [
@@ -75,5 +76,6 @@ const barColors = [
   "bg-[#A78BFA]",
   "bg-[#42D6E8]",
 ];
+
 const gridLines = [100, 66, 33, 0];
 </script>

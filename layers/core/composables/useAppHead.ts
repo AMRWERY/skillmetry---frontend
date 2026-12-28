@@ -15,7 +15,8 @@ export function useAppHead() {
   });
 
   useHead({
-    titleTemplate: (title) => (title && title !== "Skillmetry" ? `${title} · Skillmetry` : "Skillmetry"),
+    titleTemplate: (title) =>
+      title && title !== "Skillmetry" ? `${title} · Skillmetry` : "Skillmetry",
     htmlAttrs: {
       lang: () => locale.value,
       dir: () => localeProperties.value.dir ?? "ltr",

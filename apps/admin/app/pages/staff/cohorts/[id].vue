@@ -46,7 +46,7 @@
       />
       <div class="space-y-5">
         <stage-recommendation :trainee="recommended" @approve="approveStage" />
-     
+
         <skill-coverage-card :items="skillCoverage" :total="cohortSize" />
       </div>
     </div>
@@ -54,25 +54,15 @@
 </template>
 
 <script lang="ts" setup>
-import {
-  cohortSize,
-  cohortTrainees,
-  skillCoverage,
-} from "~/mocks/cohort.mock";
+import { cohortSize, cohortTrainees, skillCoverage } from "~/mocks/cohort.mock";
 import type { Track } from "~/types/cohort";
 
-definePageMeta({ layout: "staff", crumbs: ["cohort.name", "nav.overview"] });
-
 const { t } = useI18n();
+
 const { show, notBuilt } = useToastStore();
-useSeoMeta({
-  title: () => t("cohort.title"),
-  ogTitle: () => t("cohort.title"),
-  description: () => t("cohort.subtitle"),
-  ogDescription: () => t("cohort.subtitle"),
-});
 
 const tracks = ["all", "vue", "nuxt"] as const;
+
 const track = ref<"all" | Track>("all");
 
 const trainees = ref(structuredClone(cohortTrainees));
@@ -83,6 +73,7 @@ const visibleTrainees = computed(() =>
 );
 
 const recommended = computed(() => trainees.value[0]!);
+
 const approveStage = () => {
   recommended.value.status = "approved";
   show(t("cohort.recommendation.approvedDemo"));
@@ -122,4 +113,13 @@ const stats = computed(() =>
     description: t(`cohort.stats.${card.key}.description`),
   })),
 );
+
+definePageMeta({ layout: "staff", crumbs: ["cohort.name", "nav.overview"] });
+
+useSeoMeta({
+  title: () => t("cohort.title"),
+  ogTitle: () => t("cohort.title"),
+  description: () => t("cohort.subtitle"),
+  ogDescription: () => t("cohort.subtitle"),
+});
 </script>

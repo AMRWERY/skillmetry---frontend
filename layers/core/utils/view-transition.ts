@@ -9,10 +9,14 @@ import type { ViewTransitionKind } from "../types/view-transition";
 let point: { x: number; y: number } | null = null;
 
 export function trackPointer() {
-  window.addEventListener("pointerdown", (e) => (point = { x: e.clientX, y: e.clientY }), {
-    capture: true,
-    passive: true,
-  });
+  window.addEventListener(
+    "pointerdown",
+    (e) => (point = { x: e.clientX, y: e.clientY }),
+    {
+      capture: true,
+      passive: true,
+    },
+  );
 }
 
 /** Where the user last pressed; the top centre before any press. */
@@ -23,15 +27,33 @@ export function lastPointer() {
 function revealFromPointer(root: HTMLElement) {
   const x = point?.x ?? window.innerWidth / 2;
   const y = point?.y ?? 0;
-  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
   root.animate(
-    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-    { duration: 500, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+    {
+      clipPath: [
+        `circle(0px at ${x}px ${y}px)`,
+        `circle(${radius}px at ${x}px ${y}px)`,
+      ],
+    },
+    {
+      duration: 500,
+      easing: "ease-in-out",
+      pseudoElement: "::view-transition-new(root)",
+    },
   );
 }
 
-export async function withViewTransition(update: () => unknown, kind: ViewTransitionKind) {
-  if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+export async function withViewTransition(
+  update: () => unknown,
+  kind: ViewTransitionKind,
+) {
+  if (
+    !document.startViewTransition ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
     await update();
     return;
   }

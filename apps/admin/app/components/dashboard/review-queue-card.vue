@@ -64,7 +64,8 @@
 import type { PendingReview } from "~/types/dashboard";
 
 const { t } = useI18n();
-defineProps<{ reviews: PendingReview[]; total: number }>();
 
 const { notBuilt } = useToastStore();
+
+defineProps<{ reviews: PendingReview[]; total: number }>();
 </script>

@@ -1,8 +1,15 @@
 <template>
   <label class="relative inline-flex">
     <span class="sr-only">{{ label }}</span>
-    <select v-model="model" class="sm-btn sm-btn-secondary w-full appearance-none justify-start pe-9 text-start">
-      <option v-for="option in options" :key="option.value" :value="option.value">
+    <select
+      v-model="model"
+      class="sm-btn sm-btn-secondary w-full appearance-none justify-start pe-9 text-start"
+    >
+      <option
+        v-for="option in options"
+        :key="option.value"
+        :value="option.value"
+      >
         {{ label }}: {{ option.label }}
       </option>
     </select>

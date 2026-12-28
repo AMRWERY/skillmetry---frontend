@@ -18,10 +18,7 @@
             {{ t("cohort.name", { id: "2026-Q4" }) }}
           </option>
         </select>
-        <select
-          :class="selectClass"
-          :aria-label="t('dashboard.filters.range')"
-        >
+        <select :class="selectClass" :aria-label="t('dashboard.filters.range')">
           <option v-for="days in [30, 7, 90]" :key="days">
             {{ t("dashboard.filters.lastDays", { n: days }) }}
           </option>
@@ -44,34 +41,34 @@
       <Transition name="sm-swap" mode="out-in">
         <DashboardSkeleton v-if="viewState === 'loading'" />
         <div v-else class="space-y-5">
-        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <VStatCard
-            v-for="stat in stats"
-            :key="stat.key"
-            :label="stat.label"
-            :value="stat.value"
-            :note="stat.note"
-            :description="stat.description"
-            :icon="stat.icon"
-            :tone="stat.tone"
-          />
-        </div>
-        <div class="grid gap-5 xl:grid-cols-5">
-          <TraineeProgressCard
-            class="xl:col-span-3"
-            :stages="data.stages"
-            :not-assessed="data.notAssessed"
-          />
-          <ReviewQueueCard
-            class="xl:col-span-2"
-            :reviews="data.reviews"
-            :total="data.reviewsWaiting"
-          />
-        </div>
-        <div class="grid gap-5 xl:grid-cols-2">
-          <ActivityCard :items="data.activity" />
-          <SkillGapCard :gaps="data.gaps" :total="data.totalTrainees" />
-        </div>
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <VStatCard
+              v-for="stat in stats"
+              :key="stat.key"
+              :label="stat.label"
+              :value="stat.value"
+              :note="stat.note"
+              :description="stat.description"
+              :icon="stat.icon"
+              :tone="stat.tone"
+            />
+          </div>
+          <div class="grid gap-5 xl:grid-cols-5">
+            <TraineeProgressCard
+              class="xl:col-span-3"
+              :stages="data.stages"
+              :not-assessed="data.notAssessed"
+            />
+            <ReviewQueueCard
+              class="xl:col-span-2"
+              :reviews="data.reviews"
+              :total="data.reviewsWaiting"
+            />
+          </div>
+          <div class="grid gap-5 xl:grid-cols-2">
+            <ActivityCard :items="data.activity" />
+            <SkillGapCard :gaps="data.gaps" :total="data.totalTrainees" />
+          </div>
         </div>
       </Transition>
     </div>
@@ -82,21 +79,15 @@
 import { dashboardMock } from "~/mocks/dashboard.mock";
 import type { DashboardData } from "~/types/dashboard";
 
-definePageMeta({ layout: "staff", crumbs: ["nav.staffDashboard"] });
-
 const { t } = useI18n();
 const localePath = useLocalePath();
-useSeoMeta({
-  title: () => t("dashboard.title"),
-  ogTitle: () => t("dashboard.title"),
-  description: () => t("dashboard.subtitle"),
-  ogDescription: () => t("dashboard.subtitle"),
-});
 
 const viewStates = ["populated", "loading", "empty"] as const;
+
 const viewState = ref<(typeof viewStates)[number]>("populated");
 
 const cohort = ref("all");
+
 watch(cohort, (id) => {
   if (id !== "all") navigateTo(localePath(`/staff/cohorts/${id}`));
 });
@@ -110,7 +101,9 @@ const emptyData: DashboardData = {
   activity: [],
   gaps: [],
 };
+
 const isEmpty = computed(() => viewState.value === "empty");
+
 const data = computed(() => (isEmpty.value ? emptyData : dashboardMock));
 
 const stats = computed(() => {
@@ -148,4 +141,13 @@ const stats = computed(() => {
 });
 
 const selectClass = "sm-btn sm-btn-secondary";
+
+definePageMeta({ layout: "staff", crumbs: ["nav.staffDashboard"] });
+
+useSeoMeta({
+  title: () => t("dashboard.title"),
+  ogTitle: () => t("dashboard.title"),
+  description: () => t("dashboard.subtitle"),
+  ogDescription: () => t("dashboard.subtitle"),
+});
 </script>

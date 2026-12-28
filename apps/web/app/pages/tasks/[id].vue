@@ -1,6 +1,6 @@
 <template>
   <div v-if="task" class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-    <NuxtLinkLocale to="/home" class="text-xs font-semibold text-primary">{{ t("runner.backHome") }}</NuxtLinkLocale>
+    <nuxt-link-locale to="/home" class="text-xs font-semibold text-primary">{{ t("runner.backHome") }}</nuxt-link-locale>
     <PageHeading class="mt-4" :title="task.title" :lead="task.brief">
       <VBadge :tone="store.submission ? 'info' : 'warning'">
         {{ store.submission ? t("task.awaiting") : t("task.due", { date: formatDate(task.dueOn, locale) }) }}

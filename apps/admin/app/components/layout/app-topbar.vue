@@ -55,7 +55,9 @@
     </label>
 
     <VToggleLocale />
+
     <VToggleTheme />
+
     <button
       type="button"
       class="sm-btn sm-btn-secondary rounded-full ps-1"
@@ -75,8 +77,9 @@
 </template>
 
 <script lang="ts" setup>
-const route = useRoute();
 const { t } = useI18n();
+const route = useRoute();
+
 const { notBuilt } = useToastStore();
 
 defineEmits<{ openMenu: [] }>();

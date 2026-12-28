@@ -46,9 +46,9 @@
 <script lang="ts" setup>
 import type { Activity } from "~/types/dashboard";
 
-defineProps<{ items: Activity[] }>();
-
 const { t, locale } = useI18n();
+
+defineProps<{ items: Activity[] }>();
 
 const appearance: Record<Activity["type"], { icon: string; class: string }> = {
   approved: {

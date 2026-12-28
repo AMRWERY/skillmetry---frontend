@@ -1,5 +1,10 @@
 <template>
-  <button type="button" class="sm-btn sm-btn-secondary min-w-9 px-2" :aria-label="t('shell.switchLanguage')" @click="switchLanguage">
+  <button
+    type="button"
+    class="sm-btn sm-btn-secondary min-w-9 px-2"
+    :aria-label="t('shell.switchLanguage')"
+    @click="switchLanguage"
+  >
     <Icon name="material-symbols:translate" class="size-4" />
     <span class="uppercase">{{ locale }}</span>
   </button>

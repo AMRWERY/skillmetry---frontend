@@ -4,7 +4,10 @@
     role="status"
   >
     <Transition name="sm-toast">
-      <p v-if="message" class="sm-card bg-surface-elevated px-4 py-2.5 text-sm font-medium shadow-lg">
+      <p
+        v-if="message"
+        class="sm-card bg-surface-elevated px-4 py-2.5 text-sm font-medium shadow-lg"
+      >
         {{ message }}
       </p>
     </Transition>

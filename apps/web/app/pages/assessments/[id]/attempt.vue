@@ -1,47 +1,119 @@
 <template>
   <div v-if="assessment">
-    <section v-if="attempt.submitted" class="mx-auto max-w-md px-4 py-24 text-center">
-      <Icon name="material-symbols:check-circle" class="motion-slide-up size-16 text-success" />
+    <section
+      v-if="attempt.submitted"
+      class="mx-auto max-w-md px-4 py-24 text-center"
+    >
+      <Icon
+        name="material-symbols:check-circle"
+        class="motion-slide-up size-16 text-success"
+      />
       <h1 class="mt-4 text-2xl font-bold">{{ t("runner.done") }}</h1>
-      <p class="mt-2 text-sm text-content-secondary">{{ t("runner.doneText") }}</p>
-      <NuxtLinkLocale to="/home" class="sm-btn sm-btn-primary mt-6">{{ t("runner.backHome") }}</NuxtLinkLocale>
+      <p class="mt-2 text-sm text-content-secondary">
+        {{ t("runner.doneText") }}
+      </p>
+      <nuxt-link-locale to="/home" class="sm-btn sm-btn-primary mt-6">{{
+        t("runner.backHome")
+      }}</nuxt-link-locale>
     </section>
 
     <template v-else-if="current">
       <header class="sticky top-0 z-30 border-b border-border bg-sidebar">
         <div class="mx-auto flex h-16 max-w-4xl items-center gap-3 px-4">
-          <p class="min-w-0 flex-1 truncate text-sm font-bold" dir="auto">{{ assessment.title }}</p>
+          <p class="min-w-0 flex-1 truncate text-sm font-bold" dir="auto">
+            {{ assessment.title }}
+          </p>
           <ClientOnly>
             <AttemptTimer :ends-at="endsAt" @expired="attempt.submit" />
           </ClientOnly>
-          <NuxtLinkLocale to="/home" class="sm-btn sm-btn-secondary">{{ t("runner.exit") }}</NuxtLinkLocale>
+          <nuxt-link-locale to="/home" class="sm-btn sm-btn-secondary">{{
+            t("runner.exit")
+          }}</nuxt-link-locale>
         </div>
-        <VProgress class="h-1! rounded-none!" :value="percentOf(answeredCount, questions.length)" :label="t('runner.progress')" />
+        <VProgress
+          class="h-1! rounded-none!"
+          :value="percentOf(answeredCount, questions.length)"
+          :label="t('runner.progress')"
+        />
       </header>
 
-      <div class="mx-auto grid max-w-4xl gap-4 px-4 py-6 lg:grid-cols-[1fr_13rem]">
+      <div
+        class="mx-auto grid max-w-4xl gap-4 px-4 py-6 lg:grid-cols-[1fr_13rem]"
+      >
         <div>
-          <div class="mb-3 flex items-center justify-between gap-3 text-xs font-semibold text-content-secondary">
-            <p>{{ t("runner.position", { n: index + 1, total: questions.length }) }}</p>
+          <div
+            class="mb-3 flex items-center justify-between gap-3 text-xs font-semibold text-content-secondary"
+          >
+            <p>
+              {{
+                t("runner.position", { n: index + 1, total: questions.length })
+              }}
+            </p>
             <p class="flex items-center gap-1" role="status">
-              <Icon name="material-symbols:check" class="size-4 text-success" />{{ t("runner.saved") }}
+              <Icon
+                name="material-symbols:check"
+                class="size-4 text-success"
+              />{{ t("runner.saved") }}
             </p>
           </div>
 
           <div>
             <Transition name="sm-swap" mode="out-in">
-              <QuestionCard :key="current.id" :question="current" :answer="answers[current.id] ?? []" @answer="attempt.answer(current.id, $event)" />
+              <QuestionCard
+                :key="current.id"
+                :question="current"
+                :answer="answers[current.id] ?? []"
+                @answer="attempt.answer(current.id, $event)"
+              />
             </Transition>
           </div>
 
           <div class="mt-4 flex flex-wrap justify-between gap-2">
-            <button type="button" class="sm-btn sm-btn-secondary" :disabled="index === 0" @click="index--">{{ t("common.prev") }}</button>
-            <button type="button" class="sm-btn sm-btn-secondary" :aria-pressed="flagged.includes(current.id)" @click="attempt.toggleFlag(current.id)">
-              <Icon :name="flagged.includes(current.id) ? 'material-symbols:flag' : 'material-symbols:flag-outline'" class="size-4" :class="flagged.includes(current.id) && 'text-warning'" />
-              {{ flagged.includes(current.id) ? t("runner.unflag") : t("runner.flag") }}
+            <button
+              type="button"
+              class="sm-btn sm-btn-secondary"
+              :disabled="index === 0"
+              @click="index--"
+            >
+              {{ t("common.prev") }}
             </button>
-            <button v-if="index < questions.length - 1" type="button" class="sm-btn sm-btn-primary" @click="index++">{{ t("common.next") }}</button>
-            <button v-else type="button" class="sm-btn sm-btn-primary" @click="confirming = true">{{ t("runner.submit") }}</button>
+            <button
+              type="button"
+              class="sm-btn sm-btn-secondary"
+              :aria-pressed="flagged.includes(current.id)"
+              @click="attempt.toggleFlag(current.id)"
+            >
+              <Icon
+                :name="
+                  flagged.includes(current.id)
+                    ? 'material-symbols:flag'
+                    : 'material-symbols:flag-outline'
+                "
+                class="size-4"
+                :class="flagged.includes(current.id) && 'text-warning'"
+              />
+              {{
+                flagged.includes(current.id)
+                  ? t("runner.unflag")
+                  : t("runner.flag")
+              }}
+            </button>
+            <button
+              v-if="index < questions.length - 1"
+              type="button"
+              class="sm-btn sm-btn-primary"
+              @click="index++"
+            >
+              {{ t("common.next") }}
+            </button>
+            <button
+              v-else
+              type="button"
+              class="sm-btn sm-btn-primary"
+              @click="confirming = true"
+            >
+              {{ t("runner.submit") }}
+            </button>
           </div>
         </div>
 
@@ -51,25 +123,55 @@
               <button
                 type="button"
                 class="sm-btn relative w-full border-border px-0"
-                :class="[answers[question.id]?.length ? 'bg-primary-soft text-on-primary-soft' : 'text-content-secondary', position === index && 'border-primary! border-2']"
+                :class="[
+                  answers[question.id]?.length
+                    ? 'bg-primary-soft text-on-primary-soft'
+                    : 'text-content-secondary',
+                  position === index && 'border-primary! border-2',
+                ]"
                 :aria-current="position === index ? 'step' : undefined"
                 :aria-label="navigatorLabel(question.id, position)"
                 @click="index = position"
               >
                 {{ position + 1 }}
-                <span v-if="flagged.includes(question.id)" class="absolute -top-1 -end-1 size-2.5 rounded-full bg-warning" />
+                <span
+                  v-if="flagged.includes(question.id)"
+                  class="absolute -top-1 -end-1 size-2.5 rounded-full bg-warning"
+                />
               </button>
             </li>
           </ul>
-          <button type="button" class="sm-btn sm-btn-secondary mt-4 w-full" @click="confirming = true">{{ t("runner.submit") }}</button>
+          <button
+            type="button"
+            class="sm-btn sm-btn-secondary mt-4 w-full"
+            @click="confirming = true"
+          >
+            {{ t("runner.submit") }}
+          </button>
         </nav>
       </div>
 
       <VDialog v-model="confirming" :title="t('runner.confirmTitle')">
-        <p>{{ t("runner.confirmText", { answered: answeredCount, total: questions.length, flagged: flagged.length }) }}</p>
+        <p>
+          {{
+            t("runner.confirmText", {
+              answered: answeredCount,
+              total: questions.length,
+              flagged: flagged.length,
+            })
+          }}
+        </p>
         <template #actions>
-          <button type="button" class="sm-btn sm-btn-secondary" @click="confirming = false">{{ t("runner.keepGoing") }}</button>
-          <button type="button" class="sm-btn sm-btn-primary" @click="submit">{{ t("runner.submit") }}</button>
+          <button
+            type="button"
+            class="sm-btn sm-btn-secondary"
+            @click="confirming = false"
+          >
+            {{ t("runner.keepGoing") }}
+          </button>
+          <button type="button" class="sm-btn sm-btn-primary" @click="submit">
+            {{ t("runner.submit") }}
+          </button>
         </template>
       </VDialog>
     </template>
@@ -83,18 +185,9 @@ const { t } = useI18n();
 const route = useRoute();
 const attempt = useAttemptStore();
 
-definePageMeta({
-  layout: "focus",
-  middleware: [
-    "trainee",
-    (to) => {
-      // The timer only starts from the instructions page.
-      if (!useAttemptStore().attempt) return navigateTo(to.path.replace(/\/attempt\/?$/, ""));
-    },
-  ],
-});
-
-const assessment = assessments.find((item) => item.id === route.params.id && item.state === "open");
+const assessment = assessments.find(
+  (item) => item.id === route.params.id && item.state === "open",
+);
 if (!assessment) throw createError({ statusCode: 404, fatal: true });
 
 const index = ref(0);
@@ -102,11 +195,18 @@ const confirming = ref(false);
 const current = computed(() => questions[index.value]);
 const answers = computed(() => attempt.attempt?.answers ?? {});
 const flagged = computed(() => attempt.attempt?.flagged ?? []);
-const answeredCount = computed(() => questions.filter((question) => answers.value[question.id]?.length).length);
-const endsAt = computed(() => (attempt.attempt?.startedAt ?? 0) + assessment.minutes * 60_000);
+const answeredCount = computed(
+  () =>
+    questions.filter((question) => answers.value[question.id]?.length).length,
+);
+const endsAt = computed(
+  () => (attempt.attempt?.startedAt ?? 0) + assessment.minutes * 60_000,
+);
 
 const navigatorLabel = (id: string, position: number) => {
-  const parts = [t("runner.position", { n: position + 1, total: questions.length })];
+  const parts = [
+    t("runner.position", { n: position + 1, total: questions.length }),
+  ];
   if (answers.value[id]?.length) parts.push(t("runner.answered"));
   if (flagged.value.includes(id)) parts.push(t("runner.flagged"));
   return parts.join(", ");
@@ -122,5 +222,17 @@ useSeoMeta({
   ogTitle: () => t("runner.seo.title"),
   description: () => t("intro.description"),
   ogDescription: () => t("intro.description"),
+});
+
+definePageMeta({
+  layout: "focus",
+  middleware: [
+    "trainee",
+    (to) => {
+      // The timer only starts from the instructions page.
+      if (!useAttemptStore().attempt)
+        return navigateTo(to.path.replace(/\/attempt\/?$/, ""));
+    },
+  ],
 });
 </script>
