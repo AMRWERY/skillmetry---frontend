@@ -21,6 +21,7 @@ export function retestState(
 ): RetestState {
   if (retest.publishedOn) return "published";
   if (retest.submittedOn) return "submitted";
+  if (retest.started) return "open";
   if (retest.trigger.type === "date")
     return today >= retest.trigger.opensOn ? "open" : "scheduled";
   const { done, total } = retestProgress(retest, assignments);

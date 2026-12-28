@@ -31,17 +31,29 @@
         <p v-if="row.status === 'done'" class="text-xs text-content-muted">
           {{ t("learning.due", { date: formatDate(row.dueOn, locale) }) }}
         </p>
-        <div v-else class="flex flex-wrap items-center gap-2">
+        <form
+          v-else
+          class="flex flex-wrap items-center gap-2"
+          @submit.prevent="changeDue(row.id, row.dueOn)"
+        >
           <label class="flex items-center gap-2 text-xs font-semibold">
             {{ t("assign.due") }}
             <input
               type="date"
               class="sm-input"
-              :value="row.dueOn"
+              :value="drafts[row.id] ?? row.dueOn"
               :min="todayIso()"
-              @change="changeDue(row.id, $event)"
+              @input="drafts[row.id] = ($event.target as HTMLInputElement).value"
             />
           </label>
+          <!-- Saved on demand: the field reports every half-typed date as a change. -->
+          <button
+            v-if="drafts[row.id] !== undefined && drafts[row.id] !== row.dueOn"
+            type="submit"
+            class="sm-btn sm-btn-primary"
+          >
+            {{ t("assigned.saveDate") }}
+          </button>
           <button
             type="button"
             class="sm-btn sm-btn-secondary ms-auto"
@@ -51,7 +63,7 @@
               t("assigned.remove")
             }}
           </button>
-        </div>
+        </form>
       </li>
     </ul>
     <AssignDialog v-model="assigning" :trainee-ids="[traineeId]" />
@@ -88,12 +100,15 @@ const rows = computed(() =>
 
 const assigning = ref(false);
 
-const changeDue = (id: string, event: Event) => {
-  const input = event.target as HTMLInputElement;
-  if (store.changeDue(id, input.value)) return show(t("assigned.saved"));
-  // Put the old date back when the new one is refused.
-  input.value = rows.value.find((row) => row.id === id)?.dueOn ?? "";
-  show(t("assigned.badDate"));
+/** Dates being typed, by assignment id. */
+const drafts = ref<Record<string, string>>({});
+
+const changeDue = (id: string, current: string) => {
+  const next = drafts.value[id] ?? current;
+  if (next === current) return;
+  if (!store.changeDue(id, next)) return show(t("assigned.badDate"));
+  delete drafts.value[id];
+  show(t("assigned.saved"));
 };
 
 const remove = (id: string) => {

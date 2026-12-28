@@ -35,6 +35,8 @@ export interface Retest {
   traineeId: string;
   testId: string;
   trigger: RetestTrigger;
+  /** The trainee has begun it, so it can no longer lock again. */
+  started?: boolean;
   submittedOn?: string;
   publishedOn?: string;
 }

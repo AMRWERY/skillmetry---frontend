@@ -411,6 +411,7 @@
     "remove": "Remove",
     "removed": "Assignment removed.",
     "saved": "Due date changed.",
-    "badDate": "Pick a date from today on."
+    "badDate": "Pick a date from today on.",
+    "saveDate": "Save date"
   }
 }

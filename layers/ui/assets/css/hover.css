@@ -30,8 +30,8 @@
         transparent var(--sheen-size)
       );
   }
-  /* Entering and reordering list items keep their own transition. */
-  .sm-card:not(dialog, .sm-list-move, .sm-list-enter-active) {
+  /* Cards that are entering, leaving or reordering (lists, toasts, swaps) keep their own transition. */
+  .sm-card:not(dialog, .sm-list-move, [class*="-enter-"], [class*="-leave-"]) {
     transition:
       translate 200ms var(--ease-standard),
       border-color 200ms var(--ease-standard),

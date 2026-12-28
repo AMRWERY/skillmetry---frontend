@@ -13,6 +13,7 @@ export const useRetestStore = defineStore("retest", () => {
       const sentAt = attempts.get(key)?.submittedAt;
       const retest = {
         ...item,
+        started: !!attempts.get(key),
         submittedOn: sentAt
           ? new Date(sentAt).toISOString().slice(0, 10)
           : tasks.get(key)?.submittedOn,

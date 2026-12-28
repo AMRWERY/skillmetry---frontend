@@ -35,3 +35,8 @@ test("submitted and published take over from the trigger", () => {
   assert.equal(retestState(sent, [], "2027-01-01"), "submitted");
   assert.equal(retestState({ ...sent, publishedOn: "2027-01-12" }, [], "2027-01-01"), "published");
 });
+
+test("a re-test that has been started is not locked again", () => {
+  const half = [assignment("a", "done"), assignment("b", "inProgress")];
+  assert.equal(retestState({ ...byCourses, started: true }, half, "2027-01-01"), "open");
+});
