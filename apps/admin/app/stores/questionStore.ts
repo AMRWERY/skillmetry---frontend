@@ -7,17 +7,17 @@ export const useQuestionStore = defineStore("question", () => {
   const find = (id: string) => questions.value.find((item) => item.id === id);
 
   /** Published and archived questions are locked, so assessments cannot change under anyone. */
-  const saveDraft = (input: BankQuestion) => {
+  const saveDraft = (input: BankQuestion, next?: QuestionStatus) => {
     const current = find(input.id);
     if (current && !["draft", "inReview"].includes(current.status)) return false;
-    if (!input.title.trim()) return false;
+    if (saveIssues(input, next ?? current?.status ?? "draft").length) return false;
     const question: BankQuestion = {
       ...(JSON.parse(JSON.stringify(input)) as BankQuestion),
       title: input.title.trim(),
       status: current?.status ?? "draft",
       updatedOn: todayIso(),
     };
-    useAuditStore().record(current ? "updated" : "created", "question", question.title);
+    useAuditStore().record(current ? "updated" : "created", "question", question.title, current, question);
     if (current) Object.assign(current, question);
     else questions.value.unshift(question);
     return true;

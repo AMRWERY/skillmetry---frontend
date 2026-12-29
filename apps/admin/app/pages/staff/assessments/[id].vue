@@ -26,6 +26,7 @@
           <label class="grid gap-1 text-xs font-semibold">
             {{ t("assessments.form.timeLimit") }}
             <input v-model.number="content.timeLimit" type="number" min="1" class="sm-input w-full" />
+            <span v-if="!isPositive(content.timeLimit)" class="text-danger" role="alert">{{ t("assessments.issues.timeLimit") }}</span>
           </label>
           <label class="flex items-center gap-2 text-xs font-semibold">
             <input v-model="content.randomise" type="checkbox" /> {{ t("assessments.form.randomise") }}
@@ -163,6 +164,8 @@ const startDraft = () => {
   store.startDraft(id);
   shown.value = latest(doc.value!).number;
 };
+
+onBeforeUnmount(() => store.endEdit(id));
 
 definePageMeta({ layout: "staff", crumbs: ["nav.assessmentBuilder"], key: (route) => route.path });
 

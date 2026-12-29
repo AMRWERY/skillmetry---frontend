@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { assessmentIssues, assessmentTotals, skillDistribution } from "../utils/assessment-rules.ts";
+import { assessmentIssues, assessmentTotals, keepTimeLimit, skillDistribution } from "../utils/assessment-rules.ts";
 import type { AssessmentContent, BankQuestion } from "../types/authoring.ts";
 
 const q = (id: string, status: BankQuestion["status"]) =>
@@ -19,4 +19,10 @@ test("an archived question blocks publishing", () =>
 test("totals and distribution", () => {
   assert.deepEqual(assessmentTotals(content(), qs), { questions: 1, points: 10, minutes: 5 });
   assert.deepEqual(skillDistribution(content(), qs), [{ skillId: "a", points: 5 }, { skillId: "b", points: 5 }]);
+});
+
+test("a cleared time limit keeps the last valid one", () => {
+  const before = { name: "a", sections: [], timeLimit: 30, randomise: false };
+  assert.equal(keepTimeLimit({ ...before, name: "b", timeLimit: "" as unknown as number }, before).timeLimit, 30);
+  assert.equal(keepTimeLimit({ ...before, timeLimit: 45 }, before).timeLimit, 45);
 });

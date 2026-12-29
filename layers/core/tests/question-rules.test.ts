@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { canMove, questionIssues, toPreview } from "../utils/question-rules.ts";
+import { canMove, pruneAnswer, questionIssues, saveIssues, toPreview } from "../utils/question-rules.ts";
 import type { BankQuestion } from "../types/authoring.ts";
 
 const question = (over: Partial<BankQuestion> = {}): BankQuestion => ({
@@ -29,3 +29,14 @@ test("the preview carries no answer key", () => {
   assert.equal("answer" in preview, false);
   assert.equal("explanation" in preview, false);
 });
+
+test("a plain draft save still rejects cleared numbers", () => {
+  const cleared = question({ points: "" as unknown as number, minutes: NaN, skills: [{ skillId: "a", weight: NaN }] });
+  assert.deepEqual(saveIssues(cleared, "draft"), ["skills", "points", "minutes"]);
+});
+test("an unfinished draft can be saved with a title and valid numbers", () =>
+  assert.deepEqual(saveIssues(question({ prompt: "", skills: [], answer: [] }), "draft"), []));
+test("a question in review must stay complete", () =>
+  assert.deepEqual(saveIssues(question({ prompt: "" }), "inReview"), ["prompt"]));
+test("removing an option removes it from the answer", () =>
+  assert.deepEqual(pruneAnswer(["o1", "o3"], [{ id: "o1", text: "a" }, { id: "o2", text: "b" }]), ["o1"]));

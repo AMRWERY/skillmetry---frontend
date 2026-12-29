@@ -170,13 +170,21 @@ const changeType = (event: Event) => {
 
 const submit = async (status?: QuestionStatus) => {
   form.value.tags = tags.value.split(",").map((tag) => tag.trim()).filter(Boolean);
-  issues.value = status === "inReview" || status === "published" ? questionIssues(form.value) : [];
-  if (!issues.value.length && !form.value.title.trim()) issues.value = ["title"];
-  if (issues.value.length || !store.saveDraft(form.value)) return;
+  const target = status ?? saved.value?.status ?? "draft";
+  issues.value = saveIssues(form.value, target);
+  if (issues.value.length || !store.saveDraft(form.value, target)) return;
   if (status) store.move(form.value.id, status);
   show(t("common.saved"));
   if (isNew) await navigateTo(localePath(`/staff/questions/${form.value.id}`), { replace: true });
 };
+
+// Removing a ticked option must not leave a hidden answer behind.
+watch(
+  () => form.value.options.map((option) => option.id).join(),
+  () => {
+    if (hasOptions.value) form.value.answer = pruneAnswer(form.value.answer, form.value.options);
+  },
+);
 
 const copy = async () => {
   const created = store.copyAsDraft(form.value.id);
@@ -184,7 +192,7 @@ const copy = async () => {
 };
 const archive = () => store.move(form.value.id, "archived");
 
-definePageMeta({ layout: "staff", crumbs: ["nav.questionBank"], key: (route) => route.path });
+definePageMeta({ layout: "staff", crumbs: ["nav.questionBank"], key: (route) => String(route.params.id) });
 
 useSeoMeta({
   title: () => t("questions.editorTitle"),

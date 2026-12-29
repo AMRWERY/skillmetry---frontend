@@ -153,7 +153,7 @@ const removeModule = (moduleId: string) => {
 const previewing = ref(false);
 
 const publish = () => {
-  if (!store.publish(id)) return show(t("roadmaps.fixFirst"));
+  if (checks.value.length || !store.publish(id)) return show(t("roadmaps.fixFirst"));
   load();
   show(t("versions.publishedToast"));
 };
@@ -162,6 +162,8 @@ const startDraft = () => {
   store.startDraft(id);
   shown.value = latest(doc.value!).number;
 };
+
+onBeforeUnmount(() => store.endEdit(id));
 
 definePageMeta({ layout: "staff", crumbs: ["nav.roadmaps"], key: (route) => route.path });
 

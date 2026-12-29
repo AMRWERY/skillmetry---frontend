@@ -52,3 +52,7 @@ export function skillDistribution(
     .map(([skillId, value]) => ({ skillId, points: Math.round(value * 10) / 10 }))
     .sort((a, b) => b.points - a.points);
 }
+
+export function keepTimeLimit(next: AssessmentContent, previous: AssessmentContent): AssessmentContent {
+  return isPositive(next.timeLimit) ? next : { ...next, timeLimit: previous.timeLimit };
+}

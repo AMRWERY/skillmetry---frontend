@@ -1,6 +1,7 @@
 import type {
   BankQuestion,
   QuestionIssue,
+  QuestionOption,
   QuestionPreview,
   QuestionStatus,
 } from "../types/authoring.ts";
@@ -43,4 +44,19 @@ export function canMove(from: QuestionStatus, to: QuestionStatus): boolean {
 export function toPreview(question: BankQuestion): QuestionPreview {
   const { answer, explanation, status, updatedOn, tags, ...preview } = question;
   return preview;
+}
+
+/** What blocks a save. Drafts may be unfinished, but never hold a broken number. */
+export function saveIssues(question: BankQuestion, status: QuestionStatus): QuestionIssue[] {
+  if (status === "inReview" || status === "published") return questionIssues(question);
+  const issues: QuestionIssue[] = [];
+  if (!question.title.trim()) issues.push("title");
+  if (!question.skills.every((item) => isPositive(item.weight))) issues.push("skills");
+  if (!isPositive(question.points)) issues.push("points");
+  if (!isPositive(question.minutes)) issues.push("minutes");
+  return issues;
+}
+
+export function pruneAnswer(answer: string[], options: QuestionOption[]): string[] {
+  return answer.filter((id) => options.some((option) => option.id === id));
 }

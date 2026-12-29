@@ -80,7 +80,7 @@ const save = () => {
   if (!error.value) show(t("common.saved"));
 };
 
-definePageMeta({ layout: "staff", crumbs: ["nav.settings"] });
+definePageMeta({ layout: "staff", crumbs: ["nav.settings"], key: "settings" });
 
 useSeoMeta({
   title: () => t("settings.title"),

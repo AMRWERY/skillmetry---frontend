@@ -20,3 +20,11 @@ export function roadmapIssues(content: RoadmapContent): RoadmapIssue[] {
   });
   return issues;
 }
+
+export function keepEffort(next: RoadmapContent, previous: RoadmapContent): RoadmapContent {
+  const modules = next.modules.map((module) => {
+    const before = previous.modules.find((item) => item.id === module.id);
+    return isPositive(module.effortHours) || !before ? module : { ...module, effortHours: before.effortHours };
+  });
+  return { ...next, modules };
+}
