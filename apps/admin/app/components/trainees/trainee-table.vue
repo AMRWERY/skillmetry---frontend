@@ -186,7 +186,7 @@
         class="divide-y divide-border md:hidden"
       >
         <li v-for="row in rows" :key="row.id" class="space-y-3 p-4 text-xs">
-          <div class="flex items-start gap-3">
+          <div class="flex flex-wrap items-start gap-3">
             <input
               v-model="selected"
               type="checkbox"
@@ -196,7 +196,7 @@
             />
             <nuxt-link-locale
               :to="`/staff/trainees/${row.id}`"
-              class="me-auto rounded-lg"
+              class="me-auto min-w-44 flex-1 rounded-lg"
             >
               <TraineeIdentity
                 :name="row.name"

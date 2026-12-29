@@ -75,20 +75,6 @@
       }
     }
   },
-  "signIn": {
-    "seo": {
-      "title": "Sign in",
-      "description": "Sign in to your Skillmetry trainee account."
-    },
-    "heading": "Welcome back",
-    "lead": "Sign in with your invited account.",
-    "email": "Work email",
-    "password": "Password",
-    "submit": "Sign in",
-    "emailError": "Enter a valid email address.",
-    "passwordError": "Use at least 8 characters.",
-    "demo": "Demo mode: there is no server yet. Any valid email and an 8-character password open the sample account. Do not type a real password."
-  },
   "home": {
     "seo": {
       "title": "My home",
@@ -238,5 +224,18 @@
     "why": "Why:",
     "open": "Open",
     "statusFor": "Progress for {title}"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "lead": "Sign in with your invited account."
+    },
+    "showcase": {
+      "headline": "Know what you can build. Then build what's next.",
+      "measure": "Take a short test and submit real practical work",
+      "map": "Get a Vue and Nuxt roadmap built from your evidence",
+      "grow": "Follow your progress and get reassessed",
+      "snapshot": "Sample skill profile"
+    }
   }
 }

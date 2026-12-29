@@ -1,6 +1,6 @@
 <template>
   <section>
-    <AuthHeading
+    <VAuthHeading
       icon="material-symbols:lock-reset"
       :title="t('auth.reset.title')"
       :lead="t('auth.reset.lead')"
@@ -9,14 +9,14 @@
     <p v-if="done" class="mt-8 rounded-xl bg-success/15 p-4 text-sm" role="status">
       {{ t("auth.reset.done") }}
     </p>
-    <NewPasswordForm
+    <VNewPasswordForm
       v-else
       class="mt-8"
       :submit-label="t('auth.reset.submit')"
       @done="done = true"
     />
 
-    <BackLink />
+    <VBackLink />
   </section>
 </template>
 

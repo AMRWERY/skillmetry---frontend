@@ -27,7 +27,7 @@ system, not a new one.
   trainee profile, and other "not built" buttons inside existing pages, stay as they are.
 - Connecting new content to existing flows: a published assessment does not appear in the
   review queue or the trainee app, and a new skill does not appear in courses or scoring.
-- Changes to `apps/web`.
+- Changes to `apps/web`, apart from the shared auth design (added at the user's request).
 - Chart library, rich-text editor, drag-and-drop library, or any other new dependency.
 
 ## Anti-goals
@@ -129,7 +129,7 @@ Routes are under `/staff`. Build in this order.
 - Reports has its own mock set of 48 trainees matching the dashboard totals, and the CSV
   has one row per filtered trainee.
 - Rich text is a plain multi-line field.
-- "Auth pages" means the admin app; the trainee app already has sign-in.
+- Both apps share the auth design; each has one mock account.
 - Without a backend there are no emailed links, so the reset page is opened by
   URL. There is no invitation page (removed at the user's request).
 - Admin catalog skills use their own string ids; the four existing skill ids are reused

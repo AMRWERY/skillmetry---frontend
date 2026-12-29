@@ -86,5 +86,36 @@
         "published": "Published"
       }
     }
+  },
+  "auth": {
+    "email": "Work email",
+    "password": "Password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "showPassword": "Show password",
+    "emailError": "Enter a valid email address.",
+    "passwordError": "Use at least 8 characters.",
+    "confirmError": "The passwords do not match.",
+    "demo": "Demo account (there is no backend yet):",
+    "back": "Back to sign in",
+    "forgot": {
+      "title": "Forgot password",
+      "lead": "Enter your work email and we will send a reset link.",
+      "submit": "Send reset link",
+      "sent": "If an account exists for that email, a reset link has been sent."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "lead": "Choose a password of 8 or more characters.",
+      "submit": "Save password",
+      "done": "Your password was changed. You can sign in now."
+    },
+    "signIn": {
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "refused": "The email or password is not correct.",
+      "help": "Accounts are by invitation only. If you cannot sign in, ask an admin.",
+      "useDemo": "Fill it in"
+    }
   }
 }

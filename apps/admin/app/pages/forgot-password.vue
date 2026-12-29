@@ -1,6 +1,6 @@
 <template>
   <section>
-    <AuthHeading
+    <VAuthHeading
       icon="material-symbols:key-outline"
       :title="t('auth.forgot.title')"
       :lead="t('auth.forgot.lead')"
@@ -10,11 +10,11 @@
       {{ t("auth.forgot.sent") }}
     </p>
     <form v-else class="mt-8 grid gap-5" novalidate @submit="onSubmit">
-      <EmailField v-model="email" :error="errors.email" />
-      <SubmitButton>{{ t("auth.forgot.submit") }}</SubmitButton>
+      <VEmailField v-model="email" :error="errors.email" />
+      <VSubmitButton>{{ t("auth.forgot.submit") }}</VSubmitButton>
     </form>
 
-    <BackLink />
+    <VBackLink />
   </section>
 </template>
 

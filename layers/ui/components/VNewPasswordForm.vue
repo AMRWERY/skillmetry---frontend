@@ -1,18 +1,18 @@
 <template>
   <form class="grid gap-5" novalidate @submit="onSubmit">
-    <PasswordField
+    <VPasswordField
       v-model="password"
       :label="t('auth.newPassword')"
       autocomplete="new-password"
       :error="errors.password"
     />
-    <PasswordField
+    <VPasswordField
       v-model="confirm"
       :label="t('auth.confirmPassword')"
       autocomplete="new-password"
       :error="errors.confirm"
     />
-    <SubmitButton>{{ submitLabel }}</SubmitButton>
+    <VSubmitButton>{{ submitLabel }}</VSubmitButton>
   </form>
 </template>
 

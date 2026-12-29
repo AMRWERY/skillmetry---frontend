@@ -1,81 +1,97 @@
 <template>
-  <section class="mx-auto max-w-sm px-4 py-16">
-    <h1 class="text-2xl font-bold">{{ t("signIn.heading") }}</h1>
-    <p class="mt-1 text-sm text-content-secondary">{{ t("signIn.lead") }}</p>
+  <section>
+    <VAuthHeading
+      icon="material-symbols:login"
+      :title="t('auth.signIn.title')"
+      :lead="t('auth.signIn.lead')"
+    />
 
-    <form class="sm-card mt-6 grid gap-4 p-5" novalidate @submit="onSubmit">
-      <label class="grid gap-1.5 text-xs font-semibold">
-        {{ t("signIn.email") }}
-        <input
-          v-model="email"
-          type="email"
-          autocomplete="username"
-          dir="ltr"
-          class="sm-input"
-          :aria-invalid="!!errors.email"
-        />
-        <span v-if="errors.email" class="text-danger" role="alert">{{
-          errors.email
-        }}</span>
-      </label>
-      <label class="grid gap-1.5 text-xs font-semibold">
-        {{ t("signIn.password") }}
-        <input
+    <form class="mt-8 grid gap-5" novalidate @submit="onSubmit">
+      <p v-if="refused" class="rounded-xl bg-danger/15 p-3 text-xs" role="alert">
+        {{ t("auth.signIn.refused") }}
+      </p>
+      <VEmailField v-model="email" :error="errors.email" />
+      <div class="grid gap-2">
+        <VPasswordField
           v-model="password"
-          type="password"
+          :label="t('auth.password')"
           autocomplete="current-password"
-          dir="ltr"
-          class="sm-input"
-          :aria-invalid="!!errors.password"
+          :error="errors.password"
         />
-        <span v-if="errors.password" class="text-danger" role="alert">{{
-          errors.password
-        }}</span>
-      </label>
-      <button type="submit" class="sm-btn sm-btn-primary min-h-11 text-sm">
-        {{ t("signIn.submit") }}
-      </button>
+        <NuxtLinkLocale
+          to="/forgot-password"
+          class="justify-self-end text-xs font-semibold text-primary"
+        >
+          {{ t("auth.signIn.forgot") }}
+        </NuxtLinkLocale>
+      </div>
+      <VSubmitButton :loading="loading">{{ t("auth.signIn.submit") }}</VSubmitButton>
     </form>
 
-    <p class="mt-4 rounded-lg bg-info/15 p-3 text-xs">{{ t("signIn.demo") }}</p>
-    <p class="mt-3 text-xs text-content-muted">{{ t("landing.invite") }}</p>
+    <div class="mt-6 flex gap-2.5 rounded-xl border border-border bg-surface p-3.5 text-xs">
+      <Icon name="material-symbols:info-outline" class="size-4 shrink-0 text-info" />
+      <div class="min-w-0 flex-1">
+        <p class="text-content-secondary">{{ t("auth.demo") }}</p>
+        <p class="mt-1 break-all font-semibold" dir="ltr">
+          {{ demoAccount.email }} · {{ demoAccount.password }}
+        </p>
+        <button type="button" class="mt-2 cursor-pointer font-semibold text-primary" @click="fill">
+          {{ t("auth.signIn.useDemo") }}
+        </button>
+      </div>
+    </div>
+    <p class="mt-4 text-center text-xs text-content-muted">
+      {{ t("auth.signIn.help") }}
+    </p>
   </section>
 </template>
 
 <script lang="ts" setup>
+import { demoAccount } from "~/mocks/account.mock";
+
 const { t } = useI18n();
 const localePath = useLocalePath();
 const auth = useAuthStore();
 
-const { handleSubmit, errors, defineField } = useForm<{
-  email: string;
-  password: string;
-}>({
+const loading = ref(false);
+const refused = ref(false);
+
+const { handleSubmit, errors, defineField } = useForm<{ email: string; password: string }>({
+  initialValues: { email: "", password: "" },
   validationSchema: {
-    email: (value: string) =>
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value ?? "") || t("signIn.emailError"),
-    password: (value: string) =>
-      (value ?? "").length >= 8 || t("signIn.passwordError"),
+    email: (value: string) => isEmail(value ?? "") || t("auth.emailError"),
+    password: (value: string) => isPassword(value ?? "") || t("auth.passwordError"),
   },
 });
 const [email] = defineField("email");
 const [password] = defineField("password");
 
-const onSubmit = handleSubmit(async () => {
-  auth.signIn();
+const fill = () => {
+  email.value = demoAccount.email;
+  password.value = demoAccount.password;
+};
+
+const onSubmit = handleSubmit(async (form) => {
+  loading.value = true;
+  refused.value = false;
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  const ok = auth.signIn(form.email, form.password);
+  loading.value = false;
+  if (!ok) return (refused.value = true);
   await navigateTo(localePath("/home"));
 });
 
-useSeoMeta({
-  title: () => t("signIn.seo.title"),
-  ogTitle: () => t("signIn.seo.title"),
-  description: () => t("signIn.seo.description"),
-  ogDescription: () => t("signIn.seo.description"),
-});
-
 definePageMeta({
+  layout: "auth",
   middleware: () => {
     if (useAuthStore().signedIn) return navigateTo(useLocalePath()("/home"));
   },
+});
+
+useSeoMeta({
+  title: () => t("auth.signIn.title"),
+  ogTitle: () => t("auth.signIn.title"),
+  description: () => t("auth.signIn.lead"),
+  ogDescription: () => t("auth.signIn.lead"),
 });
 </script>

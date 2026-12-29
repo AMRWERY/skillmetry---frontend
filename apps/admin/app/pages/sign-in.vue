@@ -1,6 +1,6 @@
 <template>
   <section>
-    <AuthHeading
+    <VAuthHeading
       icon="material-symbols:login"
       :title="t('auth.signIn.title')"
       :lead="t('auth.signIn.lead')"
@@ -10,9 +10,9 @@
       <p v-if="refused" class="rounded-xl bg-danger/15 p-3 text-xs" role="alert">
         {{ t("auth.signIn.refused") }}
       </p>
-      <EmailField v-model="email" :error="errors.email" />
+      <VEmailField v-model="email" :error="errors.email" />
       <div class="grid gap-2">
-        <PasswordField
+        <VPasswordField
           v-model="password"
           :label="t('auth.password')"
           autocomplete="current-password"
@@ -25,7 +25,7 @@
           {{ t("auth.signIn.forgot") }}
         </NuxtLinkLocale>
       </div>
-      <SubmitButton :loading="loading">{{ t("auth.signIn.submit") }}</SubmitButton>
+      <VSubmitButton :loading="loading">{{ t("auth.signIn.submit") }}</VSubmitButton>
     </form>
 
     <div class="mt-6 flex gap-2.5 rounded-xl border border-border bg-surface p-3.5 text-xs">
