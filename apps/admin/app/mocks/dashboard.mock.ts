@@ -51,7 +51,7 @@ export const dashboardMock: DashboardData = {
       type: "approved",
       minutesAgo: 18,
       params: {
-        actor: "Layla Mansour",
+        actor: "Amr Mohamed",
         trainee: "Tariq Al-Harbi",
         stage: "Vue 3 Components",
         score: 84,

@@ -413,5 +413,479 @@
     "saved": "Due date changed.",
     "badDate": "Pick a date from today on.",
     "saveDate": "Save date"
+  },
+  "common": {
+    "saved": "Changes saved.",
+    "close": "Close",
+    "add": "Add",
+    "remove": "Remove",
+    "preview": "Preview",
+    "publish": "Publish",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "untitled": "Untitled",
+    "onePerLine": "One item per line"
+  },
+  "auth": {
+    "email": "Work email",
+    "password": "Password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "showPassword": "Show password",
+    "emailError": "Enter a valid email address.",
+    "passwordError": "Use at least 8 characters.",
+    "confirmError": "The passwords do not match.",
+    "demo": "Demo account (there is no backend yet):",
+    "back": "Back to sign in",
+    "signIn": {
+      "title": "Staff sign in",
+      "lead": "Use your work account to open the staff workspace.",
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "refused": "The email or password is not correct.",
+      "help": "Accounts are by invitation only. If you cannot sign in, ask an admin.",
+      "useDemo": "Fill it in"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "lead": "Enter your work email and we will send a reset link.",
+      "submit": "Send reset link",
+      "sent": "If an account exists for that email, a reset link has been sent."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "lead": "Choose a password of 8 or more characters.",
+      "submit": "Save password",
+      "done": "Your password was changed. You can sign in now."
+    },
+    "showcase": {
+      "headline": "Evidence-based skill evaluation for frontend trainees.",
+      "measure": "Measure skills with theory and practical evidence",
+      "map": "Map each trainee to a clear Vue and Nuxt roadmap",
+      "grow": "Track progress and reassess with confidence",
+      "snapshot": "Sample skill snapshot"
+    }
+  },
+  "userMenu": {
+    "label": "Account menu for {name}",
+    "signOut": "Sign out"
+  },
+  "audit": {
+    "title": "Audit Log",
+    "subtitle": "Who changed what, and when.",
+    "search": "Search target",
+    "empty": "No entries match these filters.",
+    "detail": "Entry details",
+    "noChanges": "No field changes were recorded.",
+    "before": "Before",
+    "after": "After",
+    "columns": {
+      "time": "Time",
+      "actor": "Actor",
+      "action": "Action",
+      "entity": "Entity",
+      "target": "Target",
+      "request": "Request ID"
+    },
+    "actions": {
+      "created": "Created",
+      "updated": "Updated",
+      "published": "Published",
+      "archived": "Archived",
+      "statusChanged": "Status changed",
+      "invited": "Invited",
+      "roleChanged": "Role changed",
+      "deactivated": "Deactivated",
+      "reactivated": "Reactivated",
+      "inviteResent": "Invite resent"
+    },
+    "entities": {
+      "skill": "Skill",
+      "question": "Question",
+      "assessment": "Assessment",
+      "roadmap": "Roadmap",
+      "user": "User",
+      "settings": "Settings",
+      "review": "Review"
+    }
+  },
+  "skills": {
+    "title": "Skill Catalog",
+    "subtitle": "The skills that questions, rules and roadmaps are built on.",
+    "add": "Add skill",
+    "edit": "Edit skill",
+    "search": "Search skills",
+    "empty": "No skills match.",
+    "required": "Required",
+    "optional": "Optional",
+    "active": "Active",
+    "inactive": "Inactive",
+    "theory": "Theory",
+    "practical": "Practical",
+    "columns": {
+      "name": "Skill",
+      "requirement": "Requirement",
+      "evidence": "Evidence",
+      "prerequisites": "Prerequisites",
+      "status": "Status"
+    },
+    "form": {
+      "name": "Name",
+      "category": "Category",
+      "description": "Description",
+      "theoryWeight": "Theory weight %",
+      "practicalWeight": "Practical weight %",
+      "minCoverage": "Minimum coverage %",
+      "prerequisites": "Prerequisites"
+    },
+    "issues": {
+      "name": "Enter a name.",
+      "duplicate": "A skill with this name already exists.",
+      "weights": "Theory and practical weights must be whole numbers totalling 100.",
+      "coverage": "Coverage must be a whole number from 0 to 100.",
+      "cycle": "These prerequisites loop back to this skill."
+    },
+    "categories": {
+      "webFoundations": "Web Foundations",
+      "css": "CSS",
+      "javascript": "JavaScript",
+      "typescript": "TypeScript",
+      "git": "Git",
+      "vue3": "Vue 3",
+      "vueEcosystem": "Vue Ecosystem",
+      "nuxt": "Nuxt",
+      "engineering": "Engineering Practice"
+    }
+  },
+  "questions": {
+    "title": "Question Bank",
+    "subtitle": "Write, review and publish assessment questions.",
+    "add": "Create question",
+    "editorTitle": "Question editor",
+    "editorSubtitle": "Trainees never see the answer key or explanation.",
+    "search": "Search questions",
+    "empty": "No questions match.",
+    "notFound": "This question does not exist.",
+    "locked": "Published and archived questions are locked. Copy as draft to change one.",
+    "copy": "Copy as draft",
+    "archive": "Archive",
+    "saveDraft": "Save draft",
+    "submit": "Submit for review",
+    "returnDraft": "Return to draft",
+    "privateKey": "Private answer key, staff only",
+    "yourAnswer": "Your answer",
+    "points": "{n} pts",
+    "columns": {
+      "question": "Question",
+      "type": "Type",
+      "skills": "Skills",
+      "difficulty": "Difficulty",
+      "points": "Points",
+      "minutes": "Minutes",
+      "status": "Status",
+      "updated": "Updated",
+      "actions": "Actions"
+    },
+    "form": {
+      "title": "Internal title",
+      "prompt": "Prompt",
+      "code": "Code block",
+      "options": "Options",
+      "option": "Option {n}",
+      "addOption": "Add option",
+      "skills": "Skills and weights",
+      "weight": "Weight",
+      "addSkill": "Add skill",
+      "tags": "Tags (comma separated)",
+      "requirements": "Requirements",
+      "criteria": "Acceptance criteria",
+      "expected": "Expected answer",
+      "explanation": "Explanation"
+    },
+    "types": {
+      "single": "Single choice",
+      "multiple": "Multiple select",
+      "trueFalse": "True / false",
+      "codeOutput": "Code output",
+      "short": "Short response",
+      "debugging": "Debugging",
+      "practical": "Practical task"
+    },
+    "difficulties": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "status": {
+      "draft": "Draft",
+      "inReview": "In review",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "issues": {
+      "title": "Enter a title.",
+      "prompt": "Enter the prompt.",
+      "skills": "Add at least one skill with a weight above 0.",
+      "points": "Points must be above 0.",
+      "minutes": "Minutes must be above 0.",
+      "options": "Give at least two options, none blank.",
+      "answer": "Set the correct answer.",
+      "requirements": "Add at least one requirement and one acceptance criterion."
+    }
+  },
+  "versions": {
+    "title": "Version history",
+    "number": "Version {n}",
+    "draft": "Draft",
+    "published": "Published",
+    "newDraft": "New draft",
+    "locked": "Published versions cannot be edited. Start a new draft to make changes.",
+    "publishedToast": "Version published."
+  },
+  "assessments": {
+    "title": "Assessment Builder",
+    "subtitle": "Compose assessments from published questions.",
+    "builderSubtitle": "Sections, timing and skill coverage.",
+    "add": "New assessment",
+    "empty": "No assessments yet.",
+    "notFound": "This assessment does not exist.",
+    "noSections": "No sections yet. Add one to start.",
+    "newSection": "New section",
+    "addSection": "Add section",
+    "addQuestions": "Add questions",
+    "noQuestions": "No published questions left to add.",
+    "notPublished": "Not published",
+    "summary": "Summary",
+    "distribution": "Skill distribution",
+    "totals": {
+      "questions": "Questions",
+      "points": "Points",
+      "minutes": "Minutes"
+    },
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "version": "Version",
+      "questions": "Questions",
+      "points": "Points",
+      "published": "Published on"
+    },
+    "form": {
+      "name": "Assessment name",
+      "timeLimit": "Time limit (min)",
+      "randomise": "Randomise question order",
+      "sectionTitle": "Section title",
+      "instructions": "Section instructions"
+    },
+    "issues": {
+      "name": "Enter a name.",
+      "timeLimit": "Time limit must be above 0.",
+      "noSections": "Add at least one section.",
+      "emptySection": "Every section needs a question.",
+      "unpublishedQuestion": "Remove questions that are not published."
+    }
+  },
+  "roadmaps": {
+    "title": "Roadmaps",
+    "subtitle": "Versioned learning paths made of ordered modules.",
+    "builderSubtitle": "Modules, resources and completion criteria.",
+    "add": "New roadmap",
+    "empty": "No roadmaps yet.",
+    "notFound": "This roadmap does not exist.",
+    "noModules": "No modules yet.",
+    "addModule": "Add module",
+    "preview": "Preview as trainee",
+    "checklist": "Publish checklist",
+    "ready": "Ready to publish.",
+    "fixFirst": "Fix the checklist items before publishing.",
+    "hours": "{n} h",
+    "columns": {
+      "name": "Name",
+      "status": "Status",
+      "version": "Version",
+      "modules": "Modules",
+      "effort": "Effort"
+    },
+    "form": {
+      "name": "Roadmap name",
+      "moduleTitle": "Module title",
+      "effort": "Effort (hours)",
+      "objectives": "Objectives",
+      "prerequisites": "Prerequisites",
+      "lessons": "Lessons",
+      "resources": "Resources",
+      "resourceTitle": "Resource title",
+      "resourceUrl": "Resource link",
+      "addResource": "Add resource",
+      "tasks": "Practical tasks",
+      "checkpoint": "Checkpoint",
+      "criteria": "Completion criteria"
+    },
+    "issues": {
+      "name": "Enter a roadmap name.",
+      "noModules": "Add at least one module.",
+      "title": "Enter a module title.",
+      "objectives": "Add an objective.",
+      "effort": "Effort must be above 0.",
+      "work": "Add a lesson or a task.",
+      "criteria": "Add a completion criterion.",
+      "prerequisiteOrder": "A prerequisite must come earlier in the list.",
+      "url": "Each resource needs a title and an http or https link."
+    }
+  },
+  "users": {
+    "title": "Users and roles",
+    "subtitle": "Invite people and control their access.",
+    "invite": "Invite user",
+    "invited": "Invitation recorded.",
+    "send": "Send invite",
+    "resend": "Resend invite",
+    "noEmail": "Demo: no email is sent.",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "confirmDeactivate": "Deactivate {name}? They will no longer be able to sign in.",
+    "search": "Search name or email",
+    "empty": "No users match.",
+    "roleFor": "Role for {name}",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "lastSignIn": "Last sign-in",
+      "invite": "Invite",
+      "actions": "Actions"
+    },
+    "form": {
+      "name": "Full name",
+      "email": "Work email"
+    },
+    "roles": {
+      "admin": "Admin",
+      "evaluator": "Evaluator",
+      "trainee": "Trainee"
+    },
+    "status": {
+      "active": "Active",
+      "deactivated": "Deactivated"
+    },
+    "inviteState": {
+      "accepted": "Accepted",
+      "pending": "Pending",
+      "expired": "Expired"
+    },
+    "refused": {
+      "lastAdmin": "The last active admin cannot be removed or demoted.",
+      "self": "You cannot deactivate your own account."
+    },
+    "issues": {
+      "name": "Enter a name.",
+      "email": "Enter a valid email address.",
+      "duplicate": "A user with this email already exists."
+    },
+    "permissions": {
+      "admin": {
+        "p1": "Invite and deactivate users and manage roles",
+        "p2": "Manage cohorts, skills, questions and assessments",
+        "p3": "Manage tracks, roadmap content and global reports",
+        "p4": "View the audit history"
+      },
+      "evaluator": {
+        "p1": "Assign assessments when permitted",
+        "p2": "Review practical work and score rubrics",
+        "p3": "Approve recommendations and assign roadmaps",
+        "p4": "See only assigned trainees"
+      },
+      "trainee": {
+        "p1": "View own profile, assessments and published results",
+        "p2": "Follow the assigned roadmap and tasks",
+        "p3": "Never sees scores being edited or other trainees"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Organization, appearance and notifications.",
+    "appearance": "Appearance",
+    "language": "Language",
+    "organization": "Organization",
+    "organizationName": "Organization name",
+    "organizationError": "Enter the organization name.",
+    "notifications": "In-app notifications",
+    "theme": {
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "notify": {
+      "assignment": "New assignment",
+      "review": "Review waiting",
+      "feedback": "New feedback",
+      "dueDate": "Due date reminders"
+    },
+    "security": {
+      "title": "Security",
+      "body": "Accounts are by invitation only. Authentication and permissions will be enforced by the server once the backend exists."
+    },
+    "retention": {
+      "title": "Data retention",
+      "body": "Only required trainee data is collected. The retention and deletion process is to be agreed with the company owner."
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Pipeline, gaps and completion across trainees.",
+    "download": "Download CSV",
+    "asOf": "Data as of {date}",
+    "disclaimer": "Reports describe progress. They do not predict job performance.",
+    "empty": "No records match these filters.",
+    "pendingReviews": "Waiting for review",
+    "below": "{skill}: below 60",
+    "notAssessedSkill": "{skill}: not assessed",
+    "views": {
+      "chart": "Chart",
+      "table": "Table"
+    },
+    "filters": {
+      "from": "From",
+      "to": "To",
+      "cohort": "Cohort",
+      "evaluator": "Evaluator",
+      "stage": "Stage",
+      "skill": "Skill"
+    },
+    "sections": {
+      "pipeline": "Trainee pipeline",
+      "reviews": "Pending reviews",
+      "gaps": "Skill gaps",
+      "stages": "Stage distribution",
+      "roadmap": "Roadmap completion",
+      "assessments": "Assessment completion"
+    },
+    "pipeline": {
+      "notAssessed": "Not assessed",
+      "inProgress": "Being assessed",
+      "assessed": "Assessed"
+    },
+    "buckets": {
+      "notStarted": "Not started",
+      "under50": "Under 50%",
+      "over50": "50% or more",
+      "done": "Complete"
+    },
+    "progress": {
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
+    "csv": {
+      "name": "Name",
+      "cohort": "Cohort",
+      "evaluator": "Evaluator",
+      "stage": "Stage",
+      "assessment": "Assessment",
+      "roadmap": "Roadmap %",
+      "reviews": "Pending reviews",
+      "active": "Last active"
+    }
   }
 }

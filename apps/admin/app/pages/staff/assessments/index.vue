@@ -1,0 +1,65 @@
+<template>
+  <div class="sm-stagger space-y-5">
+    <PageHeading :title="t('assessments.title')" :subtitle="t('assessments.subtitle')">
+      <button type="button" class="sm-btn sm-btn-primary" @click="create">
+        <Icon name="material-symbols:add" class="size-4" />
+        {{ t("assessments.add") }}
+      </button>
+    </PageHeading>
+
+    <VDataTable :columns="columns" :rows="rows" :empty="t('assessments.empty')">
+      <template #name="{ row }">
+        <nuxt-link-locale :to="`/staff/assessments/${row.id}`" class="font-semibold text-primary" dir="auto">
+          {{ row.name || t("common.untitled") }}
+        </nuxt-link-locale>
+      </template>
+      <template #status="{ row }">
+        <VBadge :tone="row.publishedOn ? 'success' : 'neutral'">{{
+          t(row.publishedOn ? "versions.published" : "versions.draft")
+        }}</VBadge>
+      </template>
+      <template #version="{ row }"><span class="sm-num">{{ t("versions.number", { n: row.version }) }}</span></template>
+      <template #questions="{ row }"><span class="sm-num">{{ row.questions }}</span></template>
+      <template #points="{ row }"><span class="sm-num">{{ row.points }}</span></template>
+      <template #published="{ row }">{{ row.publishedOn ? formatDate(row.publishedOn, locale) : "—" }}</template>
+    </VDataTable>
+  </div>
+</template>
+
+<script lang="ts" setup>
+const { t, locale } = useI18n();
+const localePath = useLocalePath();
+const store = useAssessmentStore();
+const questions = useQuestionStore();
+
+const columns = computed(() =>
+  ["name", "status", "version", "questions", "points", "published"].map((key) => ({
+    key,
+    label: t(`assessments.columns.${key}`),
+  })),
+);
+
+const rows = computed(() =>
+  store.docs.map((doc) => {
+    const version = latest(doc);
+    return {
+      id: doc.id,
+      name: version.content.name,
+      version: version.number,
+      publishedOn: version.publishedOn,
+      ...assessmentTotals(version.content, questions.questions),
+    };
+  }),
+);
+
+const create = () => navigateTo(localePath(`/staff/assessments/${store.create()}`));
+
+definePageMeta({ layout: "staff", crumbs: ["nav.assessmentBuilder"] });
+
+useSeoMeta({
+  title: () => t("assessments.title"),
+  ogTitle: () => t("assessments.title"),
+  description: () => t("assessments.subtitle"),
+  ogDescription: () => t("assessments.subtitle"),
+});
+</script>

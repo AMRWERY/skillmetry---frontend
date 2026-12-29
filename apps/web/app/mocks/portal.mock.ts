@@ -20,7 +20,7 @@ export const account: TraineeAccount = {
   email: "nadia.mansour@acme-eng.internal",
   id: "TRN-2041",
   cohort: "Q4-A",
-  evaluator: "Layla Mansour",
+  evaluator: "Amr Mohamed",
   startedOn: "2026-11-18",
 };
 

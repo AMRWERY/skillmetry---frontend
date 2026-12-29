@@ -129,8 +129,12 @@ const groups = computed<NavGroup[]>(() => [
   {
     key: "assessments",
     items: [
-      { key: "questionBank", icon: "quiz-outline" },
-      { key: "assessmentBuilder", icon: "edit-document-outline" },
+      { key: "questionBank", icon: "quiz-outline", to: "/staff/questions" },
+      {
+        key: "assessmentBuilder",
+        icon: "edit-document-outline",
+        to: "/staff/assessments",
+      },
       {
         key: "reviewQueue",
         icon: "fact-check-outline",
@@ -143,17 +147,16 @@ const groups = computed<NavGroup[]>(() => [
     key: "growth",
     items: [
       { key: "courses", icon: "menu-book-outline", to: "/staff/courses" },
-      { key: "skills", icon: "hub-outline" },
-      { key: "roadmaps", icon: "route-outline" },
-      { key: "reports", icon: "bar-chart" },
+      { key: "skills", icon: "hub-outline", to: "/staff/skills" },
+      { key: "roadmaps", icon: "route-outline", to: "/staff/roadmaps" },
+      { key: "reports", icon: "bar-chart", to: "/staff/reports" },
     ],
   },
   {
     key: "administration",
     items: [
-      { key: "users", icon: "manage-accounts-outline" },
-      { key: "auditLog", icon: "history" },
-      { key: "settings", icon: "settings-outline" },
+      { key: "users", icon: "manage-accounts-outline", to: "/staff/users" },
+      { key: "auditLog", icon: "history", to: "/staff/audit" },
     ],
   },
 ]);

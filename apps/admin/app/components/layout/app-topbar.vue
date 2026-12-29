@@ -59,29 +59,13 @@
 
     <VToggleTheme />
 
-    <button
-      type="button"
-      class="sm-btn sm-btn-secondary rounded-full ps-1"
-      @click="notBuilt"
-    >
-      <span
-        class="grid size-7 place-items-center rounded-full bg-primary-soft text-[11px] text-on-primary-soft"
-        >LM</span
-      >
-      <span class="hidden md:inline">Layla Mansour</span>
-      <Icon
-        name="material-symbols:keyboard-arrow-down"
-        class="sm-arrow-down hidden size-4 md:block"
-      />
-    </button>
+    <UserMenu />
   </header>
 </template>
 
 <script lang="ts" setup>
 const { t } = useI18n();
 const route = useRoute();
-
-const { notBuilt } = useToastStore();
 
 defineEmits<{ openMenu: [] }>();
 
