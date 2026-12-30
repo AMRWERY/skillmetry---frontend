@@ -15,7 +15,7 @@
       {{ t(`profile.photo.${problem}`) }}
     </p>
     <p class="mt-2 break-all text-center text-sm text-content-secondary" dir="ltr">
-      {{ account.email }}
+      {{ store.email }}
     </p>
 
     <form class="mt-5 flex flex-wrap items-end gap-2" @submit.prevent="save">
@@ -41,8 +41,6 @@
 </template>
 
 <script lang="ts" setup>
-import { account } from "~/mocks/portal.mock";
-
 const { t } = useI18n();
 const store = useProfileStore();
 const { show } = useToastStore();
@@ -55,9 +53,10 @@ watch(
 );
 
 const invalid = ref(false);
-const save = () => {
-  invalid.value = !store.setName(name.value);
-  if (!invalid.value) show(t("profile.saved"));
+const save = async () => {
+  const result = await store.setName(name.value);
+  invalid.value = !result.ok && result.code === "VALIDATION";
+  if (!invalid.value) show(t(result.ok ? "profile.saved" : authErrorKey(result.code)));
 };
 
 const problem = ref<"type" | "size" | "read" | null>(null);

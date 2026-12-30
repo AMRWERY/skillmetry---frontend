@@ -10,8 +10,11 @@
       {{ t("auth.forgot.sent") }}
     </p>
     <form v-else class="mt-8 grid gap-5" novalidate @submit="onSubmit">
+      <p v-if="failure" class="rounded-xl bg-danger/15 p-3 text-xs" role="alert">
+        {{ t(authErrorKey(failure)) }}
+      </p>
       <VEmailField v-model="email" :error="errors.email" />
-      <VSubmitButton>{{ t("auth.forgot.submit") }}</VSubmitButton>
+      <VSubmitButton :loading="loading">{{ t("auth.forgot.submit") }}</VSubmitButton>
     </form>
 
     <VBackLink />
@@ -21,7 +24,11 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 
+const auth = useAuthStore();
+
 const sent = ref(false);
+const loading = ref(false);
+const failure = ref("");
 
 const { handleSubmit, errors, defineField } = useForm<{ email: string }>({
   initialValues: { email: "" },
@@ -31,8 +38,13 @@ const { handleSubmit, errors, defineField } = useForm<{ email: string }>({
 });
 const [email] = defineField("email");
 
-const onSubmit = handleSubmit(() => {
-  sent.value = true;
+const onSubmit = handleSubmit(async (form) => {
+  loading.value = true;
+  failure.value = "";
+  const result = await auth.requestReset(form.email);
+  loading.value = false;
+  if (result.ok) sent.value = true;
+  else failure.value = result.code;
 });
 
 definePageMeta({ layout: "auth" });

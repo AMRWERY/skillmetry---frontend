@@ -201,7 +201,7 @@
     "signOut": "Sign out",
     "name": "Display name",
     "nameError": "Use 2 to 60 characters.",
-    "saved": "Profile saved (demo only).",
+    "saved": "Profile saved.",
     "photo": {
       "change": "Change photo",
       "remove": "Remove photo",
@@ -244,6 +244,18 @@
       "name": "Full name",
       "submit": "Create account",
       "haveAccount": "Already have an account?"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "lead": "Enter your email and the administrator will set a temporary password for you.",
+      "submit": "Send request",
+      "sent": "If an account exists for that email, your request was sent. The administrator will contact you."
+    },
+    "change": {
+      "title": "Choose your own password",
+      "lead": "You signed in with a temporary password. Replace it to continue.",
+      "submit": "Save password",
+      "same": "Choose a password different from the temporary one."
     }
   }
 }

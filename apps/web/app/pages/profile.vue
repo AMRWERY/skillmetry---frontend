@@ -68,7 +68,7 @@ const reset = () => {
   show(t("profile.resetDone"));
 };
 const signOut = async () => {
-  auth.signOut();
+  await auth.signOut();
   await navigateTo(localePath("/"));
 };
 

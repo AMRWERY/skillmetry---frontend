@@ -32,10 +32,14 @@ export const useAuthStore = defineStore("auth", () => {
 
   const signIn = (email: string, password: string) => send("/login", { email, password });
   const register = (name: string, email: string, password: string) => send("/register", { name, email, password });
+  const requestReset = (email: string) => send("/password-requests", { email });
+  const changePassword = (password: string) => send("/password", { password });
+  const changeName = (name: string) => send("/me", { name }, "PATCH");
   const signOut = async () => {
     await $fetch(`${base}/logout`, { method: "POST" }).catch(() => undefined);
     user.value = null;
+    useProfileStore().reset();
   };
 
-  return { user, loaded, signedIn, fetchUser, signIn, register, signOut };
+  return { user, loaded, signedIn, fetchUser, signIn, register, requestReset, changePassword, changeName, signOut };
 });

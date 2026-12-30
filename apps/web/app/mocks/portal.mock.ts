@@ -16,8 +16,6 @@ import type {
 
 // Demo data for one trainee, consistent with the staff app. Only published, trainee-visible information belongs here.
 export const account: TraineeAccount = {
-  name: "Nadia Mansour",
-  email: "nadia.mansour@acme-eng.internal",
   id: "TRN-2041",
   cohort: "Q4-A",
   evaluator: "Amr Mohamed",

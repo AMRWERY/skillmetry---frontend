@@ -64,8 +64,6 @@ export interface Feedback {
 }
 
 export interface TraineeAccount {
-  name: string;
-  email: string;
   id: string;
   cohort: string;
   evaluator: string;

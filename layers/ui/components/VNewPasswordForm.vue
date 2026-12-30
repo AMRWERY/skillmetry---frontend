@@ -20,7 +20,7 @@
 const { t } = useI18n();
 
 defineProps<{ submitLabel: string }>();
-const emit = defineEmits<{ done: [] }>();
+const emit = defineEmits<{ done: [password: string] }>();
 
 const { handleSubmit, errors, defineField, values } = useForm<{
   password: string;
@@ -35,5 +35,5 @@ const { handleSubmit, errors, defineField, values } = useForm<{
 const [password] = defineField("password");
 const [confirm] = defineField("confirm");
 
-const onSubmit = handleSubmit(() => emit("done"));
+const onSubmit = handleSubmit((form) => emit("done", form.password));
 </script>
