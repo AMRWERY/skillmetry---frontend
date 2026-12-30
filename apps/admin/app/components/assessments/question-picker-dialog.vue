@@ -1,6 +1,6 @@
 <template>
   <VDialog v-model="open" :title="t('assessments.addQuestions')">
-    <SearchField v-model="search" :label="t('questions.search')" />
+    <search-field v-model="search" :label="t('questions.search')" />
     <p v-if="!rows.length" class="py-6 text-center text-xs">{{ t("assessments.noQuestions") }}</p>
     <ul v-else class="mt-3 max-h-[45vh] space-y-1 overflow-y-auto">
       <li v-for="question in rows" :key="question.id">

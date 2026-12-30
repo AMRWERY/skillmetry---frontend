@@ -38,7 +38,7 @@
           </label>
         </div>
       </fieldset>
-      <IssueList :messages="issues.map((issue) => t(`skills.issues.${issue}`))" />
+      <issue-list :messages="issues.map((issue) => t(`skills.issues.${issue}`))" />
     </form>
     <template #actions>
       <button type="button" class="sm-btn sm-btn-secondary" @click="open = false">

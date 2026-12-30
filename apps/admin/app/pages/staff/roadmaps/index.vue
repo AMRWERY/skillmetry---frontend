@@ -1,11 +1,11 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <PageHeading :title="t('roadmaps.title')" :subtitle="t('roadmaps.subtitle')">
+    <page-heading :title="t('roadmaps.title')" :subtitle="t('roadmaps.subtitle')">
       <button type="button" class="sm-btn sm-btn-primary" @click="create">
         <Icon name="material-symbols:add" class="size-4" />
         {{ t("roadmaps.add") }}
       </button>
-    </PageHeading>
+    </page-heading>
 
     <VDataTable :columns="columns" :rows="rows" :empty="t('roadmaps.empty')">
       <template #name="{ row }">

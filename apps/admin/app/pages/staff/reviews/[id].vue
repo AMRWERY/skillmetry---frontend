@@ -36,7 +36,7 @@
 
     <div class="grid items-start gap-5 xl:grid-cols-[1fr_22rem]">
       <div class="min-w-0">
-        <RubricForm
+        <rubric-form
           v-if="test.kind === 'task' && attempt.work"
           v-model:rubric="draft.rubric"
           v-model:comments="draft.comments"
@@ -44,7 +44,7 @@
           :missing="missing"
           :readonly="published"
         />
-        <AnswerList
+        <answer-list
           v-else
           v-model="draft.marks"
           :questions="test.questions"
@@ -124,7 +124,7 @@
       </aside>
     </div>
 
-    <AssignDialog v-model="assigning" :trainee-ids="[attempt.traineeId]" />
+    <assign-dialog v-model="assigning" :trainee-ids="[attempt.traineeId]" />
   </div>
 </template>
 

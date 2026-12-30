@@ -6,11 +6,11 @@
     >
       {{ t("site.skip") }}
     </a>
-    <SiteHeader />
+    <site-header />
     <main id="content" class="motion-page-enter flex-1">
       <slot />
     </main>
-    <SiteFooter />
+    <site-footer />
     <VToast />
   </div>
 </template>

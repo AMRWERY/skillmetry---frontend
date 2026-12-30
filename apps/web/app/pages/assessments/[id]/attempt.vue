@@ -24,7 +24,7 @@
             {{ assessment.title }}
           </p>
           <ClientOnly>
-            <AttemptTimer :ends-at="endsAt" @expired="attempts.submit(key)" />
+            <attempt-timer :ends-at="endsAt" @expired="attempts.submit(key)" />
           </ClientOnly>
           <nuxt-link-locale to="/home" class="sm-btn sm-btn-secondary">{{
             t("runner.exit")
@@ -59,7 +59,7 @@
 
           <div>
             <Transition name="sm-swap" mode="out-in">
-              <QuestionCard
+              <question-card
                 :key="current.id"
                 :question="current"
                 :answer="answers[current.id] ?? []"

@@ -99,7 +99,7 @@
                   :to="`/staff/trainees/${row.id}`"
                   class="inline-block rounded-lg hover:text-primary"
                 >
-                  <TraineeIdentity
+                  <trainee-identity
                     :name="row.name"
                     :id="row.id"
                     :cohort="row.cohort"
@@ -198,7 +198,7 @@
               :to="`/staff/trainees/${row.id}`"
               class="me-auto min-w-44 flex-1 rounded-lg"
             >
-              <TraineeIdentity
+              <trainee-identity
                 :name="row.name"
                 :id="row.id"
                 :cohort="row.cohort"
@@ -298,7 +298,7 @@
       </p>
       <VPagination />
     </div>
-    <AssignDialog v-model="assigning" :trainee-ids="selected" />
+    <assign-dialog v-model="assigning" :trainee-ids="selected" />
   </section>
 </template>
 

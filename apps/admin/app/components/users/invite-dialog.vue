@@ -16,7 +16,7 @@
         </select>
       </label>
       <p class="text-xs">{{ t("users.noEmail") }}</p>
-      <IssueList :messages="issues.map((issue) => t(`users.issues.${issue}`))" />
+      <issue-list :messages="issues.map((issue) => t(`users.issues.${issue}`))" />
     </form>
     <template #actions>
       <button type="button" class="sm-btn sm-btn-secondary" @click="open = false">{{ t("common.cancel") }}</button>

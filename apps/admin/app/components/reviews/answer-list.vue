@@ -35,7 +35,7 @@
         <p class="text-xs font-semibold text-content-secondary">
           {{ t("reviews.mark") }}
         </p>
-        <MarkPicker
+        <mark-picker
           v-model="marks[question.id]"
           :name="question.id"
           :label="t('reviews.mark')"

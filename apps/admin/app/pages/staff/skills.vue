@@ -1,14 +1,14 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <PageHeading :title="t('skills.title')" :subtitle="t('skills.subtitle')">
+    <page-heading :title="t('skills.title')" :subtitle="t('skills.subtitle')">
       <button type="button" class="sm-btn sm-btn-primary" @click="edit()">
         <Icon name="material-symbols:add" class="size-4" />
         {{ t("skills.add") }}
       </button>
-    </PageHeading>
+    </page-heading>
 
     <VTabs v-model="category" :tabs="tabs" :label="t('skills.form.category')" />
-    <SearchField v-model="search" :label="t('skills.search')" />
+    <search-field v-model="search" :label="t('skills.search')" />
 
     <div :id="`panel-${category}`" role="tabpanel" :aria-labelledby="`tab-${category}`">
       <VDataTable :columns="columns" :rows="rows" :empty="t('skills.empty')">
@@ -34,7 +34,7 @@
       </VDataTable>
     </div>
 
-    <SkillFormDialog v-model="editing" :skill="current" :categories="categories" />
+    <skill-form-dialog v-model="editing" :skill="current" :categories="categories" />
   </div>
 </template>
 

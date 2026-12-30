@@ -1,12 +1,12 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <PageHeading :title="t('audit.title')" :subtitle="t('audit.subtitle')" />
+    <page-heading :title="t('audit.title')" :subtitle="t('audit.subtitle')" />
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
       <VSelect v-model="actor" :label="t('audit.columns.actor')" :options="actorOptions" />
       <VSelect v-model="action" :label="t('audit.columns.action')" :options="actionOptions" />
       <VSelect v-model="entity" :label="t('audit.columns.entity')" :options="entityOptions" />
-      <SearchField v-model="search" :label="t('audit.search')" class="sm:ms-auto" />
+      <search-field v-model="search" :label="t('audit.search')" class="sm:ms-auto" />
     </div>
 
     <VDataTable :columns="columns" :rows="view.rows" :empty="t('audit.empty')">
@@ -23,7 +23,7 @@
     </VDataTable>
 
     <VPagination v-model:page="page" :pages="view.pages" />
-    <AuditDetailDialog v-model="open" :entry="current" />
+    <audit-detail-dialog v-model="open" :entry="current" />
   </div>
 </template>
 

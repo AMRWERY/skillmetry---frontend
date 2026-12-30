@@ -1,6 +1,6 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <PageHeading
+    <page-heading
       :title="t('settings.title')"
       :subtitle="t('settings.subtitle')"
     />

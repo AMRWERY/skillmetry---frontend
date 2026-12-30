@@ -6,9 +6,9 @@
     :link-label="t('nav.questionBank')"
   />
   <div v-else class="space-y-5">
-    <PageHeading :title="t(isNew ? 'questions.add' : 'questions.editorTitle')" :subtitle="t('questions.editorSubtitle')">
+    <page-heading :title="t(isNew ? 'questions.add' : 'questions.editorTitle')" :subtitle="t('questions.editorSubtitle')">
       <VBadge :tone="locked ? 'success' : 'neutral'">{{ t(`questions.status.${saved?.status ?? "draft"}`) }}</VBadge>
-    </PageHeading>
+    </page-heading>
     <p v-if="locked" class="rounded-lg bg-info/15 p-3 text-xs">{{ t("questions.locked") }}</p>
 
     <fieldset class="grid gap-5 lg:grid-cols-[1fr_20rem]" :disabled="locked">
@@ -30,12 +30,12 @@
           </label>
           <textarea v-model="form.code" rows="5" dir="ltr" spellcheck="false" class="sm-input font-mono" :aria-label="t('questions.form.code')" />
         </div>
-        <QuestionOptions v-if="hasOptions" v-model="form.options" :fixed="form.type === 'trueFalse'" />
+        <question-options v-if="hasOptions" v-model="form.options" :fixed="form.type === 'trueFalse'" />
         <template v-if="form.type === 'practical'">
-          <LineListField v-model="form.requirements" :label="t('questions.form.requirements')" />
-          <LineListField v-model="form.criteria" :label="t('questions.form.criteria')" />
+          <line-list-field v-model="form.requirements" :label="t('questions.form.requirements')" />
+          <line-list-field v-model="form.criteria" :label="t('questions.form.criteria')" />
         </template>
-        <AnswerKeyPanel v-else v-model="form" />
+        <answer-key-panel v-else v-model="form" />
       </div>
 
       <div class="sm-card grid content-start gap-4 p-4">
@@ -65,11 +65,11 @@
           {{ t("questions.form.tags") }}
           <input v-model="tags" class="sm-input" dir="auto" />
         </label>
-        <QuestionSkills v-model="form.skills" />
+        <question-skills v-model="form.skills" />
       </div>
     </fieldset>
 
-    <IssueList :messages="issues.map((issue) => t(`questions.issues.${issue}`))" />
+    <issue-list :messages="issues.map((issue) => t(`questions.issues.${issue}`))" />
 
     <div class="sm-card flex flex-wrap justify-end gap-2 p-4">
       <button type="button" class="sm-btn sm-btn-secondary me-auto" @click="previewing = true">
@@ -94,7 +94,7 @@
     </div>
 
     <VDialog v-model="previewing" :title="t('common.preview')">
-      <div class="max-h-[60vh] overflow-y-auto"><QuestionPreview :question="toPreview(form)" /></div>
+      <div class="max-h-[60vh] overflow-y-auto"><question-preview :question="toPreview(form)" /></div>
       <template #actions>
         <button type="button" class="sm-btn sm-btn-secondary" @click="previewing = false">{{ t("common.close") }}</button>
       </template>

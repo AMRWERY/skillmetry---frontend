@@ -1,11 +1,11 @@
 <template>
   <div v-if="task" class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
     <nuxt-link-locale to="/home" class="text-xs font-semibold text-primary">{{ t("runner.backHome") }}</nuxt-link-locale>
-    <PageHeading class="mt-4" :title="task.title" :lead="task.brief">
+    <page-heading class="mt-4" :title="task.title" :lead="task.brief">
       <VBadge :tone="submission ? 'info' : 'warning'">
         {{ submission ? t("task.awaiting") : t("task.due", { date: formatDate(task.dueOn, locale) }) }}
       </VBadge>
-    </PageHeading>
+    </page-heading>
 
     <div class="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
       <section class="sm-card h-fit p-5">

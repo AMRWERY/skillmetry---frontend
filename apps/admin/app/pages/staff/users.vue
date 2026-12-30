@@ -1,16 +1,16 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <PageHeading :title="t('users.title')" :subtitle="t('users.subtitle')">
+    <page-heading :title="t('users.title')" :subtitle="t('users.subtitle')">
       <button type="button" class="sm-btn sm-btn-primary" @click="inviting = true">
         <Icon name="material-symbols:person-add-outline" class="size-4" />
         {{ t("users.invite") }}
       </button>
-    </PageHeading>
+    </page-heading>
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
       <VSelect v-model="role" :label="t('users.columns.role')" :options="roleOptions" />
       <VSelect v-model="status" :label="t('users.columns.status')" :options="statusOptions" />
-      <SearchField v-model="search" :label="t('users.search')" class="sm:ms-auto" />
+      <search-field v-model="search" :label="t('users.search')" class="sm:ms-auto" />
     </div>
 
     <VDataTable :columns="columns" :rows="rows" :empty="t('users.empty')">
@@ -43,8 +43,8 @@
       </template>
     </VDataTable>
 
-    <RolePermissions />
-    <InviteDialog v-model="inviting" />
+    <role-permissions />
+    <invite-dialog v-model="inviting" />
 
     <VDialog v-model="confirming" :title="t('users.deactivate')">
       <p>{{ t("users.confirmDeactivate", { name: target?.name ?? "" }) }}</p>

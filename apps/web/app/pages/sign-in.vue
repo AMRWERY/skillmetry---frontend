@@ -18,12 +18,12 @@
           autocomplete="current-password"
           :error="errors.password"
         />
-        <NuxtLinkLocale
+        <nuxt-link-locale
           to="/forgot-password"
           class="justify-self-end text-xs font-semibold text-primary"
         >
           {{ t("auth.signIn.forgot") }}
-        </NuxtLinkLocale>
+        </nuxt-link-locale>
       </div>
       <VSubmitButton :loading="loading">{{ t("auth.signIn.submit") }}</VSubmitButton>
     </form>

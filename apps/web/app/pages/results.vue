@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-    <PageHeading :title="t('results.heading')" :lead="t('results.lead')" />
+    <page-heading :title="t('results.heading')" :lead="t('results.lead')" />
 
     <section class="sm-card p-5">
       <h2 class="text-sm font-bold">{{ t("results.skills") }}</h2>

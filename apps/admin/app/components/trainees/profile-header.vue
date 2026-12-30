@@ -74,7 +74,7 @@
         }}
       </button>
     </div>
-    <AssignDialog v-model="assigning" :trainee-ids="[trainee.id]" />
+    <assign-dialog v-model="assigning" :trainee-ids="[trainee.id]" />
   </section>
 </template>
 

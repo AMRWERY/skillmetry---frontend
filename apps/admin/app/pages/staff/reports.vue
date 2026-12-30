@@ -1,11 +1,11 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <PageHeading :title="t('reports.title')" :subtitle="t('reports.subtitle')">
+    <page-heading :title="t('reports.title')" :subtitle="t('reports.subtitle')">
       <button type="button" class="sm-btn sm-btn-primary" :disabled="!rows.length" @click="download">
         <Icon name="material-symbols:download" class="size-4" />
         {{ t("reports.download") }}
       </button>
-    </PageHeading>
+    </page-heading>
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
       <label v-for="key in dates" :key="key" class="flex items-center gap-2 text-xs font-semibold">
@@ -23,7 +23,7 @@
       {{ t("reports.empty") }}
     </p>
     <div v-else class="grid gap-4 lg:grid-cols-2">
-      <ReportSection v-for="section in sections" :key="section.key" :title="t(`reports.sections.${section.key}`)" :bars="section.bars" />
+      <report-section v-for="section in sections" :key="section.key" :title="t(`reports.sections.${section.key}`)" :bars="section.bars" />
     </div>
   </div>
 </template>

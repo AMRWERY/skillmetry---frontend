@@ -53,7 +53,7 @@
       </label>
     </div>
 
-    <ReviewTable :rows="rows" />
+    <review-table :rows="rows" />
   </div>
 </template>
 

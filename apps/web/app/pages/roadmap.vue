@@ -1,8 +1,8 @@
 <template>
   <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-    <PageHeading :title="t('roadmap.heading')" :lead="t('roadmap.lead')">
+    <page-heading :title="t('roadmap.heading')" :lead="t('roadmap.lead')">
       <p class="sm-num text-3xl font-bold">{{ roadmapProgress }}%</p>
-    </PageHeading>
+    </page-heading>
     <VProgress :value="roadmapProgress" :label="t('roadmap.heading')" />
 
     <ol class="sm-stagger mt-8 grid gap-6">

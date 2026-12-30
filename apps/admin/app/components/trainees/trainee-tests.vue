@@ -84,7 +84,7 @@
       </div>
     </section>
 
-    <RetestDialog
+    <retest-dialog
       v-model="open"
       :trainee-id="traineeId"
       :test-id="testId"

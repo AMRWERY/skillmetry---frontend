@@ -1,6 +1,6 @@
 <template>
   <section class="sm-card p-5">
-    <AvatarPicker
+    <avatar-picker
       :name="store.name"
       :src="store.avatar"
       @pick="setPhoto"

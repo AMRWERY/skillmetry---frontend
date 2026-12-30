@@ -33,7 +33,7 @@
             >{{ rubricWeights[criterion] }}%</span
           >
         </h3>
-        <MarkPicker
+        <mark-picker
           v-model="rubric[criterion]"
           :name="criterion"
           :label="t(`reviews.criteria.${criterion}`)"

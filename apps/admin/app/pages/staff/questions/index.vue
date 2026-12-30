@@ -1,18 +1,18 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <PageHeading :title="t('questions.title')" :subtitle="t('questions.subtitle')">
+    <page-heading :title="t('questions.title')" :subtitle="t('questions.subtitle')">
       <nuxt-link-locale to="/staff/questions/new" class="sm-btn sm-btn-primary">
         <Icon name="material-symbols:add" class="size-4" />
         {{ t("questions.add") }}
       </nuxt-link-locale>
-    </PageHeading>
+    </page-heading>
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
       <VSelect v-model="skill" :label="t('questions.columns.skills')" :options="skillOptions" />
       <VSelect v-model="difficulty" :label="t('questions.columns.difficulty')" :options="options('difficulties', difficulties)" />
       <VSelect v-model="type" :label="t('questions.columns.type')" :options="options('types', types)" />
       <VSelect v-model="status" :label="t('questions.columns.status')" :options="options('status', statuses)" />
-      <SearchField v-model="search" :label="t('questions.search')" class="sm:ms-auto" />
+      <search-field v-model="search" :label="t('questions.search')" class="sm:ms-auto" />
     </div>
 
     <VDataTable :columns="columns" :rows="rows" :empty="t('questions.empty')">
@@ -48,7 +48,7 @@
 
     <VDialog v-model="previewing" :title="t('common.preview')">
       <div class="max-h-[60vh] overflow-y-auto">
-        <QuestionPreview v-if="preview" :question="preview" />
+        <question-preview v-if="preview" :question="preview" />
       </div>
       <template #actions>
         <button type="button" class="sm-btn sm-btn-secondary" @click="previewing = false">

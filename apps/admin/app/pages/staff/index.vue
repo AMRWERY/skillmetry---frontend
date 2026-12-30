@@ -39,7 +39,7 @@
     <!-- Wrapper: keeps the page's entrance animation off the elements being swapped. -->
     <div>
       <Transition name="sm-swap" mode="out-in">
-        <DashboardSkeleton v-if="viewState === 'loading'" />
+        <dashboard-skeleton v-if="viewState === 'loading'" />
         <div v-else class="space-y-5">
           <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <VStatCard
@@ -54,20 +54,20 @@
             />
           </div>
           <div class="grid gap-5 xl:grid-cols-5">
-            <TraineeProgressCard
+            <trainee-progress-card
               class="xl:col-span-3"
               :stages="data.stages"
               :not-assessed="data.notAssessed"
             />
-            <ReviewQueueCard
+            <review-queue-card
               class="xl:col-span-2"
               :reviews="data.reviews"
               :total="data.reviewsWaiting"
             />
           </div>
           <div class="grid gap-5 xl:grid-cols-2">
-            <ActivityCard :items="data.activity" />
-            <SkillGapCard :gaps="data.gaps" :total="data.totalTrainees" />
+            <activity-card :items="data.activity" />
+            <skill-gap-card :gaps="data.gaps" :total="data.totalTrainees" />
           </div>
         </div>
       </Transition>

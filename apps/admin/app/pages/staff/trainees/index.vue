@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <TraineeFilters v-model="filters" :options="options" />
+    <trainee-filters v-model="filters" :options="options" />
 
     <!-- Wrapper: keeps the page's entrance animation off the elements being swapped. -->
     <div>
@@ -42,7 +42,7 @@
             class="motion-pulse-soft h-14 rounded-lg bg-surface-hover"
           />
         </div>
-        <TraineeTable
+        <trainee-table
           v-else
           :rows="rows"
           :total="viewState === 'empty' ? 0 : traineeTotal"

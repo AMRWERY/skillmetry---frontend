@@ -11,7 +11,7 @@
       {{ t("profile.back") }}
     </nuxt-link-locale>
 
-    <ProfileHeader :trainee="shownTrainee" :profile="profile" />
+    <profile-header :trainee="shownTrainee" :profile="profile" />
 
     <VTabs v-model="tab" :tabs="tabs" :label="t('profile.tabs.label')" />
 
@@ -25,8 +25,8 @@
           :aria-labelledby="`tab-${tab}`"
           class="space-y-5"
         >
-          <TraineeTests v-if="tab === 'assessments'" :trainee-id="trainee.id" />
-          <TraineeCourses
+          <trainee-tests v-if="tab === 'assessments'" :trainee-id="trainee.id" />
+          <trainee-courses
             v-else-if="tab === 'courses'"
             :trainee-id="trainee.id"
           />
@@ -45,23 +45,23 @@
           <template v-else>
             <div class="grid items-start gap-5 xl:grid-cols-5">
               <div class="min-w-0 space-y-5 xl:col-span-3">
-                <ProfileRecommendation
+                <profile-recommendation
                   :recommendation="profile.recommendation"
                   :approved="approved"
                   @approve="approve"
                 />
-                <SkillSnapshot :skills="profile.skills" />
+                <skill-snapshot :skills="profile.skills" />
               </div>
               <div class="min-w-0 space-y-5 xl:col-span-2">
-                <RoadmapProgressCard
+                <roadmap-progress-card
                   :roadmap="profile.roadmap"
                   :current="profile.currentStage.number"
                 />
-                <RecentSubmission :submission="profile.submission" />
-                <TraineeTimeline :events="profile.timeline" />
+                <recent-submission :submission="profile.submission" />
+                <trainee-timeline :events="profile.timeline" />
               </div>
             </div>
-            <TraineeNotes
+            <trainee-notes
               :name="trainee.name"
               :feedback="profile.feedback"
               :note="profile.privateNote"

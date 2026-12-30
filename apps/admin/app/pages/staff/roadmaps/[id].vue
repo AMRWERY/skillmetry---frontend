@@ -6,13 +6,13 @@
     :link-label="t('nav.roadmaps')"
   />
   <div v-else class="space-y-5">
-    <PageHeading :title="content.name || t('common.untitled')" :subtitle="t('roadmaps.builderSubtitle')">
+    <page-heading :title="content.name || t('common.untitled')" :subtitle="t('roadmaps.builderSubtitle')">
       <button type="button" class="sm-btn sm-btn-secondary" @click="previewing = true">{{ t("roadmaps.preview") }}</button>
       <button v-if="!locked" type="button" class="sm-btn sm-btn-primary" @click="publish">{{ t("common.publish") }}</button>
       <button v-else-if="latest(doc).publishedOn" type="button" class="sm-btn sm-btn-primary" @click="startDraft">
         {{ t("versions.newDraft") }}
       </button>
-    </PageHeading>
+    </page-heading>
     <p v-if="locked" class="rounded-lg bg-info/15 p-3 text-xs">{{ t("versions.locked") }}</p>
 
     <div class="grid gap-5 lg:grid-cols-[16rem_1fr] xl:grid-cols-[16rem_1fr_16rem]">
@@ -40,7 +40,7 @@
               @keydown.space.prevent="selected = item.id"
               >{{ item.title || t("common.untitled") }}</span
             >
-            <ReorderButtons
+            <reorder-buttons
               v-if="!locked"
               :index="index"
               :count="content.modules.length"
@@ -55,7 +55,7 @@
       </fieldset>
 
       <fieldset class="min-w-0" :disabled="locked">
-        <ModuleEditor v-if="current" :key="current.id" v-model="content.modules[currentIndex]!" :others="others" />
+        <module-editor v-if="current" :key="current.id" v-model="content.modules[currentIndex]!" :others="others" />
       </fieldset>
 
       <div class="grid content-start gap-4 lg:col-span-2 xl:col-span-1">
@@ -74,7 +74,7 @@
             </li>
           </ul>
         </section>
-        <VersionHistory v-model="shown" :versions="doc.versions" />
+        <version-history v-model="shown" :versions="doc.versions" />
       </div>
     </div>
 

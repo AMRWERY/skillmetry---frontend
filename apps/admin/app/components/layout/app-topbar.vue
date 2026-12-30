@@ -59,7 +59,7 @@
 
     <VToggleTheme />
 
-    <UserMenu />
+    <user-menu />
   </header>
 </template>
 

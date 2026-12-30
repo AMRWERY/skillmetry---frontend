@@ -5,7 +5,7 @@
       class="text-xs font-semibold text-primary"
       >{{ t("assessments.back") }}</nuxt-link-locale
     >
-    <PageHeading
+    <page-heading
       class="mt-4"
       :title="assessment.title"
       :lead="assessment.summary"

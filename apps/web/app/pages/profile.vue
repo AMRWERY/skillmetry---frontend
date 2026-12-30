@@ -1,9 +1,9 @@
 <template>
   <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-    <PageHeading :title="t('profile.heading')" :lead="t('profile.lead')" />
+    <page-heading :title="t('profile.heading')" :lead="t('profile.lead')" />
 
     <div class="sm-stagger grid gap-4">
-      <ProfileEditor />
+      <profile-editor />
 
       <section class="sm-card p-5">
         <dl class="grid gap-4 text-sm sm:grid-cols-2">

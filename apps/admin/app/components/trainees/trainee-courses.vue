@@ -66,7 +66,7 @@
         </form>
       </li>
     </ul>
-    <AssignDialog v-model="assigning" :trainee-ids="[traineeId]" />
+    <assign-dialog v-model="assigning" :trainee-ids="[traineeId]" />
   </div>
 </template>
 

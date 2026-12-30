@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-    <PageHeading :title="t('courses.heading')" :lead="t('courses.lead')" />
+    <page-heading :title="t('courses.heading')" :lead="t('courses.lead')" />
 
     <p
       v-if="!store.rows.length"
@@ -10,7 +10,7 @@
     </p>
     <ul v-else class="sm-stagger grid gap-4">
       <li v-for="row in store.rows" :key="row.id">
-        <CourseCard :row="row" @status="store.setStatus(row.id, $event)" />
+        <course-card :row="row" @status="store.setStatus(row.id, $event)" />
       </li>
     </ul>
   </div>

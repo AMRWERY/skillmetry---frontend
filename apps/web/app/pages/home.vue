@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-    <PageHeading
+    <page-heading
       :title="t('home.greeting', { name: profile.name.split(' ')[0] })"
       :lead="t('home.lead')"
     />

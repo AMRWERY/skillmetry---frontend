@@ -78,7 +78,7 @@
     </section>
 
     <section id="how" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
-      <RevealOnScroll>
+      <reveal-on-scroll>
         <h2 class="text-2xl font-bold sm:text-3xl">
           {{ t("landing.howTitle") }}
         </h2>
@@ -102,14 +102,14 @@
             </p>
           </li>
         </ol>
-      </RevealOnScroll>
+      </reveal-on-scroll>
     </section>
 
     <section
       id="measure"
       class="scroll-mt-20 border-y border-border bg-sidebar"
     >
-      <RevealOnScroll
+      <reveal-on-scroll
         class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2"
       >
         <div>
@@ -150,14 +150,14 @@
             </li>
           </ul>
         </div>
-      </RevealOnScroll>
+      </reveal-on-scroll>
     </section>
 
     <section
       id="fairness"
       class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6"
     >
-      <RevealOnScroll>
+      <reveal-on-scroll>
         <h2 class="text-2xl font-bold sm:text-3xl">
           {{ t("landing.fairTitle") }}
         </h2>
@@ -176,7 +176,7 @@
             </p>
           </li>
         </ul>
-      </RevealOnScroll>
+      </reveal-on-scroll>
     </section>
   </div>
 </template>

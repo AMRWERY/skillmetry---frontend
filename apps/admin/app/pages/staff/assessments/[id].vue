@@ -6,15 +6,15 @@
     :link-label="t('nav.assessmentBuilder')"
   />
   <div v-else class="space-y-5">
-    <PageHeading :title="content.name || t('common.untitled')" :subtitle="t('assessments.builderSubtitle')">
+    <page-heading :title="content.name || t('common.untitled')" :subtitle="t('assessments.builderSubtitle')">
       <button type="button" class="sm-btn sm-btn-secondary" @click="previewing = true">{{ t("common.preview") }}</button>
       <button v-if="!locked" type="button" class="sm-btn sm-btn-primary" @click="publish">{{ t("common.publish") }}</button>
       <button v-else-if="latest(doc).publishedOn" type="button" class="sm-btn sm-btn-primary" @click="startDraft">
         {{ t("versions.newDraft") }}
       </button>
-    </PageHeading>
+    </page-heading>
     <p v-if="locked" class="rounded-lg bg-info/15 p-3 text-xs">{{ t("versions.locked") }}</p>
-    <IssueList :messages="issues.map((issue) => t(`assessments.issues.${issue}`))" />
+    <issue-list :messages="issues.map((issue) => t(`assessments.issues.${issue}`))" />
 
     <div class="grid gap-5 lg:grid-cols-[1fr_20rem]">
       <fieldset class="grid min-w-0 content-start gap-4" :disabled="locked">
@@ -39,7 +39,7 @@
         <section v-for="(section, index) in content.sections" :key="section.id" class="sm-card grid gap-3 p-4">
           <div class="flex flex-wrap items-center gap-2">
             <input v-model="section.title" class="sm-input min-w-0 flex-1 font-bold" dir="auto" :aria-label="t('assessments.form.sectionTitle')" />
-            <AssessmentsReorder
+            <reorder-buttons
               :index="index"
               :count="content.sections.length"
               @move="content.sections = moveItem(content.sections, index, $event)"
@@ -53,7 +53,7 @@
               <VBadge v-if="questions.find(questionId)?.status !== 'published' && !locked" tone="danger">{{
                 t("assessments.notPublished")
               }}</VBadge>
-              <AssessmentsReorder
+              <reorder-buttons
                 :index="position"
                 :count="section.questionIds.length"
                 @move="section.questionIds = moveItem(section.questionIds, position, $event)"
@@ -72,12 +72,12 @@
       </fieldset>
 
       <div class="grid content-start gap-4">
-        <AssessmentSummary :content="content" />
-        <VersionHistory v-model="shown" :versions="doc.versions" />
+        <assessment-summary :content="content" />
+        <version-history v-model="shown" :versions="doc.versions" />
       </div>
     </div>
 
-    <QuestionPickerDialog v-model="picking" :used="used" @add="addQuestions" />
+    <question-picker-dialog v-model="picking" :used="used" @add="addQuestions" />
 
     <VDialog v-model="previewing" :title="t('common.preview')">
       <div class="max-h-[60vh] space-y-4 overflow-y-auto">
@@ -85,7 +85,7 @@
         <section v-for="section in content.sections" :key="section.id" class="space-y-3">
           <h3 class="font-bold text-content" dir="auto">{{ section.title }}</h3>
           <p v-if="section.instructions" class="text-xs" dir="auto">{{ section.instructions }}</p>
-          <QuestionPreview
+          <question-preview
             v-for="question in previewOf(section.questionIds)"
             :key="question.id"
             :question="question"
@@ -102,7 +102,6 @@
 
 <script lang="ts" setup>
 import type { AssessmentContent, AssessmentIssue } from "@skillmetry/core/types/authoring";
-import AssessmentsReorder from "~/components/assessments/reorder-buttons.vue";
 
 const { t } = useI18n();
 const route = useRoute();

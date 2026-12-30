@@ -27,11 +27,11 @@
     </div>
 
     <div>
-      <CourseLibrary :courses="rows" @assign="assign" @edit="edit" />
+      <course-library :courses="rows" @assign="assign" @edit="edit" />
     </div>
 
-    <CourseFormDialog v-model="editing" :course="current" />
-    <AssignDialog v-model="assigning" :course-ids="assignIds" />
+    <course-form-dialog v-model="editing" :course="current" />
+    <assign-dialog v-model="assigning" :course-ids="assignIds" />
   </div>
 </template>
 
