@@ -1,22 +1,37 @@
-import { demoAccount } from "~/mocks/account.mock";
+import type { AuthResult, AuthUser } from "@skillmetry/core/types/auth";
 
-/** Demo session only: there is no backend yet, so this is not real authentication. */
+/** The admin's session. The API holds it in an HttpOnly cookie; this only mirrors who it belongs to. */
 export const useAuthStore = defineStore("auth", () => {
-  const session = useCookie<boolean>("skillmetry_staff", {
-    default: () => false,
-    sameSite: "lax",
-  });
-  const signedIn = computed(() => session.value === true);
-  const user = demoAccount;
+  const base = `${useRuntimeConfig().public.apiBaseUrl}/admin/auth`;
+  const user = ref<AuthUser | null>(null);
+  const loaded = ref(false);
+  const signedIn = computed(() => user.value !== null);
 
-  const signIn = (email: string, password: string) => {
-    const ok = matchesAccount(demoAccount, email, password);
-    if (ok) session.value = true;
-    return ok;
-  };
-  const signOut = () => {
-    session.value = false;
+  const fetchUser = async () => {
+    // useRequestFetch sends the visitor's cookie during server rendering.
+    const request = useRequestFetch();
+    try {
+      user.value = (await request<{ user: AuthUser }>(`${base}/me`)).user;
+      loaded.value = true;
+    } catch (error) {
+      user.value = null;
+      // An unreachable API is not an answer, so the browser asks again.
+      loaded.value = apiFailure(error).code === "UNAUTHENTICATED";
+    }
   };
 
-  return { signedIn, user, signIn, signOut };
+  const signIn = async (email: string, password: string): Promise<AuthResult> => {
+    try {
+      user.value = (await $fetch<{ user: AuthUser }>(`${base}/login`, { method: "POST", body: { email, password } })).user;
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, ...apiFailure(error) };
+    }
+  };
+  const signOut = async () => {
+    await $fetch(`${base}/logout`, { method: "POST" }).catch(() => undefined);
+    user.value = null;
+  };
+
+  return { user, loaded, signedIn, fetchUser, signIn, signOut };
 });

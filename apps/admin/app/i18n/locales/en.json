@@ -24,7 +24,8 @@
       "growth": "Growth",
       "administration": "Administration"
     },
-    "courses": "Courses"
+    "courses": "Courses",
+    "passwordRequests": "Password requests"
   },
   "dashboard": {
     "title": "Staff Dashboard",
@@ -721,7 +722,7 @@
     },
     "security": {
       "title": "Security",
-      "body": "Only the admin account can sign in here. Authentication and permissions will be enforced by the server once the backend exists."
+      "body": "The server enforces sign-in. Only the admin account can use this app."
     },
     "retention": {
       "title": "Data retention",
@@ -783,6 +784,27 @@
       "roadmap": "Roadmap %",
       "reviews": "Pending reviews",
       "active": "Last active"
+    }
+  },
+  "passwordRequests": {
+    "title": "Password requests",
+    "subtitle": "Candidates who asked you to reset their password.",
+    "empty": "No requests are waiting.",
+    "reset": "Reset password",
+    "resetBody": "Set a temporary password for {email}. They will be signed out and must choose their own at the next sign-in.",
+    "temporary": "Temporary password",
+    "warning": "Send it only to an email address or number you know belongs to this candidate.",
+    "set": "Set password",
+    "done": "Temporary password set. Send it to the candidate.",
+    "handled": "This request was already handled.",
+    "dismiss": "Dismiss",
+    "confirmDismiss": "Dismiss the request from {email}? Their password stays the same.",
+    "dismissed": "Request dismissed.",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "requested": "Requested",
+      "actions": "Actions"
     }
   }
 }

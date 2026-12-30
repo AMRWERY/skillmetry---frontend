@@ -24,12 +24,3 @@ export function isPassword(value: string): boolean {
 export function isPositive(value: number): boolean {
   return Number.isFinite(value) && value > 0;
 }
-
-/** The email ignores case and surrounding spaces; the password must match exactly. */
-export function matchesAccount(
-  account: { email: string; password: string },
-  email: string,
-  password: string,
-): boolean {
-  return email.trim().toLowerCase() === account.email && password === account.password;
-}

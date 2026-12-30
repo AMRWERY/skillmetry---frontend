@@ -19,7 +19,7 @@ export const useAuditStore = defineStore("audit", () => {
     entries.value.unshift({
       id: `log-${stamp}-${entries.value.length}`,
       at: new Date(stamp).toISOString(),
-      actor: useAuthStore().user.name,
+      actor: useAuthStore().user?.name ?? "",
       action,
       entity,
       target,

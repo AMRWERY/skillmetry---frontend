@@ -118,6 +118,8 @@ const route = useRoute();
 const { notBuilt } = useToastStore();
 
 const reviews = useReviewStore();
+const passwords = usePasswordRequestStore();
+onMounted(passwords.load);
 
 const groups = computed<NavGroup[]>(() => [
   {
@@ -155,6 +157,12 @@ const groups = computed<NavGroup[]>(() => [
   {
     key: "administration",
     items: [
+      {
+        key: "passwordRequests",
+        icon: "lock-reset",
+        to: "/staff/password-requests",
+        badge: passwords.requests.length,
+      },
       { key: "auditLog", icon: "history", to: "/staff/audit" },
     ],
   },

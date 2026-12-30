@@ -96,7 +96,6 @@
     "emailError": "Enter a valid email address.",
     "passwordError": "Use at least 8 characters.",
     "confirmError": "The passwords do not match.",
-    "demo": "Demo account (there is no backend yet):",
     "back": "Back to sign in",
     "forgot": {
       "title": "Forgot password",
@@ -113,9 +112,7 @@
     "signIn": {
       "submit": "Sign in",
       "forgot": "Forgot password?",
-      "refused": "The email or password is not correct.",
-      "help": "Accounts are by invitation only. If you cannot sign in, ask an admin.",
-      "useDemo": "Fill it in"
+      "refused": "The email or password is not correct."
     },
     "emailTaken": "An account with this email already exists. Sign in instead.",
     "rateLimited": "Too many attempts. Wait a while and try again.",
