@@ -18,7 +18,7 @@
       <div class="border-b border-border px-2 pb-2">
         <p class="text-sm font-bold">{{ user.name }}</p>
         <p class="truncate text-xs text-content-secondary" dir="ltr">{{ user.email }}</p>
-        <p class="text-xs font-semibold text-primary">{{ t(`users.roles.${user.role}`) }}</p>
+        <p class="text-xs font-semibold text-primary">{{ t("userMenu.role") }}</p>
       </div>
       <nuxt-link-locale to="/staff/settings" class="sm-btn mt-2 w-full justify-start hover:bg-surface-hover">
         <Icon name="material-symbols:settings-outline" class="size-4" />

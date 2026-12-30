@@ -1,5 +1,4 @@
 import { demoAccount } from "~/mocks/account.mock";
-import { staffUsers } from "~/mocks/user.mock";
 
 /** Demo session only: there is no backend yet, so this is not real authentication. */
 export const useAuthStore = defineStore("auth", () => {
@@ -8,7 +7,7 @@ export const useAuthStore = defineStore("auth", () => {
     sameSite: "lax",
   });
   const signedIn = computed(() => session.value === true);
-  const user = staffUsers[0]!;
+  const user = demoAccount;
 
   const signIn = (email: string, password: string) => {
     const ok = matchesAccount(demoAccount, email, password);

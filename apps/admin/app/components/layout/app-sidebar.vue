@@ -155,7 +155,6 @@ const groups = computed<NavGroup[]>(() => [
   {
     key: "administration",
     items: [
-      { key: "users", icon: "manage-accounts-outline", to: "/staff/users" },
       { key: "auditLog", icon: "history", to: "/staff/audit" },
     ],
   },

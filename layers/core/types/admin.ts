@@ -1,32 +1,10 @@
 import type { SkillId } from "./learning.ts";
 
-export type UserRole = "admin" | "evaluator" | "trainee";
-export type UserStatus = "active" | "deactivated";
-export type InviteState = "accepted" | "pending" | "expired";
-
-export interface StaffUser {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole;
-  status: UserStatus;
-  invite: InviteState;
-  lastSignIn?: string;
-}
-
-export interface UserChange {
-  role?: UserRole;
-  status?: UserStatus;
-}
-export type UserGuard = "lastAdmin" | "self" | null;
-export type InviteIssue = "name" | "email" | "duplicate";
-
 export type AuditEntity =
   | "skill"
   | "question"
   | "assessment"
   | "roadmap"
-  | "user"
   | "settings"
   | "review";
 
@@ -35,12 +13,7 @@ export type AuditAction =
   | "updated"
   | "published"
   | "archived"
-  | "statusChanged"
-  | "invited"
-  | "roleChanged"
-  | "deactivated"
-  | "reactivated"
-  | "inviteResent";
+  | "statusChanged";
 
 export interface AuditEntry {
   id: string;

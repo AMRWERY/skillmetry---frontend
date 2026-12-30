@@ -17,7 +17,6 @@
     "skills": "Skills & Tracks",
     "roadmaps": "Roadmaps",
     "reports": "Reports",
-    "users": "Users",
     "auditLog": "Audit Log",
     "settings": "Settings",
     "groups": {
@@ -441,7 +440,8 @@
   },
   "userMenu": {
     "label": "Account menu for {name}",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "role": "Admin"
   },
   "audit": {
     "title": "Audit Log",
@@ -465,19 +465,13 @@
       "updated": "Updated",
       "published": "Published",
       "archived": "Archived",
-      "statusChanged": "Status changed",
-      "invited": "Invited",
-      "roleChanged": "Role changed",
-      "deactivated": "Deactivated",
-      "reactivated": "Reactivated",
-      "inviteResent": "Invite resent"
+      "statusChanged": "Status changed"
     },
     "entities": {
       "skill": "Skill",
       "question": "Question",
       "assessment": "Assessment",
       "roadmap": "Roadmap",
-      "user": "User",
       "settings": "Settings",
       "review": "Review"
     }
@@ -706,76 +700,6 @@
       "url": "Each resource needs a title and an http or https link."
     }
   },
-  "users": {
-    "title": "Users and roles",
-    "subtitle": "Invite people and control their access.",
-    "invite": "Invite user",
-    "invited": "Invitation recorded.",
-    "send": "Send invite",
-    "resend": "Resend invite",
-    "noEmail": "Demo: no email is sent.",
-    "deactivate": "Deactivate",
-    "reactivate": "Reactivate",
-    "confirmDeactivate": "Deactivate {name}? They will no longer be able to sign in.",
-    "search": "Search name or email",
-    "empty": "No users match.",
-    "roleFor": "Role for {name}",
-    "columns": {
-      "name": "Name",
-      "email": "Email",
-      "role": "Role",
-      "status": "Status",
-      "lastSignIn": "Last sign-in",
-      "invite": "Invite",
-      "actions": "Actions"
-    },
-    "form": {
-      "name": "Full name",
-      "email": "Work email"
-    },
-    "roles": {
-      "admin": "Admin",
-      "evaluator": "Evaluator",
-      "trainee": "Trainee"
-    },
-    "status": {
-      "active": "Active",
-      "deactivated": "Deactivated"
-    },
-    "inviteState": {
-      "accepted": "Accepted",
-      "pending": "Pending",
-      "expired": "Expired"
-    },
-    "refused": {
-      "lastAdmin": "The last active admin cannot be removed or demoted.",
-      "self": "You cannot deactivate your own account."
-    },
-    "issues": {
-      "name": "Enter a name.",
-      "email": "Enter a valid email address.",
-      "duplicate": "A user with this email already exists."
-    },
-    "permissions": {
-      "admin": {
-        "p1": "Invite and deactivate users and manage roles",
-        "p2": "Manage cohorts, skills, questions and assessments",
-        "p3": "Manage tracks, roadmap content and global reports",
-        "p4": "View the audit history"
-      },
-      "evaluator": {
-        "p1": "Assign assessments when permitted",
-        "p2": "Review practical work and score rubrics",
-        "p3": "Approve recommendations and assign roadmaps",
-        "p4": "See only assigned trainees"
-      },
-      "trainee": {
-        "p1": "View own profile, assessments and published results",
-        "p2": "Follow the assigned roadmap and tasks",
-        "p3": "Never sees scores being edited or other trainees"
-      }
-    }
-  },
   "settings": {
     "title": "Settings",
     "subtitle": "Organization, appearance and notifications.",
@@ -797,7 +721,7 @@
     },
     "security": {
       "title": "Security",
-      "body": "Accounts are by invitation only. Authentication and permissions will be enforced by the server once the backend exists."
+      "body": "Only the admin account can sign in here. Authentication and permissions will be enforced by the server once the backend exists."
     },
     "retention": {
       "title": "Data retention",

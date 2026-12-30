@@ -3,7 +3,6 @@ import type { AuditAction, AuditEntity, AuditEntry } from "@skillmetry/core/type
 
 const amr = "Amr Mohamed";
 const karim = "Karim Haddad";
-const samir = "Samir Aziz";
 
 type Seed = [string, AuditAction, AuditEntity, string];
 
@@ -11,9 +10,6 @@ const seeds: Seed[] = [
   [amr, "published", "assessment", "Onboarding Assessment v1"],
   [amr, "published", "roadmap", "Vue & Nuxt Foundations v1"],
   [karim, "published", "review", "Nadia Mansour · Quiz: Pinia Stores"],
-  [samir, "invited", "user", "youssef.benali@acme-eng.internal"],
-  [samir, "invited", "user", "hana.saleh@acme-eng.internal"],
-  [samir, "deactivated", "user", "Former Member"],
   [amr, "created", "skill", "Vitest & Component Testing"],
   [amr, "updated", "skill", "Pinia State Management"],
   [amr, "created", "question", "Rollback a failed update"],
@@ -24,13 +20,10 @@ const seeds: Seed[] = [
   [amr, "statusChanged", "question", "Explain SSR hydration"],
   [amr, "updated", "assessment", "Foundations Check"],
   [amr, "updated", "roadmap", "Nuxt Advanced"],
-  [samir, "roleChanged", "user", "Karim Haddad"],
-  [samir, "inviteResent", "user", "hana.saleh@acme-eng.internal"],
   [amr, "updated", "settings", "Organization"],
   [karim, "published", "review", "Tariq Al-Harbi · Slots & Emits"],
   [amr, "created", "assessment", "Foundations Check"],
   [amr, "created", "roadmap", "Nuxt Advanced"],
-  [samir, "reactivated", "user", "Karim Haddad"],
 ];
 
 const seeded: AuditEntry[] = seeds.map(([actor, action, entity, target], index) => ({
