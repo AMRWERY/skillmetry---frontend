@@ -25,7 +25,7 @@
           </p>
           <div class="mt-7 flex flex-wrap gap-3">
             <nuxt-link-locale
-              :to="auth.signedIn ? '/home' : '/sign-in'"
+              :to="auth.signedIn ? '/home' : '/register'"
               class="sm-btn sm-btn-primary motion-interactive min-h-11 px-5 text-sm"
             >
               {{ auth.signedIn ? t("landing.continue") : t("landing.start") }}

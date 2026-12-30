@@ -35,7 +35,9 @@ export default defineNuxtConfig({
   },
   veeValidate: { autoImports: true },
   runtimeConfig: {
-    public: { apiBaseUrl: "http://localhost:4000/api/v1" },
+    // Server only (NUXT_API_UPSTREAM): where /api/v1 is forwarded to.
+    apiUpstream: "http://localhost:4000",
+    public: { apiBaseUrl: "/api/v1" },
   },
   fonts: {
     defaults: { weights: [400, 500, 600, 700], styles: ["normal"] },

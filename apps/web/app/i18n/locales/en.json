@@ -24,10 +24,10 @@
     "headline": "Know what you can build.",
     "headlineAccent": "Then build what's next.",
     "lead": "A short test and real practical work show where you stand, skill by skill. Your evaluator turns that into a roadmap that fits you.",
-    "start": "Sign in to start",
+    "start": "Create your account",
     "continue": "Continue learning",
     "seeHow": "See how it works",
-    "invite": "Accounts are created by invitation. There is no public registration.",
+    "invite": "Anyone can register. It takes a minute.",
     "sampleTitle": "Your skill profile",
     "sample": "Sample",
     "howTitle": "Four steps from assessment to growth",
@@ -228,7 +228,8 @@
   "auth": {
     "signIn": {
       "title": "Welcome back",
-      "lead": "Sign in with your invited account."
+      "lead": "Sign in with your email and password.",
+      "noAccount": "New to Skillmetry?"
     },
     "showcase": {
       "headline": "Know what you can build. Then build what's next.",
@@ -236,6 +237,13 @@
       "map": "Get a Vue and Nuxt roadmap built from your evidence",
       "grow": "Follow your progress and get reassessed",
       "snapshot": "Sample skill profile"
+    },
+    "register": {
+      "title": "Create your account",
+      "lead": "Register to take your assessment and follow your roadmap.",
+      "name": "Full name",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?"
     }
   }
 }

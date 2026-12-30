@@ -12,7 +12,7 @@
         type="email"
         autocomplete="username"
         class="sm-input min-h-12 pl-10"
-        placeholder="name@acme-eng.internal"
+        placeholder="name@example.com"
         :aria-invalid="!!error"
       />
     </span>

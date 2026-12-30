@@ -88,7 +88,7 @@
     }
   },
   "auth": {
-    "email": "Work email",
+    "email": "Email",
     "password": "Password",
     "newPassword": "New password",
     "confirmPassword": "Confirm password",
@@ -116,6 +116,11 @@
       "refused": "The email or password is not correct.",
       "help": "Accounts are by invitation only. If you cannot sign in, ask an admin.",
       "useDemo": "Fill it in"
-    }
+    },
+    "emailTaken": "An account with this email already exists. Sign in instead.",
+    "rateLimited": "Too many attempts. Wait a while and try again.",
+    "unreachable": "Cannot reach the server. Check your connection and try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "passwordTooLong": "This password is too long."
   }
 }

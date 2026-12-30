@@ -1,21 +1,41 @@
-import { demoAccount } from "~/mocks/account.mock";
+import type { AuthResult, AuthUser } from "@skillmetry/core/types/auth";
 
-/** Demo session only: there is no backend yet, so this is not real authentication. */
+/** The candidate's session. The API holds it in an HttpOnly cookie; this only mirrors who it belongs to. */
 export const useAuthStore = defineStore("auth", () => {
-  const session = useCookie<boolean>("skillmetry_trainee", {
-    default: () => false,
-    sameSite: "lax",
-  });
-  const signedIn = computed(() => session.value === true);
+  const base = `${useRuntimeConfig().public.apiBaseUrl}/auth`;
+  const user = ref<AuthUser | null>(null);
+  const loaded = ref(false);
+  const signedIn = computed(() => user.value !== null);
 
-  const signIn = (email: string, password: string) => {
-    const ok = matchesAccount(demoAccount, email, password);
-    if (ok) session.value = true;
-    return ok;
-  };
-  const signOut = () => {
-    session.value = false;
+  const fetchUser = async () => {
+    // useRequestFetch sends the visitor's cookie during server rendering.
+    const request = useRequestFetch();
+    try {
+      user.value = (await request<{ user: AuthUser }>(`${base}/me`)).user;
+      loaded.value = true;
+    } catch (error) {
+      user.value = null;
+      // An unreachable API is not an answer, so the browser asks again.
+      loaded.value = apiFailure(error).code === "UNAUTHENTICATED";
+    }
   };
 
-  return { signedIn, signIn, signOut };
+  const send = async (path: string, body: Record<string, string>, method: "POST" | "PATCH" = "POST"): Promise<AuthResult> => {
+    try {
+      const response = await $fetch<{ user?: AuthUser }>(`${base}${path}`, { method, body });
+      if (response.user) user.value = response.user;
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, ...apiFailure(error) };
+    }
+  };
+
+  const signIn = (email: string, password: string) => send("/login", { email, password });
+  const register = (name: string, email: string, password: string) => send("/register", { name, email, password });
+  const signOut = async () => {
+    await $fetch(`${base}/logout`, { method: "POST" }).catch(() => undefined);
+    user.value = null;
+  };
+
+  return { user, loaded, signedIn, fetchUser, signIn, register, signOut };
 });
