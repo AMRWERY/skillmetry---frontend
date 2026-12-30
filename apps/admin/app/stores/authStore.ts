@@ -28,9 +28,15 @@ export const useAuthStore = defineStore("auth", () => {
       return { ok: false, ...apiFailure(error) };
     }
   };
-  const signOut = async () => {
-    await $fetch(`${base}/logout`, { method: "POST" }).catch(() => undefined);
+  /** The session only ends when the server says so; otherwise a reload would bring it back. */
+  const signOut = async (): Promise<AuthResult> => {
+    try {
+      await $fetch(`${base}/logout`, { method: "POST" });
+    } catch (error) {
+      return { ok: false, ...apiFailure(error) };
+    }
     user.value = null;
+    return { ok: true };
   };
 
   return { user, loaded, signedIn, fetchUser, signIn, signOut };

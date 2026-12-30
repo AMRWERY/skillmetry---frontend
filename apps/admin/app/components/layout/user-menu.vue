@@ -37,6 +37,7 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
 const auth = useAuthStore();
+const { show } = useToastStore();
 // Signing out clears the account just before the page changes.
 const user = computed(() => ({ name: auth.user?.name ?? "", email: auth.user?.email ?? "" }));
 
@@ -51,7 +52,8 @@ watch(
 );
 
 const signOut = async () => {
-  await auth.signOut();
+  const result = await auth.signOut();
+  if (!result.ok) return show(t(authErrorKey(result.code)));
   await navigateTo(localePath("/sign-in"));
 };
 </script>

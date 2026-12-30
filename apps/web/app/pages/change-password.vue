@@ -32,11 +32,11 @@ const save = async (password: string) => {
   failure.value = "";
   const result = await auth.changePassword(password);
   if (result.ok) return navigateTo(localePath("/home"));
-  // The only password the browser accepts and the server refuses is the temporary one.
-  failure.value = result.code === "VALIDATION" ? "auth.change.same" : authErrorKey(result.code);
+  failure.value = newPasswordErrorKey(result);
 };
 const signOut = async () => {
-  await auth.signOut();
+  const result = await auth.signOut();
+  if (!result.ok) return (failure.value = authErrorKey(result.code));
   await navigateTo(localePath("/sign-in"));
 };
 

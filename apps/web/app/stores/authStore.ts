@@ -35,10 +35,16 @@ export const useAuthStore = defineStore("auth", () => {
   const requestReset = (email: string) => send("/password-requests", { email });
   const changePassword = (password: string) => send("/password", { password });
   const changeName = (name: string) => send("/me", { name }, "PATCH");
-  const signOut = async () => {
-    await $fetch(`${base}/logout`, { method: "POST" }).catch(() => undefined);
+  /** The session only ends when the server says so; otherwise a reload would bring it back. */
+  const signOut = async (): Promise<AuthResult> => {
+    try {
+      await $fetch(`${base}/logout`, { method: "POST" });
+    } catch (error) {
+      return { ok: false, ...apiFailure(error) };
+    }
     user.value = null;
     useProfileStore().reset();
+    return { ok: true };
   };
 
   return { user, loaded, signedIn, fetchUser, signIn, register, requestReset, changePassword, changeName, signOut };

@@ -17,3 +17,10 @@ export function authErrorKey(code: string): string {
   };
   return keys[code] ?? "auth.genericError";
 }
+
+/** The translation key that explains why a new password was refused. */
+export function newPasswordErrorKey({ code, fieldErrors }: ApiFailure): string {
+  if (code === "PASSWORD_UNCHANGED") return "auth.change.same";
+  // The browser checks everything else except the size in bytes.
+  return fieldErrors?.password ? "auth.passwordTooLong" : authErrorKey(code);
+}
