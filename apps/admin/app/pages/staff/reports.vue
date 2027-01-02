@@ -8,10 +8,10 @@
     </page-heading>
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
-      <label v-for="key in dates" :key="key" class="flex items-center gap-2 text-xs font-semibold">
+      <div v-for="key in dates" :key="key" class="flex items-center gap-2 text-xs font-semibold">
         {{ t(`reports.filters.${key}`) }}
-        <input v-model="filters[key]" type="date" class="sm-input" />
-      </label>
+        <VDatePicker v-model="filters[key]" :label="t(`reports.filters.${key}`)" />
+      </div>
       <VSelect v-for="select in selects" :key="select.key" v-model="filters[select.key]" :label="t(`reports.filters.${select.key}`)" :options="select.options" />
     </div>
 

@@ -813,6 +813,7 @@
     "empty": "Nothing assigned yet.",
     "invalid": "Pick an assessment and a date from today on.",
     "duplicate": "This candidate already has that assessment.",
-    "done": "Assessment assigned."
+    "done": "Assessment assigned.",
+    "none": "This candidate already has every published assessment. Publish another one to assign it."
   }
 }

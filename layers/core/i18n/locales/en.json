@@ -22,7 +22,8 @@
       "empty": "No Data"
     },
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "selectDate": "Select a date"
   },
   "bands": {
     "beginner": "Beginner",

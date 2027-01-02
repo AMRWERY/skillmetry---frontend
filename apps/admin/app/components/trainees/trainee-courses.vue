@@ -36,16 +36,15 @@
           class="flex flex-wrap items-center gap-2"
           @submit.prevent="changeDue(row.id, row.dueOn)"
         >
-          <label class="flex items-center gap-2 text-xs font-semibold">
+          <div class="flex items-center gap-2 text-xs font-semibold">
             {{ t("assign.due") }}
-            <input
-              type="date"
-              class="sm-input"
-              :value="drafts[row.id] ?? row.dueOn"
+            <VDatePicker
+              :model-value="drafts[row.id] ?? row.dueOn"
               :min="todayIso()"
-              @input="drafts[row.id] = ($event.target as HTMLInputElement).value"
+              :label="t('assign.due')"
+              @update:model-value="drafts[row.id] = $event"
             />
-          </label>
+          </div>
           <!-- Saved on demand: the field reports every half-typed date as a change. -->
           <button
             v-if="drafts[row.id] !== undefined && drafts[row.id] !== row.dueOn"

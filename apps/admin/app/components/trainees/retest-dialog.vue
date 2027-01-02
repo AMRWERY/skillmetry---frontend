@@ -10,13 +10,7 @@
         ]"
       />
       <template v-if="type === 'date'">
-        <input
-          v-model="opensOn"
-          type="date"
-          class="sm-input w-full"
-          :min="todayIso()"
-          :aria-label="t('tests.byDate')"
-        />
+        <VDatePicker v-model="opensOn" :min="todayIso()" :label="t('tests.byDate')" />
         <div class="flex flex-wrap gap-2">
           <button
             type="button"

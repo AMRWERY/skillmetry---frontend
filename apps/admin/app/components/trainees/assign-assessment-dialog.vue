@@ -1,23 +1,24 @@
 <template>
   <VDialog v-model="open" class="w-[min(92vw,28rem)]!" :title="t('profile.assign')">
-    <div class="space-y-3 p-1">
+    <p v-if="loaded && !choices.length" class="p-1 text-xs">{{ t("assignment.none") }}</p>
+    <div v-else class="space-y-3 p-1">
       <label class="grid gap-1 text-xs font-semibold text-content">
         {{ t("assignment.assessment") }}
         <select v-model="assessmentId" class="sm-input">
           <option v-for="item in choices" :key="item.id" :value="item.id">{{ item.name }}</option>
         </select>
       </label>
-      <label class="grid gap-1 text-xs font-semibold text-content">
+      <div class="grid gap-1 text-xs font-semibold text-content">
         {{ t("assign.due") }}
-        <input v-model="dueOn" type="date" :min="todayIso()" class="sm-input" />
-      </label>
+        <VDatePicker v-model="dueOn" :min="todayIso()" :label="t('assign.due')" />
+      </div>
       <p v-if="message" class="text-xs text-danger" role="alert">{{ t(message) }}</p>
     </div>
     <template #actions>
       <button type="button" class="sm-btn sm-btn-secondary" :disabled="saving" @click="open = false">
         {{ t("common.cancel") }}
       </button>
-      <button type="button" class="sm-btn sm-btn-primary" :disabled="saving" @click="submit">
+      <button type="button" class="sm-btn sm-btn-primary" :disabled="saving || !choices.length" @click="submit">
         {{ t("assign.submit") }}
       </button>
     </template>
@@ -37,6 +38,7 @@ const assessmentId = ref("");
 const dueOn = ref("");
 const message = ref("");
 const saving = ref(false);
+const loaded = ref(false);
 
 /** Published assessments the candidate does not have yet, under their published name. */
 const choices = computed(() => {
@@ -51,7 +53,9 @@ watch(open, async (value) => {
   if (!value) return;
   dueOn.value = "";
   message.value = "";
+  loaded.value = false;
   await assessments.load();
+  loaded.value = true;
   assessmentId.value = choices.value[0]?.id ?? "";
 });
 

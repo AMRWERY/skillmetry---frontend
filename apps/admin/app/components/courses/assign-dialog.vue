@@ -62,10 +62,10 @@
           class="sm-input"
         />
       </label>
-      <label class="grid gap-1 text-xs font-semibold text-content">
+      <div class="grid gap-1 text-xs font-semibold text-content">
         {{ t("assign.due") }}
-        <input v-model="dueOn" type="date" :min="todayIso()" class="sm-input" />
-      </label>
+        <VDatePicker v-model="dueOn" :min="todayIso()" :label="t('assign.due')" />
+      </div>
       <p v-if="invalid" class="text-xs text-danger" role="alert">
         {{ t("assign.invalid") }}
       </p>
