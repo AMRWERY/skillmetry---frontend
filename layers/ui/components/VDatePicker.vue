@@ -65,4 +65,8 @@ dialog:has(.sm-datepicker) {
   min-height: 2.75rem;
   background: var(--sm-canvas);
 }
+/* Arabic day names are whole words; at full size they run into each other. */
+html[lang^="ar"] .sm-datepicker .dp--calendar-header-item {
+  font-size: 0.625rem;
+}
 </style>
