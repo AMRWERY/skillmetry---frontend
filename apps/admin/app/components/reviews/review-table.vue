@@ -3,7 +3,7 @@
     <VEmptyState v-if="!rows.length" icon="material-symbols:fact-check-outline" :message="t('reviews.empty')" />
     <TransitionGroup v-else tag="ul" name="sm-list" class="divide-y divide-border">
       <li
-        v-for="row in rows"
+        v-for="row in view.rows"
         :key="row.id"
         class="motion-color flex flex-wrap items-center gap-x-4 gap-y-2 p-4 hover:bg-surface-hover"
       >
@@ -49,6 +49,9 @@
         >
       </li>
     </TransitionGroup>
+    <footer v-if="view.pages > 1" class="flex justify-end border-t border-border p-3">
+      <VPagination v-model:page="page" :pages="view.pages" />
+    </footer>
   </section>
 </template>
 
@@ -57,7 +60,7 @@ import type { AttemptState, TestKind } from "~/types/assessments/review";
 
 const { t, locale } = useI18n();
 
-defineProps<{
+const props = defineProps<{
   rows: {
     id: string;
     title: string;
@@ -70,4 +73,11 @@ defineProps<{
     score: number | null;
   }[];
 }>();
+
+const page = ref(1);
+const view = computed(() => paginate(props.rows, page.value, PAGE_SIZE));
+watch(
+  () => props.rows.length,
+  () => (page.value = 1),
+);
 </script>

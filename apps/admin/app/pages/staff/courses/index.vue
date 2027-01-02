@@ -7,10 +7,13 @@
           {{ t("courses.subtitle") }}
         </p>
       </div>
-      <button type="button" class="sm-btn sm-btn-primary" @click="edit()">
-        <Icon name="material-symbols:add" class="size-4" />
-        {{ t("courses.add") }}
-      </button>
+      <div class="flex flex-wrap gap-2">
+        <VRefreshButton :refresh="refresh" />
+        <button type="button" class="sm-btn sm-btn-primary" @click="edit()">
+          <Icon name="material-symbols:add" class="size-4" />
+          {{ t("courses.add") }}
+        </button>
+      </div>
     </div>
 
     <div class="sm-card flex flex-wrap gap-3 p-4">
@@ -29,9 +32,12 @@
     <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
       {{ t(authErrorKey(store.failure)) }}
     </p>
-    <div v-else>
-      <course-library :courses="rows" @assign="assign" @edit="edit" />
-    </div>
+    <VSkeletonCards class="sm:grid-cols-2 xl:grid-cols-3" :count="6" :lines="3" action v-if="pending && !store.failure" />
+    <template v-else>
+      <div v-if="!store.failure">
+        <course-library :courses="rows" @assign="assign" @edit="edit" />
+      </div>
+    </template>
 
     <course-form-dialog v-model="editing" :course="current" />
     <assign-dialog v-model="assigning" :course-ids="assignIds" />
@@ -81,14 +87,12 @@ const assign = (courseId: string) => {
   assigning.value = true;
 };
 
+const refresh = () => Promise.all([store.load(), useSkillStore().load()]);
+const pending = useLoad(refresh);
+
 definePageMeta({
   layout: "staff",
   crumbs: ["nav.courses"],
-  middleware: async () => {
-    const redirect = useSignInRedirect();
-    await Promise.all([useCourseStore().load(), useSkillStore().load()]);
-    return redirect();
-  },
 });
 
 useSeoMeta({

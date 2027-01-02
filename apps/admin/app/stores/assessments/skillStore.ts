@@ -32,7 +32,6 @@ export const useSkillStore = defineStore("skill", () => {
       return { ok: false, code: "VALIDATION", fieldErrors: Object.fromEntries(issues.map((issue) => [issue, issue])) };
     }
     const { id, ...body } = input;
-    const before = skills.value.find((item) => item.id === id);
     try {
       const { skill } = await atLeast($fetch<{ skill: CatalogSkill }>(id ? `${base}/${id}` : base, {
         method: id ? "PUT" : "POST",
@@ -41,7 +40,6 @@ export const useSkillStore = defineStore("skill", () => {
       const index = skills.value.findIndex((item) => item.id === skill.id);
       if (index === -1) skills.value.push(skill);
       else skills.value[index] = skill;
-      useAuditStore().record(before ? "updated" : "created", "skill", skill.name, before, skill);
       return { ok: true };
     } catch (error) {
       return fail(error);

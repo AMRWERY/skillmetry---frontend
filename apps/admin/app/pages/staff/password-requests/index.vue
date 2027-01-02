@@ -1,10 +1,13 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <page-heading :title="t('passwordRequests.title')" :subtitle="t('passwordRequests.subtitle')" />
+    <page-heading :title="t('passwordRequests.title')" :subtitle="t('passwordRequests.subtitle')">
+      <VRefreshButton :refresh="store.load" />
+    </page-heading>
 
     <p v-if="store.failure" class="rounded-xl bg-danger/15 p-3 text-sm" role="alert">
       {{ t(authErrorKey(store.failure)) }}
     </p>
+    <VSkeletonTable v-else-if="pending" :columns="4" :rows="3" />
     <VDataTable v-else :columns="columns" :rows="store.requests" :empty="t('passwordRequests.empty')">
       <template #name="{ row }"><bdi class="font-semibold">{{ row.name }}</bdi></template>
       <template #email="{ row }"><bdi class="break-all">{{ row.email }}</bdi></template>
@@ -63,7 +66,7 @@ const dismiss = async () => {
   show(t(result.code === "NOT_FOUND" ? "passwordRequests.handled" : authErrorKey(result.code)));
 };
 
-onMounted(store.load);
+const pending = useLoad(store.load);
 
 definePageMeta({ layout: "staff", crumbs: ["nav.passwordRequests"] });
 

@@ -23,20 +23,15 @@
         class="motion-color flex flex-wrap items-center justify-between gap-2 border-t border-border px-5 py-3 hover:bg-surface-hover"
       >
         <div>
-          <p class="text-[13px] font-semibold">{{ review.trainee }}</p>
+          <p class="text-[13px] font-semibold">{{ review.candidate }}</p>
           <p class="text-xs text-content-secondary">
             {{ t(`dashboard.queue.kind.${review.kind}`) }} ·
-            <bdi>{{ review.task }}</bdi>
+            <bdi>{{ review.title }}</bdi> · {{ formatDate(review.submittedOn, locale) }}
           </p>
         </div>
-        <div class="flex gap-2">
-          <VBadge :tone="review.priority === 'high' ? 'danger' : 'neutral'">{{
-            t(`status.priority.${review.priority}`)
-          }}</VBadge>
-          <VBadge
-            :tone="review.status === 'calibration' ? 'info' : 'warning'"
-            >{{ t(`status.${review.status}`) }}</VBadge
-          >
+        <div class="flex items-center gap-2">
+          <VBadge v-if="review.attempt > 1" tone="info">{{ t("reviews.attempt", { n: review.attempt }) }}</VBadge>
+          <nuxt-link-locale :to="`/staff/reviews/${review.id}`" class="sm-btn sm-btn-secondary min-h-7">{{ t("reviews.review") }}</nuxt-link-locale>
         </div>
       </li>
     </ul>
@@ -55,9 +50,9 @@
 </template>
 
 <script lang="ts" setup>
-import type { PendingReview } from "~/types/system/dashboard";
+import type { ReviewRow } from "~/types/assessments/review";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-defineProps<{ reviews: PendingReview[]; total: number }>();
+defineProps<{ reviews: ReviewRow[]; total: number }>();
 </script>

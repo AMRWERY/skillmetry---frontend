@@ -1,6 +1,8 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <page-heading :title="t('audit.title')" :subtitle="t('audit.subtitle')" />
+    <page-heading :title="t('audit.title')" :subtitle="t('audit.subtitle')">
+      <VRefreshButton :refresh="store.load" />
+    </page-heading>
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
       <VSelect v-model="actor" :label="t('audit.columns.actor')" :options="actorOptions" />
@@ -9,7 +11,8 @@
       <search-field v-model="search" :label="t('audit.search')" class="sm:ms-auto" />
     </div>
 
-    <VDataTable :columns="columns" :rows="view.rows" :empty="t('audit.empty')">
+    <VSkeletonTable v-if="pending" :columns="6" :rows="8" />
+    <VDataTable v-else :columns="columns" :rows="matching" :empty="t('audit.empty')">
       <template #time="{ row }">{{ dateTime(row.at) }}</template>
       <template #actor="{ row }"><bdi>{{ row.actor }}</bdi></template>
       <template #action="{ row }">{{ t(`audit.actions.${row.action}`) }}</template>
@@ -22,7 +25,6 @@
       <template #request="{ row }"><bdi class="sm-num text-content-secondary">{{ row.requestId }}</bdi></template>
     </VDataTable>
 
-    <VPagination v-model:page="page" :pages="view.pages" />
     <audit-detail-dialog v-model="open" :entry="current" />
   </div>
 </template>
@@ -32,14 +34,12 @@ import type { AuditEntry } from "@skillmetry/core/types/admin";
 
 const { t, locale } = useI18n();
 const store = useAuditStore();
+const pending = useLoad(store.load);
 
 const actor = ref("all");
 const action = ref("all");
 const entity = ref("all");
 const search = ref("");
-const page = ref(1);
-
-watch([actor, action, entity, search], () => (page.value = 1));
 
 const all = computed(() => ({ value: "all", label: t("common.all") }));
 const unique = (key: "actor" | "action" | "entity") => [...new Set(store.entries.map((item) => item[key]))];
@@ -61,17 +61,13 @@ const columns = computed(() =>
   })),
 );
 
-const view = computed(() =>
-  paginate(
-    store.entries.filter(
-      (item) =>
-        (actor.value === "all" || item.actor === actor.value) &&
-        (action.value === "all" || item.action === action.value) &&
-        (entity.value === "all" || item.entity === entity.value) &&
-        item.target.toLowerCase().includes(search.value.trim().toLowerCase()),
-    ),
-    page.value,
-    10,
+const matching = computed(() =>
+  store.entries.filter(
+    (item) =>
+      (actor.value === "all" || item.actor === actor.value) &&
+      (action.value === "all" || item.action === action.value) &&
+      (entity.value === "all" || item.entity === entity.value) &&
+      item.target.toLowerCase().includes(search.value.trim().toLowerCase()),
   ),
 );
 

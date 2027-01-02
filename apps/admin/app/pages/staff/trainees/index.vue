@@ -7,6 +7,7 @@
           {{ t("trainees.subtitle") }}
         </p>
       </div>
+      <VRefreshButton :refresh="store.load" />
     </div>
 
     <trainee-filters v-model="filters" :options="options" />
@@ -17,10 +18,7 @@
         <p v-if="store.failure" class="sm-card p-10 text-center text-sm text-danger" role="alert">
           {{ t(authErrorKey(store.failure)) }}
         </p>
-        <div v-else-if="!store.loaded" class="sm-card space-y-3 p-4" aria-busy="true">
-          <span class="sr-only" role="status">{{ t("common.loading") }}</span>
-          <div v-for="n in 5" :key="n" class="motion-pulse-soft h-14 rounded-lg bg-surface-hover" />
-        </div>
+        <VSkeletonTable v-else-if="pending" :columns="7" :rows="6" />
         <trainee-table
           v-else
           :rows="rows"
@@ -38,14 +36,20 @@ import type { TraineeFilterValues } from "~/types/candidates/trainee";
 const { t } = useI18n();
 
 const store = useCandidateStore();
-onMounted(store.load);
+const pending = useLoad(store.load);
 
+const route = useRoute();
 const filters = ref<TraineeFilterValues>({
-  search: "",
+  search: String(route.query.q ?? ""),
   status: "all",
   stage: "all",
   cohort: "all",
 });
+
+watch(
+  () => route.query.q,
+  (q) => (filters.value.search = String(q ?? "")),
+);
 
 const unique = (values: string[]) => [...new Set(values)].sort();
 

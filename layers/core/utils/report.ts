@@ -8,13 +8,12 @@ import type {
 import type { SkillId } from "../types/learning.ts";
 
 export function filterReport(rows: ReportTrainee[], filters: ReportFilters): ReportTrainee[] {
-  const { from, to, cohort, evaluator, stage } = filters;
+  const { from, to, cohort, stage } = filters;
   return rows.filter(
     (row) =>
       (!from || row.activeOn >= from) &&
       (!to || row.activeOn <= to) &&
       (cohort === "all" || row.cohort === cohort) &&
-      (evaluator === "all" || row.evaluator === evaluator) &&
       (stage === "all" || String(row.stage) === stage),
   );
 }
@@ -40,8 +39,8 @@ export function summarise(rows: ReportTrainee[], skills: SkillId[]): ReportSumma
     pendingReviews: rows.reduce((sum, row) => sum + row.pendingReviews, 0),
     gaps: skills.map((skill) => ({
       skill,
-      below: count((row) => row.skills[skill] !== null && row.skills[skill]! < 60),
-      notAssessed: count((row) => row.skills[skill] === null),
+      below: count((row) => (row.skills[skill] ?? 60) < 60),
+      notAssessed: count((row) => row.skills[skill] == null),
     })),
     stages: stages.map((stage) => ({ stage, count: count((row) => row.stage === stage) })),
     roadmap: buckets.map((bucket) => ({

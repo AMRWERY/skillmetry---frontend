@@ -12,7 +12,11 @@
           t("profile.feedback.shared", { name: firstName })
         }}</VBadge>
       </div>
-      <VEmptyState icon="material-symbols:rate-review-outline" compact :message="t('profile.feedback.empty')" />
+      <VEmptyState v-if="!roadmap.feedback" icon="material-symbols:rate-review-outline" compact :message="t('profile.feedback.empty')" />
+      <article v-else class="mt-3 rounded-xl border border-border bg-canvas p-3 text-xs">
+        <p class="font-semibold" dir="auto">{{ roadmap.feedback.title }}</p>
+        <p class="mt-1 whitespace-pre-wrap text-[13px] text-content-secondary" dir="auto">{{ roadmap.feedback.body }}</p>
+      </article>
     </section>
 
     <section class="sm-card border-s-4 border-s-warning p-5">
@@ -44,6 +48,7 @@ import type { CandidateDetail } from "~/types/candidates/candidate";
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();
+const roadmap = useTraineeRoadmapStore();
 
 const props = defineProps<{ name: string; note: CandidateDetail["note"] }>();
 

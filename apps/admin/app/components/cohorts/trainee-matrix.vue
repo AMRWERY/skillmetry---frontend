@@ -50,83 +50,36 @@
           name="sm-list"
           class="divide-y divide-border"
         >
-          <tr v-if="!rows.length">
+          <tr v-if="!rows.length" key="empty">
             <td
               :colspan="columns.length"
              >
               <VEmptyState icon="material-symbols:group-outline" :message="t('cohort.matrix.empty')" />
             </td>
           </tr>
-          <tr
-            v-for="row in rows"
-            :key="row.id"
-            class="motion-color hover:bg-surface-hover"
-          >
+          <tr v-for="row in view.rows" :key="row.id" class="motion-color hover:bg-surface-hover">
             <th scope="row" class="px-4 py-3 text-start">
-              <span class="block text-[13px] font-semibold">{{
-                row.name
-              }}</span>
-              <span class="font-mono font-normal text-content-secondary">
-                <bdi>{{ row.id }}</bdi> ·
-                {{ t(`cohort.trackShort.${row.track}`) }}
-              </span>
+              <span class="block text-[13px] font-semibold" dir="auto">{{ row.name }}</span>
+              <bdi class="font-mono font-normal text-content-secondary">{{ candidateCode(row.id) }}</bdi>
             </th>
             <td class="px-4 py-3">
               <template v-if="row.score !== null">
-                <span class="sm-num font-mono text-[13px]"
-                  >{{ row.score }}%</span
-                >
-                <span
-                  class="ms-2 font-semibold"
-                  :class="toneTextClass[proficiencyTone(row.score)]"
-                >
-                  {{ t(`bands.${proficiencyBand(row.score)}`) }}
-                </span>
+                <span class="sm-num font-mono text-[13px]">{{ row.score }}%</span>
+                <span class="ms-2 font-semibold" :class="toneTextClass[proficiencyTone(row.score)]">{{ t(`bands.${proficiencyBand(row.score)}`) }}</span>
               </template>
-              <VBadge v-else tone="neutral">{{
-                t("common.notAssessed")
-              }}</VBadge>
+              <VBadge v-else tone="neutral">{{ t("common.notAssessed") }}</VBadge>
+            </td>
+            <td class="px-4 py-3 text-content-secondary">
+              {{ t("cohort.matrix.artifacts", { verified: required.filter((id) => row.skills[id] !== undefined).length, expected: required.length }) }}
             </td>
             <td class="px-4 py-3">
-              <button
-                v-if="row.artifacts.verified"
-                type="button"
-                class="inline-flex cursor-pointer items-center gap-1 font-semibold text-primary"
-                @click="notBuilt"
-              >
-                {{ t("cohort.matrix.artifacts", row.artifacts) }}
-                <Icon
-                  name="material-symbols:open-in-new"
-                  class="sm-arrow-diag size-3.5 rtl:-scale-x-100"
-                />
-              </button>
-              <span v-else class="text-content-secondary">{{
-                t("cohort.matrix.artifacts", row.artifacts)
-              }}</span>
-            </td>
-            <td class="px-4 py-3">
-              <template v-if="row.stage && row.status !== 'pendingBaseline'">
-                <span class="mb-1 block"
-                  >{{ t("common.stage", { n: row.stage.number }) }} ·
-                  <bdi>{{ row.stage.name }}</bdi></span
-                >
-                <VBadge :tone="statusTone[row.status]">{{
-                  t(`status.${row.status}`)
-                }}</VBadge>
-              </template>
-              <span v-else class="text-content-secondary">{{
-                t("status.pendingBaseline")
-              }}</span>
+              <span v-if="row.stage" class="mb-1 block">{{ t("common.stage", { n: row.stage.number }) }} · <bdi>{{ row.stage.name }}</bdi></span>
+              <VBadge :tone="statusTone[row.status]">{{ t(`status.${row.status}`) }}</VBadge>
             </td>
             <td class="px-4 py-3 text-end">
-              <button
-                type="button"
-                class="sm-btn"
-                :class="actions[row.status].class"
-                @click="notBuilt"
-              >
-                {{ t(`cohort.matrix.actions.${actions[row.status].key}`) }}
-              </button>
+              <nuxt-link-locale :to="`/staff/trainees/${row.id}`" class="sm-btn" :class="row.status === 'active' || row.status === 'notAssessed' ? 'sm-btn-secondary' : 'sm-btn-primary'">
+                {{ t(`cohort.matrix.actions.${row.status === 'active' || row.status === 'notAssessed' ? 'inspect' : 'review'}`) }}
+              </nuxt-link-locale>
             </td>
           </tr>
         </TransitionGroup>
@@ -137,49 +90,41 @@
       class="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-canvas px-5 py-3"
     >
       <p class="text-xs text-content-secondary">
-        {{ t("common.showingTrainees", { n: rows.length, total }) }}
+        {{ t("common.showingTrainees", { n: view.rows.length, total: rows.length }) }}
       </p>
-      <VPagination />
+      <VPagination v-if="view.pages > 1" v-model:page="page" :pages="view.pages" />
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
-import type { CohortTrainee, StageStatus } from "~/types/candidates/cohort";
+import type { TraineeInsight } from "~/types/system/insights";
 
 const { t } = useI18n();
 
-const { notBuilt } = useToastStore();
-
-const props = defineProps<{ trainees: CohortTrainee[]; total: number }>();
+const props = defineProps<{ trainees: TraineeInsight[]; required: string[] }>();
 
 const filters = ["all", "awaitingApproval", "notAssessed"] as const;
 
 const filter = ref<(typeof filters)[number]>("all");
 
-const matches: Record<
-  (typeof filters)[number],
-  (trainee: CohortTrainee) => boolean
-> = {
+const matches: Record<(typeof filters)[number], (trainee: TraineeInsight) => boolean> = {
   all: () => true,
   awaitingApproval: (trainee) => trainee.status === "awaitingApproval",
   notAssessed: (trainee) => trainee.score === null,
 };
 
 const rows = computed(() => props.trainees.filter(matches[filter.value]));
+const page = ref(1);
+const view = computed(() => paginate(rows.value, page.value, PAGE_SIZE));
+watch(filter, () => (page.value = 1));
 
 const statusTone = {
   awaitingApproval: "warning",
-  approved: "success",
+  active: "success",
   needsCalibration: "danger",
+  notAssessed: "neutral",
 } as const;
-
-const actions: Record<StageStatus, { key: string; class: string }> = {
-  awaitingApproval: { key: "review", class: "sm-btn-primary" },
-  needsCalibration: { key: "review", class: "sm-btn-primary" },
-  approved: { key: "inspect", class: "sm-btn-secondary" },
-  pendingBaseline: { key: "assignLab", class: "sm-btn-secondary" },
-};
 
 const columns = ["trainee", "score", "coverage", "stage", "action"];
 </script>

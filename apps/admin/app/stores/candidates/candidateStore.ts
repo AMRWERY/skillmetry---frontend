@@ -3,7 +3,7 @@ import type { CandidateAssignment } from "~/types/assessments/assessment";
 import type { Candidate, CandidateChanges, CandidateDetail } from "~/types/candidates/candidate";
 import type { Trainee, TraineeFilterValues } from "~/types/candidates/trainee";
 
-/** The registered candidates. Stage, assessment and progress stay empty until those parts exist. */
+/** The registered candidates; their results and roadmap come from the insight store. */
 export const useCandidateStore = defineStore("candidate", () => {
   const base = `${useRuntimeConfig().public.apiBaseUrl}/admin/candidates`;
   const fail = useAdminFailure();
@@ -16,16 +16,27 @@ export const useCandidateStore = defineStore("candidate", () => {
   /** Why the last load failed; "" when it did not. */
   const failure = ref("");
 
-  const toRow = (item: Candidate): Trainee => ({
-    id: item.id,
-    name: item.name,
-    cohort: item.cohort,
-    stage: null,
-    assessment: null,
-    roadmapProgress: null,
-    status: "notAssessed",
-    minutesSinceActivity: Math.max(0, Math.round((Date.now() - Date.parse(item.lastActiveAt ?? item.createdAt)) / 60_000)),
-  });
+  const insights = useInsightStore();
+  const toRow = (item: Candidate): Trainee => {
+    const facts = insights.find(item.id);
+    return {
+      id: item.id,
+      name: item.name,
+      cohort: item.cohort,
+      stage: facts?.stage ?? null,
+      assessment: facts?.assessment
+        ? {
+            name: facts.assessment,
+            score: facts.score,
+            verified: insights.required.filter((skill) => facts.skills[skill.id] !== undefined).length,
+            expected: insights.required.length,
+          }
+        : null,
+      roadmapProgress: facts?.progress ?? null,
+      status: facts?.status ?? "notAssessed",
+      minutesSinceActivity: Math.max(0, Math.round((Date.now() - Date.parse(item.lastActiveAt ?? item.createdAt)) / 60_000)),
+    };
+  };
   const rows = computed(() => candidates.value.map(toRow));
 
   /** The rows that pass the list's search box and filters. */
@@ -55,13 +66,17 @@ export const useCandidateStore = defineStore("candidate", () => {
 
   const load = () =>
     attempt(async () => {
-      candidates.value = (await request<{ candidates: Candidate[] }>(base)).candidates;
+      const [list] = await Promise.all([request<{ candidates: Candidate[] }>(base), insights.load()]);
+      candidates.value = list.candidates;
       loaded.value = true;
     });
 
   const open = (id: string) => {
-    current.value = null;
-    assignments.value = [];
+    // Opening the same candidate again is a refresh: keep what is on screen meanwhile.
+    if (current.value?.id !== id) {
+      current.value = null;
+      assignments.value = [];
+    }
     return attempt(async () => {
       current.value = (await request<{ candidate: CandidateDetail }>(`${base}/${encodeURIComponent(id)}`)).candidate;
       assignments.value = (await request<{ assignments: CandidateAssignment[] }>(`${base}/${encodeURIComponent(id)}/assignments`)).assignments;

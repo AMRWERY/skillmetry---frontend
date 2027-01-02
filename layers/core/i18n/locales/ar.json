@@ -23,7 +23,8 @@
     },
     "save": "حفظ",
     "cancel": "إلغاء",
-    "selectDate": "اختر تاريخًا"
+    "selectDate": "اختر تاريخًا",
+    "refresh": "تحديث"
   },
   "bands": {
     "beginner": "مبتدئ",
@@ -162,6 +163,7 @@
     "removing": "جارٍ الإزالة…",
     "cancelling": "جارٍ الإلغاء…",
     "dismissing": "جارٍ التجاهل…",
-    "settingPassword": "جارٍ تعيين كلمة المرور…"
+    "settingPassword": "جارٍ تعيين كلمة المرور…",
+    "refreshing": "جارٍ التحديث…"
   }
 }

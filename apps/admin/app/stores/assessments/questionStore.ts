@@ -27,14 +27,6 @@ export const useQuestionStore = defineStore("question", () => {
     try {
       const { question } = await atLeast($fetch<{ question: BankQuestion }>(`${base}${path}`, { method, body }));
       const current = find(question.id);
-      const action = !current
-        ? "created"
-        : current.status === question.status
-          ? "updated"
-          : question.status === "published" || question.status === "archived"
-            ? question.status
-            : "statusChanged";
-      useAuditStore().record(action, "question", question.title, current, question);
       if (current) Object.assign(current, question);
       else questions.value.unshift(question);
       failure.value = "";

@@ -2,10 +2,8 @@
   "shell": {
     "expand": "Expand sidebar",
     "collapse": "Collapse sidebar",
-    "rubric": "Vue 3.5 / Nuxt 3.14 Rubric",
     "breadcrumb": "Breadcrumb",
-    "search": "Search trainees, skills, or repos…",
-    "notifications": "Notifications"
+    "search": "Search trainees…"
   },
   "nav": {
     "overview": "Overview",
@@ -29,51 +27,44 @@
   },
   "dashboard": {
     "title": "Staff Dashboard",
-    "subtitle": "Cohort operations, pending evaluator reviews, and Vue.js / Nuxt.js skill-gap telemetry.",
+    "subtitle": "Candidates, pending reviews and skill gaps.",
     "filters": {
       "cohort": "Cohort",
-      "allCohorts": "All Cohorts (Q4 2026)",
+      "allCohorts": "All cohorts",
       "range": "Date range",
       "lastDays": "Last {n} days"
     },
     "stats": {
       "activeTrainees": {
-        "label": "Active Trainees",
-        "note": "+4 this month",
-        "description": "32 Nuxt.js track · 16 Vue Core"
+        "label": "Trainees",
+        "note": "+{n} in 30 days",
+        "description": "{n} assessed"
       },
       "inProgress": {
-        "label": "Assessments In Progress",
-        "note": "11 practical",
-        "description": "8 theoretical quizzes active"
+        "label": "Assessments in progress",
+        "note": "{n} being taken now",
+        "description": "{n} not started yet"
       },
       "waiting": {
-        "label": "Reviews Waiting",
-        "note": "4 high priority",
-        "description": "Median wait time 6.4 hours"
+        "label": "Reviews waiting",
+        "description": "Submissions to mark"
       },
-      "onTrack": {
-        "label": "Roadmaps On Track",
-        "note": "39 / 48 trainees",
-        "description": "9 require stage calibration"
+      "passing": {
+        "label": "Passing",
+        "description": "Latest score 60 or more"
       }
     },
     "progress": {
       "title": "Trainee Progress Overview",
-      "subtitle": "Evidence-verified stage completion across the Vue.js / Nuxt.js roadmap",
+      "subtitle": "Trainees who have been granted each roadmap stage",
       "notAssessed": "{n} Not assessed",
-      "areas": {
-        "foundations": "Foundations",
-        "vueCore": "Vue 3 Core",
-        "pinia": "Pinia & State",
-        "nuxtSsr": "Nuxt 3 SSR"
-      }
+      "empty": "No roadmap progress yet."
     },
     "queue": {
       "title": "Pending-Review Queue",
-      "subtitle": "Submissions requiring evaluator sign-off",
+      "subtitle": "Submissions waiting for your review",
       "viewAll": "View all ({n})",
-      "showing": "Showing top {n} of {total}",
+      "showing": "Showing {n} of {total}",
       "open": "Open Review Queue",
       "empty": "No submissions are waiting for review.",
       "kind": {
@@ -83,75 +74,49 @@
     },
     "activity": {
       "title": "Recent Activity",
-      "subtitle": "Latest evaluator approvals and trainee submissions",
-      "live": "Live log",
+      "subtitle": "Latest assignments, submissions and results",
       "empty": "No activity yet.",
-      "approved": {
-        "title": "{actor} approved Stage 2 · {stage} for {trainee}",
-        "detail": "Evidence: 4/5 verified artifacts · Score {score}%"
-      },
-      "submitted": {
-        "title": "{trainee} submitted {task}",
-        "detail": "18/18 Vitest specs passing · Queued for evaluator review"
-      },
-      "calibration": {
-        "title": "System recommended Stage 1 calibration for {trainee}",
-        "detail": "Async watcher lab scored {score}% · Requires evaluator sign-off"
-      },
-      "enrolled": {
-        "title": "{trainee} enrolled in Cohort Q4-B Baseline Diagnostic",
-        "detail": "Status: Not assessed · 0/5 artifacts"
-      }
+      "submitted": "{name} submitted {title}",
+      "enrolled": "{name} registered",
+      "assigned": "{name} was assigned {title}",
+      "published": "Result published for {name} · {title}",
+      "course": "{name} was assigned the course {title}"
     },
     "gaps": {
       "title": "Skill-Gap Distribution",
-      "subtitle": "Trainees below 65% threshold or marked Not assessed",
+      "subtitle": "Required skills below 60 or not assessed",
       "inspect": "Inspect skills",
       "count": "{n} trainees ({percent}%)",
-      "breakdown": "{below} below 65% · {missing} Not assessed",
+      "breakdown": "{below} below 60 · {missing} not assessed",
       "empty": "No skill gaps to show yet."
     }
   },
   "cohort": {
     "name": "Cohort {id}",
     "title": "Cohort Evaluation Overview",
-    "subtitle": "Evidence-based assessment progress across theoretical tests, practical Vue.js/Nuxt.js repositories, and stage approvals.",
+    "subtitle": "Results, evidence and stage approvals for this cohort.",
     "newAssessment": "New Assessment",
-    "tracks": {
-      "label": "Track",
-      "all": "All Tracks",
-      "vue": "Vue.js Core",
-      "nuxt": "Nuxt.js SSR"
-    },
-    "trackShort": {
-      "vue": "Vue Track",
-      "nuxt": "Nuxt Track"
-    },
     "stats": {
       "readiness": {
-        "label": "Cohort Readiness",
-        "note": "+6.2% vs Q3",
-        "description": "42 of 48 trainees hold ≥3 verified practical artifacts."
+        "label": "Average latest score",
+        "description": "Across assessed trainees"
       },
       "pending": {
-        "label": "Pending Review Queue",
-        "note": "SLA < 24h",
-        "description": "6 Nuxt coding repos and 8 theory responses queued."
+        "label": "Pending reviews",
+        "description": "Submissions to mark"
       },
       "approvals": {
-        "label": "Approvals Required",
-        "note": "Needs sign-off",
-        "description": "Stage recommendations waiting for evaluator confirmation."
+        "label": "Approvals required",
+        "description": "Stage suggestions waiting for you"
       },
       "gaps": {
-        "label": "Unassessed Skill Gaps",
-        "note": "Not assessed",
-        "description": "Distinct from 0% scores; missing Nuxt SSR lab evidence."
+        "label": "Unassessed skill gaps",
+        "description": "Not assessed is different from 0%"
       }
     },
     "matrix": {
       "title": "Trainee Skill & Evidence Matrix",
-      "subtitle": "Every score links to verified theoretical and practical artifacts.",
+      "subtitle": "Latest score and skill coverage for each trainee.",
       "filter": "Filter trainees",
       "filters": {
         "all": "All ({n})",
@@ -160,32 +125,30 @@
       },
       "columns": {
         "trainee": "Trainee",
-        "score": "Primary Skill & Score",
-        "coverage": "Evidence Coverage",
-        "stage": "Recommended Stage",
+        "score": "Latest score",
+        "coverage": "Skills assessed",
+        "stage": "Current stage",
         "action": "Action"
       },
-      "artifacts": "{verified}/{expected} artifacts",
+      "artifacts": "{verified}/{expected} skills",
       "actions": {
         "review": "Review",
-        "inspect": "Inspect",
-        "assignLab": "Assign Lab"
+        "inspect": "Inspect"
       },
       "empty": "No trainees match these filters."
     },
     "recommendation": {
-      "title": "Nuxt.js SSR & Routing",
+      "title": "Stage suggestion",
       "for": "Recommended for {name}",
-      "why": "Why this stage was suggested",
-      "reason": "Composition API practical scored 88% (4/4 artifacts) and Pinia store architecture scored 82%, while SSR hydration theory is 64%. Evaluator sign-off is required before unlocking Stage 3.",
-      "inspect": "Inspect Evidence",
+      "inspect": "Inspect result",
       "approve": "Approve Stage",
-      "approvedDemo": "Approved in this demo only; nothing is saved."
+      "empty": "No stage suggestions are waiting."
     },
     "coverage": {
       "title": "Vue.js / Nuxt.js Skill Coverage",
-      "subtitle": "Cohort average across verified rubrics",
-      "assessed": "{n}/{total} assessed, {missing} not assessed"
+      "subtitle": "Cohort average on required skills",
+      "assessed": "{n}/{total} assessed, {missing} not assessed",
+      "empty": "No required skills yet."
     }
   },
   "trainees": {
@@ -228,7 +191,6 @@
     "started": "Started {date}",
     "assign": "Assign Assessment",
     "edit": "Edit Profile",
-    "empty": "No profile details for this trainee yet.",
     "timeline": "Chronological Timeline",
     "tabs": {
       "label": "Profile sections",
@@ -242,7 +204,7 @@
     "recommendation": {
       "title": "Stage Recommendation",
       "subtitle": "Requires evaluator sign-off before updating trainee roadmap",
-      "pending": "Pending Evaluator Approval",
+      "pending": "Waiting for your approval",
       "advance": "Advance to Stage {n}",
       "signal": "Signal: {score}%",
       "confidence": {
@@ -250,29 +212,38 @@
         "medium": "Medium Confidence",
         "low": "Low Confidence"
       },
-      "why": "Why suggested:",
-      "generated": "Generated {date} · Model Rubric {rubric}",
-      "hold": "Hold & Adjust",
-      "approve": "Approve Stage {n}"
+      "hold": "Hold",
+      "approve": "Approve Stage {n}",
+      "empty": "No stage suggestion for this trainee.",
+      "reason": "Scored {score}% on {title}.",
+      "approveDone": "Stage approved.",
+      "holdDone": "Suggestion held."
     },
     "skills": {
       "title": "Skill Snapshot & Evidence Coverage",
-      "subtitle": "Every score displays verified artifact coverage; unassessed skills are separated from zero.",
-      "matrix": "Full Skill Matrix",
-      "coverage": "{verified}/{expected} artifacts ({percent}% coverage)",
-      "evidence": "View evidence",
-      "awaiting": "Awaiting Stage {n}"
+      "subtitle": "Latest published score for each skill. Not assessed is different from 0%.",
+      "matrix": "Skill catalog",
+      "evidence": "View result",
+      "empty": "No skills yet."
     },
     "roadmap": {
       "title": "Roadmap Progress",
-      "now": "Now"
+      "now": "Now",
+      "empty": "No roadmap is published yet.",
+      "grant": "Tick the stages this trainee has completed.",
+      "state": {
+        "done": "Done",
+        "current": "Current",
+        "locked": "Locked"
+      }
     },
     "submission": {
       "title": "Recent Submission",
       "reviewed": "Reviewed",
-      "meta": "Submitted {date} · {passed}/{total} Vitest specs passed",
+      "meta": "Submitted {date} · attempt {attempt}",
       "score": "Score: {score}%",
-      "inspect": "Inspect Submission"
+      "inspect": "Open review",
+      "empty": "Nothing submitted yet."
     },
     "feedback": {
       "title": "Trainee-Visible Feedback",
@@ -435,6 +406,9 @@
     "signIn": {
       "title": "Staff sign in",
       "lead": "Use your work account to open the staff workspace."
+    },
+    "forgot": {
+      "admin": "There is one admin account. Change its password on the server by running this command in the backend folder:"
     }
   },
   "userMenu": {
@@ -464,7 +438,8 @@
       "updated": "Updated",
       "published": "Published",
       "archived": "Archived",
-      "statusChanged": "Status changed"
+      "statusChanged": "Status changed",
+      "deleted": "Deleted"
     },
     "entities": {
       "skill": "Skill",
@@ -472,7 +447,11 @@
       "assessment": "Assessment",
       "roadmap": "Roadmap",
       "settings": "Settings",
-      "review": "Review"
+      "review": "Review",
+      "course": "Course",
+      "candidate": "Candidate",
+      "retest": "Re-test",
+      "password": "Password"
     }
   },
   "skills": {
@@ -706,17 +685,10 @@
   },
   "settings": {
     "title": "Settings",
-    "subtitle": "Organization, notifications and security.",
+    "subtitle": "Organization and security.",
     "organization": "Organization",
     "organizationName": "Organization name",
     "organizationError": "Enter the organization name.",
-    "notifications": "In-app notifications",
-    "notify": {
-      "assignment": "New assignment",
-      "review": "Review waiting",
-      "feedback": "New feedback",
-      "dueDate": "Due date reminders"
-    },
     "security": {
       "title": "Security",
       "body": "The server enforces sign-in. Only the admin account can use this app."
@@ -744,7 +716,6 @@
       "from": "From",
       "to": "To",
       "cohort": "Cohort",
-      "evaluator": "Evaluator",
       "stage": "Stage",
       "skill": "Skill"
     },
@@ -775,7 +746,6 @@
     "csv": {
       "name": "Name",
       "cohort": "Cohort",
-      "evaluator": "Evaluator",
       "stage": "Stage",
       "assessment": "Assessment",
       "roadmap": "Roadmap %",

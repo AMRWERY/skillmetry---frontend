@@ -1,6 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('skills.title')" :subtitle="t('skills.subtitle')">
+      <VRefreshButton :refresh="store.load" />
       <button type="button" class="sm-btn sm-btn-primary" @click="edit()">
         <Icon name="material-symbols:add" class="size-4" />
         {{ t("skills.add") }}
@@ -12,7 +13,8 @@
     <VTabs v-model="category" :tabs="tabs" :label="t('skills.form.category')" />
     <search-field v-model="search" :label="t('skills.search')" />
 
-    <div v-if="store.loaded" :id="`panel-${category}`" role="tabpanel" :aria-labelledby="`tab-${category}`">
+    <VSkeletonTable v-if="!store.loaded && !store.failure" :columns="5" :rows="8" />
+    <div v-else-if="store.loaded" :id="`panel-${category}`" role="tabpanel" :aria-labelledby="`tab-${category}`">
       <VDataTable :columns="columns" :rows="rows" :empty="t('skills.empty')">
         <template #name="{ row }">
           <button type="button" class="cursor-pointer text-start font-semibold text-primary" @click="edit(row)">

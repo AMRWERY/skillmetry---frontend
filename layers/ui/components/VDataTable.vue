@@ -17,7 +17,7 @@
       </thead>
       <tbody class="block divide-y divide-border lg:table-row-group">
         <tr
-          v-for="row in rows"
+          v-for="row in view.rows"
           :key="row.id"
           class="motion-color block p-2 hover:bg-surface-hover lg:table-row lg:p-0"
         >
@@ -36,11 +36,22 @@
         </tr>
       </tbody>
     </table>
+    <footer v-if="view.pages > 1" class="flex justify-end border-t border-border p-3">
+      <VPagination v-model:page="page" :pages="view.pages" />
+    </footer>
   </section>
 </template>
 
 <script lang="ts" setup generic="T extends { id: string }">
 import type { TableColumn } from "../types/table";
 
-defineProps<{ columns: TableColumn[]; rows: T[]; empty: string }>();
+const props = defineProps<{ columns: TableColumn[]; rows: T[]; empty: string }>();
+
+const page = ref(1);
+const view = computed(() => paginate(props.rows, page.value, PAGE_SIZE));
+// A search or filter changes how many there are: start again from the first page.
+watch(
+  () => props.rows.length,
+  () => (page.value = 1),
+);
 </script>

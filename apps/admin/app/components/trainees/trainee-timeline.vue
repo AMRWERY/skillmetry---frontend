@@ -1,7 +1,8 @@
 <template>
   <section class="sm-card p-5">
     <h2 class="text-lg font-bold">{{ t("profile.timeline") }}</h2>
-    <ol class="mt-4">
+    <VEmptyState v-if="!events.length" icon="material-symbols:history" compact :message="t('dashboard.activity.empty')" />
+    <ol v-else class="mt-4">
       <li
         v-for="event in events"
         :key="event.id"

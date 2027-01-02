@@ -61,7 +61,6 @@ export const useAssessmentStore = defineStore("assessment", () => {
     }
   };
 
-  const baselines = new Map<string, AssessmentContent>();
   const autosave = createAutosave<AssessmentContent>(
     (id) => {
       const doc = find(id);
@@ -82,46 +81,33 @@ export const useAssessmentStore = defineStore("assessment", () => {
     if (!doc || latest(doc).publishedOn) return false;
     const next = keepTimeLimit(copy(content), latest(doc).content);
     if (JSON.stringify(next) === JSON.stringify(latest(doc).content)) return true;
-    if (!baselines.has(id)) baselines.set(id, copy(latest(doc).content));
     latest(doc).content = next;
     autosave.touch(id);
     return true;
   };
 
-  /** Saves what is waiting and logs one entry per editing session. */
-  const endEdit = async (id: string) => {
+  /** Saves what is waiting. */
+  const endEdit = async () => {
     await autosave.flush();
-    if (autosave.has(id)) return;
-    const doc = find(id);
-    const before = baselines.get(id);
-    baselines.delete(id);
-    if (!doc || !before) return;
-    const after = latest(doc).content;
-    useAuditStore().record("updated", "assessment", after.name || id, before, after);
   };
 
   const create = async () => {
     const doc = await atLeast(change("", "POST"));
     if (!doc) return;
     replace(doc);
-    useAuditStore().record("created", "assessment", doc.id);
     return doc.id;
   };
-
-  const log = (action: "created" | "published", doc: AssessmentDoc) =>
-    useAuditStore().record(action, "assessment", `${latest(doc).content.name} v${latest(doc).number}`);
 
   const publish = async (id: string) => {
     const doc = find(id);
     if (!doc || latest(doc).publishedOn || publishing.value) return false;
     publishing.value = true;
     try {
-      await endEdit(id);
+      await endEdit();
       if (autosave.has(id)) return false;
       const next = await atLeast(change(`/${id}/publish`, "POST"));
       if (!next) return false;
       replace(next);
-      log("published", next);
       return true;
     } finally {
       publishing.value = false;
@@ -132,7 +118,6 @@ export const useAssessmentStore = defineStore("assessment", () => {
     const next = await atLeast(change(`/${id}/drafts`, "POST"));
     if (!next) return;
     replace(next);
-    log("created", next);
   };
 
   const setDefault = async (id: string) => {

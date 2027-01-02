@@ -1,52 +1,41 @@
 <template>
   <section class="sm-card p-5">
-    <div class="flex items-start justify-between gap-2">
-      <div>
-        <h2 class="text-base font-bold">
-          {{ t("cohort.recommendation.title") }}
-        </h2>
-        <p class="text-xs text-content-secondary">
-          {{ t("cohort.recommendation.for", { name: trainee.name }) }}
+    <h2 class="text-base font-bold">{{ t("cohort.recommendation.title") }}</h2>
+    <VEmptyState v-if="!trainee?.recommendation" icon="material-symbols:auto-awesome-outline" compact :message="t('cohort.recommendation.empty')" />
+    <template v-else>
+      <p class="text-xs text-content-secondary">{{ t("cohort.recommendation.for", { name: trainee.name }) }}</p>
+      <div class="mt-4 rounded-xl border border-border bg-canvas p-3">
+        <h3 class="text-xs font-bold">
+          {{ t("profile.recommendation.advance", { n: trainee.recommendation.stage }) }} ·
+          <bdi>{{ trainee.recommendation.moduleName }}</bdi>
+        </h3>
+        <p class="mt-1 text-xs text-content-secondary">
+          {{ t("profile.recommendation.reason", { title: trainee.recommendation.title, score: trainee.recommendation.score }) }}
         </p>
       </div>
-      <Transition name="sm-swap" mode="out-in">
-        <VBadge
-          :key="trainee.status"
-          :tone="trainee.status === 'approved' ? 'success' : 'warning'"
-          >{{ t(`status.${trainee.status}`) }}</VBadge
-        >
-      </Transition>
-    </div>
-    <div class="mt-4 rounded-xl border border-border bg-canvas p-3">
-      <h3 class="text-xs font-bold">{{ t("cohort.recommendation.why") }}</h3>
-      <p class="mt-1 text-xs text-content-secondary">
-        {{ t("cohort.recommendation.reason") }}
-      </p>
-    </div>
-    <div class="mt-4 flex justify-end gap-2 border-t border-border pt-3">
-      <button type="button" class="sm-btn sm-btn-secondary" @click="notBuilt">
-        {{ t("cohort.recommendation.inspect") }}
-      </button>
-      <button
-        type="button"
-        class="sm-btn sm-btn-primary"
-        :disabled="trainee.status === 'approved'"
-        @click="$emit('approve')"
-      >
-        {{ t("cohort.recommendation.approve") }}
-      </button>
-    </div>
+      <div class="mt-4 flex flex-wrap justify-end gap-2 border-t border-border pt-3">
+        <nuxt-link-locale :to="`/staff/reviews/${trainee.recommendation.attemptId}`" class="sm-btn sm-btn-secondary">
+          {{ t("cohort.recommendation.inspect") }}
+        </nuxt-link-locale>
+        <button type="button" class="sm-btn sm-btn-secondary" :disabled="!!busy" @click="run('hold', () => emit('decide', 'hold'))">
+          {{ t("profile.recommendation.hold") }}
+        </button>
+        <button type="button" class="sm-btn sm-btn-primary" :disabled="!!busy" @click="run('approve', () => emit('decide', 'approve'))">
+          <VLoadingSpinner v-if="busy === 'approve'" />
+          {{ busy === "approve" ? t("busy.saving") : t("cohort.recommendation.approve") }}
+        </button>
+      </div>
+    </template>
   </section>
 </template>
 
 <script lang="ts" setup>
-import type { CohortTrainee } from "~/types/candidates/cohort";
+import type { TraineeInsight } from "~/types/system/insights";
 
 const { t } = useI18n();
+const { busy, run } = useBusy();
 
-const { notBuilt } = useToastStore();
+defineProps<{ trainee: TraineeInsight | null }>();
 
-defineProps<{ trainee: CohortTrainee }>();
-
-defineEmits<{ approve: [] }>();
+const emit = defineEmits<{ decide: [decision: "approve" | "hold"] }>();
 </script>

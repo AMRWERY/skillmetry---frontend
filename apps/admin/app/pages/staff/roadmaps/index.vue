@@ -1,17 +1,24 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('roadmaps.title')" :subtitle="t('roadmaps.subtitle')">
-      <button type="button" class="sm-btn sm-btn-primary" @click="create">
-        <Icon name="material-symbols:add" class="size-4" />
-        {{ t("roadmaps.add") }}
+      <VRefreshButton :refresh="store.load" />
+      <button type="button" class="sm-btn sm-btn-primary" :disabled="!!busy" @click="run('create', create)">
+        <VLoadingSpinner v-if="busy === 'create'" />
+        <Icon v-else name="material-symbols:add" class="size-4" />
+        {{ busy === "create" ? t("busy.creating") : t("roadmaps.add") }}
       </button>
     </page-heading>
 
-    <VDataTable :columns="columns" :rows="rows" :empty="t('roadmaps.empty')">
+    <VSkeletonTable v-if="pending" :columns="5" :rows="3" />
+    <VDataTable v-else :columns="columns" :rows="rows" :empty="t('roadmaps.empty')">
       <template #name="{ row }">
         <nuxt-link-locale :to="`/staff/roadmaps/${row.id}`" class="font-semibold text-primary" dir="auto">
           {{ row.name || t("common.untitled") }}
         </nuxt-link-locale>
+        <VBadge v-if="row.isDefault" class="ms-2" tone="info">{{ t("assessments.default") }}</VBadge>
+        <button v-else-if="row.canBeDefault" type="button" class="ms-2 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-primary" :disabled="!!busy" @click="run(row.id, () => store.setDefault(row.id))">
+          <VLoadingSpinner v-if="busy === row.id" />{{ busy === row.id ? t("busy.updating") : t("assessments.makeDefault") }}
+        </button>
       </template>
       <template #status="{ row }">
         <VBadge :tone="row.publishedOn ? 'success' : 'neutral'">{{
@@ -42,13 +49,20 @@ const rows = computed(() =>
       name: content.name,
       version: number,
       publishedOn,
+      isDefault: doc.isDefault,
+      canBeDefault: doc.versions.some((version) => version.publishedOn),
       modules: content.modules.length,
       effort: content.modules.reduce((sum, item) => sum + (Number(item.effortHours) || 0), 0),
     };
   }),
 );
 
-const create = () => navigateTo(localePath(`/staff/roadmaps/${store.create()}`));
+const { busy, run } = useBusy();
+const create = async () => {
+  const id = await store.create();
+  if (id) await navigateTo(localePath(`/staff/roadmaps/${id}`));
+};
+const pending = useLoad(store.load);
 
 definePageMeta({ layout: "staff", crumbs: ["nav.roadmaps"] });
 

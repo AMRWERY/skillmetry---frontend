@@ -40,8 +40,9 @@
       </ol>
     </nav>
 
+    <form role="search" class="hidden xl:block" @submit.prevent="search">
     <label
-      class="hidden h-9 w-80 items-center gap-2 rounded-lg border border-border bg-canvas px-3 xl:flex"
+      class="flex h-9 w-80 items-center gap-2 rounded-lg border border-border bg-canvas px-3"
     >
       <Icon
         name="material-symbols:search"
@@ -49,11 +50,13 @@
       />
       <span class="sr-only">{{ t("shell.search") }}</span>
       <input
+        v-model="query"
         type="search"
         class="w-full bg-transparent text-xs"
         :placeholder="t('shell.search')"
       />
     </label>
+    </form>
 
     <VToggleLocale />
 
@@ -66,12 +69,16 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 const route = useRoute();
+const localePath = useLocalePath();
+const crumb = useCrumbState();
+const query = ref("");
+const search = () => navigateTo({ path: localePath("/staff/trainees"), query: query.value.trim() ? { q: query.value.trim() } : {} });
 
 defineEmits<{ openMenu: [] }>();
 
 const crumbs = computed(() => {
   const trail = (route.meta.crumbs ?? []).map((key) => t(key, route.params));
-  return route.meta.crumbTitle ? [...trail, route.meta.crumbTitle] : trail;
+  return crumb.value.path === route.path && crumb.value.title ? [...trail, crumb.value.title] : trail;
 });
 
 const iconButton = "sm-btn sm-btn-secondary min-w-9 px-2";

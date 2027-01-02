@@ -1,33 +1,22 @@
-import type { AuditAction, AuditEntity, AuditEntry } from "@skillmetry/core/types/admin";
-import { auditEntries } from "~/mocks/audit.mock";
+import type { AuditEntry } from "@skillmetry/core/types/admin";
 
+/** What the admin did, as the server recorded it. */
 export const useAuditStore = defineStore("audit", () => {
-  const entries = ref<AuditEntry[]>(structuredClone(auditEntries));
+  const url = `${useRuntimeConfig().public.apiBaseUrl}/admin/audit`;
+  const fail = useAdminFailure();
+  const entries = ref<AuditEntry[]>([]);
+  /** Why the log could not be loaded; "" when it was. */
+  const failure = ref("");
 
-  // A copy, so later edits to the live object do not rewrite history.
-  const snapshot = (value?: object) =>
-    value && (JSON.parse(JSON.stringify(value)) as Record<string, unknown>);
-
-  const record = (
-    action: AuditAction,
-    entity: AuditEntity,
-    target: string,
-    before?: object,
-    after?: object,
-  ) => {
-    const stamp = Date.now();
-    entries.value.unshift({
-      id: `log-${stamp}-${entries.value.length}`,
-      at: new Date(stamp).toISOString(),
-      actor: useAuthStore().user?.name ?? "",
-      action,
-      entity,
-      target,
-      requestId: `req-${stamp.toString(16).slice(-6)}`,
-      before: snapshot(before),
-      after: snapshot(after),
-    });
+  const load = async () => {
+    try {
+      entries.value = (await $fetch<{ entries: AuditEntry[] }>(url)).entries;
+      failure.value = "";
+    } catch (error) {
+      const result = await fail(error);
+      if (!result.ok) failure.value = result.code;
+    }
   };
 
-  return { entries, record };
+  return { entries, failure, load };
 });

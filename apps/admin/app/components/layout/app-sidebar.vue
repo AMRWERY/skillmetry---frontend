@@ -99,7 +99,7 @@
         class="size-2 shrink-0 rounded-full bg-success"
         aria-hidden="true"
       />
-      <span :class="fadeClass">{{ t("shell.rubric") }}</span>
+      <span :class="fadeClass">{{ settings.organization || t("app.tagline") }}</span>
     </p>
   </div>
 </template>
@@ -121,6 +121,8 @@ const reviews = useReviewStore();
 const passwords = usePasswordRequestStore();
 onMounted(passwords.load);
 onMounted(reviews.load);
+const settings = useSettingsStore();
+onMounted(settings.load);
 
 const groups = computed<NavGroup[]>(() => [
   {

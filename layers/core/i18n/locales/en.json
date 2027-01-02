@@ -23,7 +23,8 @@
     },
     "save": "Save",
     "cancel": "Cancel",
-    "selectDate": "Select a date"
+    "selectDate": "Select a date",
+    "refresh": "Refresh"
   },
   "bands": {
     "beginner": "Beginner",
@@ -162,6 +163,7 @@
     "removing": "Removing…",
     "cancelling": "Cancelling…",
     "dismissing": "Dismissing…",
-    "settingPassword": "Setting password…"
+    "settingPassword": "Setting password…",
+    "refreshing": "Refreshing…"
   }
 }

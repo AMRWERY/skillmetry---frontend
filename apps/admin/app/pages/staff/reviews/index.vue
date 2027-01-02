@@ -1,13 +1,11 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <div class="max-w-2xl">
-      <h1 class="text-3xl font-bold">{{ t("reviews.title") }}</h1>
-      <p class="mt-1 text-[13px] text-content-secondary">
-        {{ t("reviews.subtitle") }}
-      </p>
-    </div>
+    <page-heading :title="t('reviews.title')" :subtitle="t('reviews.subtitle')">
+      <VRefreshButton :refresh="store.load" />
+    </page-heading>
 
-    <div class="grid gap-4 sm:grid-cols-3">
+    <VSkeletonStats v-if="pending" :count="3" />
+    <div v-else class="grid gap-4 sm:grid-cols-3">
       <VStatCard
         v-for="stat in stats"
         :key="stat.key"
@@ -56,7 +54,10 @@
     <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
       {{ t(authErrorKey(store.failure)) }}
     </p>
-    <review-table v-else :rows="rows" />
+    <VSkeletonCards :count="4" :lines="1" action v-if="pending && !store.failure" />
+    <template v-else>
+      <review-table v-if="!store.failure" :rows="rows" />
+    </template>
   </div>
 </template>
 
@@ -115,14 +116,11 @@ const stats = computed(() => {
   ];
 });
 
+const pending = useLoad(() => store.load());
+
 definePageMeta({
   layout: "staff",
   crumbs: ["nav.reviewQueue"],
-  middleware: async () => {
-    const redirect = useSignInRedirect();
-    await useReviewStore().load();
-    return redirect();
-  },
 });
 
 useSeoMeta({

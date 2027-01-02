@@ -1,6 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('questions.title')" :subtitle="t('questions.subtitle')">
+      <VRefreshButton :refresh="store.load" />
       <nuxt-link-locale to="/staff/questions/new" class="sm-btn sm-btn-primary">
         <Icon name="material-symbols:add" class="size-4" />
         {{ t("questions.add") }}
@@ -19,36 +20,39 @@
       <search-field v-model="search" :label="t('questions.search')" class="sm:ms-auto" />
     </div>
 
-    <VDataTable :columns="columns" :rows="rows" :empty="t('questions.empty')">
-      <template #question="{ row }">
-        <nuxt-link-locale :to="`/staff/questions/${row.id}`" class="block max-w-64 truncate font-semibold text-primary" dir="auto">
-          {{ row.title }}
-        </nuxt-link-locale>
-        <span class="block max-w-64 truncate text-content-secondary" dir="auto">{{ row.prompt }}</span>
-      </template>
-      <template #type="{ row }">{{ t(`questions.types.${row.type}`) }}</template>
-      <template #skills="{ row }"><bdi>{{ row.skills.map((item) => skills.nameOf(item.skillId)).join(", ") }}</bdi></template>
-      <template #difficulty="{ row }">{{ t(`questions.difficulties.${row.difficulty}`) }}</template>
-      <template #points="{ row }"><span class="sm-num">{{ row.points }}</span></template>
-      <template #minutes="{ row }"><span class="sm-num">{{ row.minutes }}</span></template>
-      <template #status="{ row }">
-        <VBadge :tone="tones[row.status]">{{ t(`questions.status.${row.status}`) }}</VBadge>
-      </template>
-      <template #updated="{ row }">{{ formatDate(row.updatedOn, locale) }}</template>
-      <template #actions="{ row }">
-        <div class="flex justify-end gap-1">
-          <button type="button" :class="iconButton" :title="t('common.preview')" :aria-label="t('common.preview')" @click="openPreview(row)">
-            <Icon name="material-symbols:visibility-outline" class="size-4" />
-          </button>
-          <button type="button" :class="iconButton" :title="t('questions.copy')" :aria-label="t('questions.copy')" @click="copy(row.id)">
-            <Icon name="material-symbols:content-copy-outline" class="size-4" />
-          </button>
-          <button v-if="row.status === 'published'" type="button" :class="iconButton" :title="t('questions.archive')" :aria-label="t('questions.archive')" @click="store.move(row.id, 'archived')">
-            <Icon name="material-symbols:archive-outline" class="size-4" />
-          </button>
-        </div>
-      </template>
-    </VDataTable>
+    <VSkeletonTable :columns="6" :rows="8"  v-if="pending" />
+    <template v-else>
+      <VDataTable :columns="columns" :rows="rows" :empty="t('questions.empty')">
+        <template #question="{ row }">
+          <nuxt-link-locale :to="`/staff/questions/${row.id}`" class="block max-w-64 truncate font-semibold text-primary" dir="auto">
+            {{ row.title }}
+          </nuxt-link-locale>
+          <span class="block max-w-64 truncate text-content-secondary" dir="auto">{{ row.prompt }}</span>
+        </template>
+        <template #type="{ row }">{{ t(`questions.types.${row.type}`) }}</template>
+        <template #skills="{ row }"><bdi>{{ row.skills.map((item) => skills.nameOf(item.skillId)).join(", ") }}</bdi></template>
+        <template #difficulty="{ row }">{{ t(`questions.difficulties.${row.difficulty}`) }}</template>
+        <template #points="{ row }"><span class="sm-num">{{ row.points }}</span></template>
+        <template #minutes="{ row }"><span class="sm-num">{{ row.minutes }}</span></template>
+        <template #status="{ row }">
+          <VBadge :tone="tones[row.status]">{{ t(`questions.status.${row.status}`) }}</VBadge>
+        </template>
+        <template #updated="{ row }">{{ formatDate(row.updatedOn, locale) }}</template>
+        <template #actions="{ row }">
+          <div class="flex justify-end gap-1">
+            <button type="button" :class="iconButton" :title="t('common.preview')" :aria-label="t('common.preview')" @click="openPreview(row)">
+              <Icon name="material-symbols:visibility-outline" class="size-4" />
+            </button>
+            <button type="button" :class="iconButton" :title="t('questions.copy')" :aria-label="t('questions.copy')" @click="copy(row.id)">
+              <Icon name="material-symbols:content-copy-outline" class="size-4" />
+            </button>
+            <button v-if="row.status === 'published'" type="button" :class="iconButton" :title="t('questions.archive')" :aria-label="t('questions.archive')" @click="store.move(row.id, 'archived')">
+              <Icon name="material-symbols:archive-outline" class="size-4" />
+            </button>
+          </div>
+        </template>
+      </VDataTable>
+    </template>
 
     <VDialog v-model="previewing" :title="t('common.preview')">
       <div class="max-h-[60vh] overflow-y-auto">
@@ -128,14 +132,11 @@ const copy = async (id: string) => {
   if (created) await navigateTo(localePath(`/staff/questions/${created}`));
 };
 
+const pending = useLoad(() => store.load());
+
 definePageMeta({
   layout: "staff",
   crumbs: ["nav.questionBank"],
-  middleware: async () => {
-    const redirect = useSignInRedirect();
-    await useQuestionStore().load();
-    return redirect();
-  },
 });
 
 useSeoMeta({

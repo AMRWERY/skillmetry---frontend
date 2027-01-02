@@ -6,14 +6,19 @@ export type AuditEntity =
   | "assessment"
   | "roadmap"
   | "settings"
-  | "review";
+  | "review"
+  | "course"
+  | "candidate"
+  | "retest"
+  | "password";
 
 export type AuditAction =
   | "created"
   | "updated"
   | "published"
   | "archived"
-  | "statusChanged";
+  | "statusChanged"
+  | "deleted";
 
 export interface AuditEntry {
   id: string;
@@ -41,7 +46,6 @@ export interface ReportTrainee {
   id: string;
   name: string;
   cohort: string;
-  evaluator: string | null;
   stage: number | null;
   /** null means not assessed, which is different from a score of 0. */
   skills: Record<SkillId, number | null>;
@@ -56,7 +60,6 @@ export interface ReportFilters {
   from: string;
   to: string;
   cohort: string;
-  evaluator: string;
   stage: string;
   skill: string;
 }
@@ -74,11 +77,4 @@ export interface ReportBar {
   key: string;
   label: string;
   value: number;
-}
-
-export interface NotificationSettings {
-  assignment: boolean;
-  review: boolean;
-  feedback: boolean;
-  dueDate: boolean;
 }

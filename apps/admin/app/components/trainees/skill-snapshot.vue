@@ -1,66 +1,28 @@
 <template>
   <section class="sm-card p-5">
-    <h2 class="text-lg font-bold">{{ t("profile.skills.title") }}</h2>
-    <p class="text-xs text-content-secondary">
-      {{ t("profile.skills.subtitle") }}
-    </p>
-    <button
-      type="button"
-      class="mt-2 cursor-pointer text-xs font-semibold text-primary"
-      @click="notBuilt"
-    >
-      {{ t("profile.skills.matrix") }}
-    </button>
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <h2 class="text-lg font-bold">{{ t("profile.skills.title") }}</h2>
+        <p class="text-xs text-content-secondary">{{ t("profile.skills.subtitle") }}</p>
+      </div>
+      <nuxt-link-locale to="/staff/skills" class="text-xs font-semibold text-primary">{{ t("profile.skills.matrix") }}</nuxt-link-locale>
+    </div>
 
-    <ul class="mt-2 divide-y divide-border">
-      <li v-for="item in skills" :key="item.skill" class="py-3">
+    <VEmptyState v-if="!skills.length" icon="material-symbols:hub-outline" compact :message="t('profile.skills.empty')" />
+    <ul v-else class="mt-2 divide-y divide-border">
+      <li v-for="item in skills" :key="item.id" class="py-3">
         <div class="flex flex-wrap items-center gap-2">
           <bdi class="text-[13px] font-semibold">{{ item.skill }}</bdi>
-          <VBadge
-            :tone="
-              item.score === null ? 'neutral' : proficiencyTone(item.score)
-            "
-          >
-            {{
-              item.score === null
-                ? t("common.notAssessed")
-                : t(`bands.${proficiencyBand(item.score)}`)
-            }}
+          <VBadge :tone="item.score === null ? 'neutral' : proficiencyTone(item.score)">
+            {{ item.score === null ? t("common.notAssessed") : t(`bands.${proficiencyBand(item.score)}`) }}
           </VBadge>
-          <span class="ms-auto font-mono text-xs text-content-secondary">
-            {{
-              t("profile.skills.coverage", {
-                verified: item.verified,
-                expected: item.expected,
-                percent: percentOf(item.verified, item.expected),
-              })
-            }}
-          </span>
-          <span class="sm-num font-mono text-sm font-bold">{{
-            item.score === null ? "—" : `${item.score}%`
-          }}</span>
+          <span class="sm-num ms-auto font-mono text-sm font-bold">{{ item.score === null ? "—" : `${item.score}%` }}</span>
         </div>
         <div class="mt-2 flex items-center gap-3">
-          <VProgress
-            class="flex-1"
-            :value="item.score ?? 0"
-            :tone="item.score !== null && item.score < 75 ? 'warning' : 'brand'"
-            :label="item.skill"
-          />
-          <span
-            v-if="item.awaitingStage"
-            class="text-xs text-content-secondary"
-          >
-            {{ t("profile.skills.awaiting", { n: item.awaitingStage }) }}
-          </span>
-          <button
-            v-else
-            type="button"
-            class="cursor-pointer text-xs font-semibold text-primary"
-            @click="notBuilt"
-          >
+          <VProgress class="flex-1" :value="item.score ?? 0" :tone="item.score !== null && item.score < 75 ? 'warning' : 'brand'" :label="item.skill" />
+          <nuxt-link-locale v-if="item.attemptId" :to="`/staff/reviews/${item.attemptId}`" class="text-xs font-semibold text-primary">
             {{ t("profile.skills.evidence") }}
-          </button>
+          </nuxt-link-locale>
         </div>
       </li>
     </ul>
@@ -71,8 +33,6 @@
 import type { SkillSnapshotItem } from "~/types/candidates/trainee";
 
 const { t } = useI18n();
-
-const { notBuilt } = useToastStore();
 
 defineProps<{ skills: SkillSnapshotItem[] }>();
 </script>

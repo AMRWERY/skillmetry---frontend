@@ -9,7 +9,7 @@
     <div class="min-w-0 flex-1 basis-64 space-y-1.5 text-xs text-content-secondary">
       <div class="flex flex-wrap items-center gap-2">
         <h1 class="text-3xl font-bold text-content" dir="auto">{{ candidate.name }}</h1>
-        <VBadge tone="neutral">{{ t("status.notAssessed") }}</VBadge>
+        <VBadge :tone="tones[status]">{{ t(`status.${status}`) }}</VBadge>
       </div>
       <VBadge v-if="candidate.cohort" tone="neutral">{{ t("cohort.name", { id: candidate.cohort }) }}</VBadge>
       <p class="flex items-center gap-2">
@@ -42,7 +42,11 @@ import type { CandidateDetail } from "~/types/candidates/candidate";
 
 const { t, locale } = useI18n();
 
-defineProps<{ candidate: CandidateDetail }>();
+const props = defineProps<{ candidate: CandidateDetail }>();
+
+const insights = useInsightStore();
+const status = computed(() => insights.find(props.candidate.id)?.status ?? "notAssessed");
+const tones = { awaitingApproval: "warning", active: "success", needsCalibration: "danger", notAssessed: "neutral" } as const;
 
 const assigning = ref(false);
 const editing = ref(false);

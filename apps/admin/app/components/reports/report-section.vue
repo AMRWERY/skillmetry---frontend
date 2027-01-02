@@ -6,13 +6,16 @@
     </div>
     <table v-if="view === 'table'" class="mt-3 w-full text-xs">
       <tbody class="divide-y divide-border">
-        <tr v-for="bar in bars" :key="bar.key">
+        <tr v-for="bar in rows.rows" :key="bar.key">
           <th scope="row" class="py-1.5 text-start font-semibold"><bdi>{{ bar.label }}</bdi></th>
           <td class="sm-num py-1.5 text-end">{{ bar.value }}</td>
         </tr>
       </tbody>
     </table>
-    <ul v-else class="mt-3 space-y-2">
+    <div v-if="view === 'table' && rows.pages > 1" class="mt-3 flex justify-end">
+      <VPagination v-model:page="page" :pages="rows.pages" />
+    </div>
+    <ul v-if="view === 'chart'" class="mt-3 space-y-2">
       <li v-for="bar in bars" :key="bar.key" class="text-xs">
         <p class="mb-1 flex justify-between gap-2">
           <bdi>{{ bar.label }}</bdi><span class="sm-num font-bold">{{ bar.value }}</span>
@@ -31,6 +34,8 @@ const { t } = useI18n();
 const props = defineProps<{ title: string; bars: ReportBar[] }>();
 
 const view = ref<"chart" | "table">("chart");
+const page = ref(1);
+const rows = computed(() => paginate(props.bars, page.value, PAGE_SIZE));
 const views = computed(() =>
   (["chart", "table"] as const).map((value) => ({ value, label: t(`reports.views.${value}`) })),
 );

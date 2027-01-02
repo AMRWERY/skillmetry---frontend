@@ -18,7 +18,7 @@
         <button
           type="button"
           class="sm-btn sm-btn-secondary min-h-7"
-          @click="notBuilt"
+          @click="exportSelected"
         >
           {{ t("trainees.bulk.export") }}
         </button>
@@ -69,7 +69,7 @@
             class="divide-y divide-border"
           >
             <tr
-              v-for="row in rows"
+              v-for="row in view.rows"
               :key="row.id"
               class="motion-color hover:bg-surface-hover"
             >
@@ -163,7 +163,7 @@
         name="sm-list"
         class="divide-y divide-border md:hidden"
       >
-        <li v-for="row in rows" :key="row.id" class="space-y-3 p-4 text-xs">
+        <li v-for="row in view.rows" :key="row.id" class="space-y-3 p-4 text-xs">
           <div class="flex flex-wrap items-start gap-3">
             <input
               v-model="selected"
@@ -262,9 +262,9 @@
       class="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-canvas px-5 py-3"
     >
       <p class="text-xs text-content-secondary">
-        {{ t("common.showingTrainees", { n: rows.length, total }) }}
+        {{ t("common.showingTrainees", { n: view.rows.length, total }) }}
       </p>
-      <VPagination />
+      <VPagination v-if="view.pages > 1" v-model:page="page" :pages="view.pages" />
     </div>
     <assign-dialog v-model="assigning" :trainee-ids="selected" />
   </section>
@@ -274,8 +274,6 @@
 import type { Trainee, TraineeStatus } from "~/types/candidates/trainee";
 
 const { t, locale } = useI18n();
-
-const { notBuilt } = useToastStore();
 
 const props = defineProps<{
   rows: Trainee[];
@@ -321,6 +319,23 @@ const signalClass = (score: number | null) =>
 const scoreClass = (score: number | null) => {
   if (score === null) return "text-content-secondary";
   return score < 40 ? "text-danger" : "text-primary";
+};
+
+const page = ref(1);
+const view = computed(() => paginate(props.rows, page.value, PAGE_SIZE));
+
+const exportSelected = () => {
+  const chosen = props.rows.filter((row) => selected.value.includes(row.id));
+  const headers = ["trainee", "stage", "assessment", "signal", "progress", "status"].map((key) => t(`trainees.columns.${key}`));
+  const csv = toCsv(
+    headers,
+    chosen.map((row) => [row.name, row.stage?.number ?? null, row.assessment?.name ?? null, row.assessment?.score ?? null, row.roadmapProgress, t(`status.${row.status}`)]),
+  );
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  link.download = `skillmetry-trainees-${todayIso()}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
 };
 
 const assigning = ref(false);

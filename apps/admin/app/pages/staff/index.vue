@@ -1,146 +1,82 @@
 <template>
   <div class="sm-stagger space-y-5">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-3xl font-bold">{{ t("dashboard.title") }}</h1>
-        <p class="text-[13px] text-content-secondary">
-          {{ t("dashboard.subtitle") }}
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <select
-          v-model="cohort"
-          :class="selectClass"
-          :aria-label="t('dashboard.filters.cohort')"
-        >
-          <option value="all">{{ t("dashboard.filters.allCohorts") }}</option>
-          <option value="2026-Q4">
-            {{ t("cohort.name", { id: "2026-Q4" }) }}
-          </option>
-        </select>
-        <select :class="selectClass" :aria-label="t('dashboard.filters.range')">
-          <option v-for="days in [30, 7, 90]" :key="days">
-            {{ t("dashboard.filters.lastDays", { n: days }) }}
-          </option>
-        </select>
-        <VSegmented
-          v-model="viewState"
-          :label="t('common.previewState')"
-          :options="
-            viewStates.map((value) => ({
-              value,
-              label: t(`common.states.${value}`),
-            }))
-          "
-        />
-      </div>
-    </div>
+    <page-heading :title="t('dashboard.title')" :subtitle="t('dashboard.subtitle')">
+      <select v-model="cohort" class="sm-btn sm-btn-secondary" :aria-label="t('dashboard.filters.cohort')">
+        <option value="">{{ t("dashboard.filters.allCohorts") }}</option>
+        <option v-for="id in insights.cohorts" :key="id" :value="id">{{ t("cohort.name", { id }) }}</option>
+      </select>
+      <select v-model="days" class="sm-btn sm-btn-secondary" :aria-label="t('dashboard.filters.range')">
+        <option v-for="value in [7, 30, 90]" :key="value" :value="value">{{ t("dashboard.filters.lastDays", { n: value }) }}</option>
+      </select>
+      <VRefreshButton :refresh="refresh" />
+    </page-heading>
 
-    <!-- Wrapper: keeps the page's entrance animation off the elements being swapped. -->
-    <div>
-      <Transition name="sm-swap" mode="out-in">
-        <dashboard-skeleton v-if="viewState === 'loading'" />
-        <div v-else class="space-y-5">
-          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <VStatCard
-              v-for="stat in stats"
-              :key="stat.key"
-              :label="stat.label"
-              :value="stat.value"
-              :note="stat.note"
-              :description="stat.description"
-              :icon="stat.icon"
-              :tone="stat.tone"
-            />
-          </div>
-          <div class="grid gap-5 xl:grid-cols-5">
-            <trainee-progress-card
-              class="xl:col-span-3"
-              :stages="data.stages"
-              :not-assessed="data.notAssessed"
-            />
-            <review-queue-card
-              class="xl:col-span-2"
-              :reviews="data.reviews"
-              :total="data.reviewsWaiting"
-            />
-          </div>
-          <div class="grid gap-5 xl:grid-cols-2">
-            <activity-card :items="data.activity" />
-            <skill-gap-card :gaps="data.gaps" :total="data.totalTrainees" />
-          </div>
-        </div>
-      </Transition>
+    <p v-if="insights.failure" class="sm-card p-5 text-sm text-danger" role="alert">{{ t(authErrorKey(insights.failure)) }}</p>
+    <dashboard-skeleton v-if="pending" />
+    <div v-else class="space-y-5">
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <VStatCard v-for="stat in stats" :key="stat.key" v-bind="stat" />
+      </div>
+      <div class="grid gap-5 xl:grid-cols-5">
+        <trainee-progress-card class="xl:col-span-3" :stages="insights.stageProgress" :not-assessed="notAssessed" />
+        <review-queue-card class="xl:col-span-2" :reviews="queue.slice(0, 4)" :total="queue.length" />
+      </div>
+      <div class="grid gap-5 xl:grid-cols-2">
+        <activity-card :items="activity" />
+        <skill-gap-card :gaps="insights.gaps" :total="insights.data.trainees.length" />
+      </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { dashboardMock } from "~/mocks/dashboard.mock";
-import type { DashboardData } from "~/types/system/dashboard";
-
 const { t } = useI18n();
 const localePath = useLocalePath();
+const insights = useInsightStore();
+const reviews = useReviewStore();
 
-const viewStates = ["populated", "loading", "empty"] as const;
+const refresh = () => Promise.all([insights.load(), reviews.load()]);
+const pending = useLoad(refresh);
 
-const viewState = ref<(typeof viewStates)[number]>("populated");
-
-const cohort = ref("all");
-
+const cohort = ref("");
 watch(cohort, (id) => {
-  if (id !== "all") navigateTo(localePath(`/staff/cohorts/${id}`));
+  if (id) navigateTo(localePath(`/staff/cohorts/${encodeURIComponent(id)}`));
 });
 
-const emptyData: DashboardData = {
-  totalTrainees: 0,
-  notAssessed: 0,
-  reviewsWaiting: 0,
-  stages: [],
-  reviews: [],
-  activity: [],
-  gaps: [],
-};
+const days = ref(30);
+const activity = computed(() =>
+  insights.data.activity.filter((item) => Date.now() - Date.parse(item.at) <= days.value * 86_400_000).slice(0, 6),
+);
 
-const isEmpty = computed(() => viewState.value === "empty");
+/** Oldest first: the longest wait is marked first. */
+const queue = computed(() =>
+  reviews.rows.filter((item) => item.state === "needsReview").sort((a, b) => a.submittedOn.localeCompare(b.submittedOn)),
+);
 
-const data = computed(() => (isEmpty.value ? emptyData : dashboardMock));
+const notAssessed = computed(() => insights.data.trainees.filter((item) => item.score === null).length);
 
 const stats = computed(() => {
-  const cards = [
-    {
-      key: "activeTrainees",
-      value: "48",
-      icon: "group-outline",
-      tone: "info" as const,
-    },
-    { key: "inProgress", value: "19", icon: "terminal", tone: "info" as const },
-    {
-      key: "waiting",
-      value: "14",
-      icon: "fact-check-outline",
-      tone: "warning" as const,
-    },
-    {
-      key: "onTrack",
-      value: "81%",
-      icon: "route-outline",
-      tone: "success" as const,
-    },
+  const all = insights.data.trainees;
+  const recent = all.filter((item) => Date.now() - Date.parse(item.createdAt) <= 30 * 86_400_000).length;
+  const assessed = all.length - notAssessed.value;
+  const passing = all.filter((item) => item.score !== null && item.score >= 60).length;
+  const count = (state: string) => all.filter((item) => item.assessmentState === state).length;
+  const card = (key: string, icon: string, tone: "info" | "warning" | "success", value: string, note: string, description: string) => ({
+    key,
+    tone,
+    value,
+    note,
+    description,
+    icon: `material-symbols:${icon}`,
+    label: t(`dashboard.stats.${key}.label`),
+  });
+  return [
+    card("activeTrainees", "group-outline", "info", String(all.length), t("dashboard.stats.activeTrainees.note", { n: recent }), t("dashboard.stats.activeTrainees.description", { n: assessed })),
+    card("inProgress", "terminal", "info", String(count("inProgress")), t("dashboard.stats.inProgress.note", { n: all.filter((item) => item.running).length }), t("dashboard.stats.inProgress.description", { n: count("notStarted") })),
+    card("waiting", "fact-check-outline", "warning", String(queue.value.length), "", t("dashboard.stats.waiting.description")),
+    card("passing", "route-outline", "success", assessed ? `${percentOf(passing, assessed)}%` : "—", assessed ? `${passing} / ${assessed}` : "", t("dashboard.stats.passing.description")),
   ];
-  return cards.map((card) => ({
-    ...card,
-    value: isEmpty.value ? "—" : card.value,
-    icon: `material-symbols:${card.icon}`,
-    label: t(`dashboard.stats.${card.key}.label`),
-    note: isEmpty.value ? "" : t(`dashboard.stats.${card.key}.note`),
-    description: isEmpty.value
-      ? t("common.noData")
-      : t(`dashboard.stats.${card.key}.description`),
-  }));
 });
-
-const selectClass = "sm-btn sm-btn-secondary";
 
 definePageMeta({ layout: "staff", crumbs: ["nav.staffDashboard"] });
 
