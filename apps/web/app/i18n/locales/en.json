@@ -83,7 +83,7 @@
     "greeting": "Hi, {name}",
     "lead": "Here is what is waiting for you.",
     "next": "Next assessment",
-    "allDone": "Nothing to take right now.",
+    "allDone": "No assessments to take right now.",
     "open": "Open",
     "roadmap": "Roadmap progress",
     "viewRoadmap": "View roadmap",
@@ -107,7 +107,7 @@
       "published": "Published"
     },
     "loadFailed": "Could not load your work. Reload the page to try again.",
-    "empty": "Nothing has been assigned to you yet."
+    "empty": "No assessments have been assigned to you yet."
   },
   "intro": {
     "description": "Timed assessment with automatic saving.",
@@ -220,7 +220,7 @@
     },
     "heading": "Courses and resources",
     "lead": "Assigned by your evaluator.",
-    "empty": "Nothing has been assigned to you yet.",
+    "empty": "No courses have been assigned to you yet.",
     "why": "Why:",
     "open": "Open",
     "statusFor": "Progress for {title}",

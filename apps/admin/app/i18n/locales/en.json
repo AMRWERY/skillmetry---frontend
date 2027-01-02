@@ -75,7 +75,7 @@
       "viewAll": "View all ({n})",
       "showing": "Showing top {n} of {total}",
       "open": "Open Review Queue",
-      "empty": "Nothing is waiting for review.",
+      "empty": "No submissions are waiting for review.",
       "kind": {
         "practical": "Practical",
         "theory": "Theory"
@@ -276,12 +276,14 @@
     },
     "feedback": {
       "title": "Trainee-Visible Feedback",
-      "shared": "Shared with {name}"
+      "shared": "Shared with {name}",
+      "empty": "No feedback yet."
     },
     "note": {
       "title": "Private Notes",
       "staffOnly": "Staff-Only · Hidden from Trainee",
-      "coaching": "Internal Coaching Note"
+      "coaching": "Internal Coaching Note",
+      "empty": "No staff note yet."
     },
     "seoDescription": "Assessment results, skill evidence and roadmap progress for {name}.",
     "editTitle": "Cohort and note",
@@ -291,7 +293,7 @@
     "title": "Review Queue",
     "subtitle": "Tests and practical tasks from every trainee.",
     "back": "Back to Review Queue",
-    "empty": "Nothing matches these filters.",
+    "empty": "No reviews match these filters.",
     "review": "Review",
     "view": "View",
     "attempt": "Attempt {n}",
@@ -651,7 +653,8 @@
       "unpublishedQuestion": "Remove questions that are not published."
     },
     "default": "Default for new candidates",
-    "makeDefault": "Make default"
+    "makeDefault": "Make default",
+    "noDistribution": "No skill points yet."
   },
   "roadmaps": {
     "title": "Roadmaps",
@@ -804,7 +807,7 @@
   "assignment": {
     "assessment": "Assessment",
     "heading": "Assigned assessments",
-    "empty": "Nothing assigned yet.",
+    "empty": "No assessments assigned yet.",
     "invalid": "Pick an assessment and a date from today on.",
     "duplicate": "This candidate already has that assessment.",
     "done": "Assessment assigned.",

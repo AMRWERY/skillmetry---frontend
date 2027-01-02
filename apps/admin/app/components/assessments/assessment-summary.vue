@@ -8,7 +8,7 @@
       </div>
     </dl>
     <h3 class="mt-4 text-xs font-bold">{{ t("assessments.distribution") }}</h3>
-    <VEmptyState v-if="!distribution.length" icon="material-symbols:bar-chart" compact :message="t('common.noData')" />
+    <VEmptyState v-if="!distribution.length" icon="material-symbols:bar-chart" compact :message="t('assessments.noDistribution')" />
     <ul v-else class="mt-2 space-y-2">
       <li v-for="item in distribution" :key="item.skillId" class="text-xs">
         <p class="mb-1 flex justify-between gap-2">

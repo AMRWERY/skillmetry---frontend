@@ -12,7 +12,7 @@
           t("profile.feedback.shared", { name: firstName })
         }}</VBadge>
       </div>
-      <VEmptyState icon="material-symbols:rate-review-outline" compact :message="t('common.noData')" />
+      <VEmptyState icon="material-symbols:rate-review-outline" compact :message="t('profile.feedback.empty')" />
     </section>
 
     <section class="sm-card border-s-4 border-s-warning p-5">
@@ -25,7 +25,7 @@
       <VBadge class="mt-2" tone="warning">{{
         t("profile.note.staffOnly")
       }}</VBadge>
-      <VEmptyState v-if="!note" icon="material-symbols:sticky-note-2-outline" compact :message="t('common.noData')" />
+      <VEmptyState v-if="!note" icon="material-symbols:sticky-note-2-outline" compact :message="t('profile.note.empty')" />
       <article v-else class="mt-3 rounded-xl border border-warning/40 bg-warning/5 p-3 text-xs">
         <div class="flex flex-wrap justify-between gap-2">
           <span class="font-semibold">{{ auth.user?.name }} · {{ t("profile.note.coaching") }}</span>
