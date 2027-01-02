@@ -8,6 +8,8 @@
       <div class="grid gap-5">
         <profile-editor />
 
+        <VChangePasswordForm :change="auth.changeOwnPassword" @changed="signedOut" />
+
         <section class="sm-card p-5">
           <h2 class="text-sm font-bold">{{ t("profile.details") }}</h2>
           <VSkeletonRegion v-if="pending" class="mt-4 grid gap-3 sm:grid-cols-3">
@@ -42,6 +44,11 @@ const profile = useProfileStore();
 const { show } = useToastStore();
 
 const { pending } = useLoad(profile.loadDetails);
+
+const signedOut = async () => {
+  show(t("auth.account.done"));
+  await navigateTo(localePath("/auth/sign-in"));
+};
 
 const details = computed(() => [
   {

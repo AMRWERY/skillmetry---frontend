@@ -33,7 +33,6 @@ export const useAuthStore = defineStore("auth", () => {
   const signIn = (email: string, password: string) => send("/login", { email, password });
   const register = (name: string, email: string, password: string) => send("/register", { name, email, password });
   const requestReset = (email: string) => send("/password-requests", { email });
-  const changePassword = (password: string) => send("/password", { password });
   const changeName = (name: string) => send("/me", { name }, "PATCH");
   /** The session only ends when the server says so; otherwise a reload would bring it back. */
   const signOut = async (): Promise<AuthResult> => {
@@ -42,14 +41,26 @@ export const useAuthStore = defineStore("auth", () => {
     } catch (error) {
       return { ok: false, ...apiFailure(error) };
     }
+    forget();
+    return { ok: true };
+  };
+  /** The next person on this browser must not see this one's work. */
+  const forget = () => {
     user.value = null;
-    // The next person on this browser must not see this one's work.
     useProfileStore().reset();
     useAssessmentStore().reset();
     useAttemptStore().reset();
     useCourseStore().reset();
-    return { ok: true };
+    useRoadmapStore().reset();
   };
+  /** Changing a password ends every session, this one included. */
+  const replacePassword = async (path: string, body: Record<string, string>): Promise<AuthResult> => {
+    const result = await send(path, body);
+    if (result.ok) forget();
+    return result;
+  };
+  const changePassword = (password: string) => replacePassword("/password", { password });
+  const changeOwnPassword = (current: string, password: string) => replacePassword("/change-password", { current, password });
 
-  return { user, loaded, signedIn, fetchUser, signIn, register, requestReset, changePassword, changeName, signOut };
+  return { user, loaded, signedIn, fetchUser, signIn, register, requestReset, changePassword, changeOwnPassword, changeName, signOut };
 });

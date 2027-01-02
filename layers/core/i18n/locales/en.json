@@ -121,7 +121,16 @@
     "rateLimited": "Too many attempts. Wait a while and try again.",
     "unreachable": "Cannot reach the server. Check your connection and try again.",
     "genericError": "Something went wrong. Please try again.",
-    "passwordTooLong": "This password is too long."
+    "passwordTooLong": "This password is too long.",
+    "account": {
+      "title": "Change password",
+      "lead": "You will be signed out and sign in again with the new one.",
+      "current": "Current password",
+      "currentError": "Enter your current password.",
+      "wrongCurrent": "The current password is not correct.",
+      "submit": "Change password",
+      "done": "Password changed. Sign in with the new one."
+    }
   },
   "errorPage": {
     "seoTitle": "Something went wrong",

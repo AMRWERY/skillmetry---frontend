@@ -25,6 +25,7 @@
 const { t } = useI18n();
 const localePath = useLocalePath();
 const auth = useAuthStore();
+const { show } = useToastStore();
 
 const failure = ref("");
 const loading = ref(false);
@@ -34,7 +35,10 @@ const save = async (password: string) => {
   loading.value = true;
   const result = await auth.changePassword(password);
   loading.value = false;
-  if (result.ok) return navigateTo(localePath("/home"));
+  if (result.ok) {
+    show(t("auth.account.done"));
+    return navigateTo(localePath("/auth/sign-in"));
+  }
   failure.value = newPasswordErrorKey(result);
 };
 const signOut = async () => {

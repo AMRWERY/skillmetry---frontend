@@ -39,5 +39,16 @@ export const useAuthStore = defineStore("auth", () => {
     return { ok: true };
   };
 
-  return { user, loaded, signedIn, fetchUser, signIn, signOut };
+  /** The server ends every session, this one included. */
+  const changePassword = async (current: string, password: string): Promise<AuthResult> => {
+    try {
+      await atLeast($fetch(`${base}/password`, { method: "POST", body: { current, password } }));
+      user.value = null;
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, ...apiFailure(error) };
+    }
+  };
+
+  return { user, loaded, signedIn, fetchUser, signIn, signOut, changePassword };
 });
