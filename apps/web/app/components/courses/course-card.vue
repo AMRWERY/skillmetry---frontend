@@ -46,7 +46,7 @@
 <script lang="ts" setup>
 import type { AssignmentStatus } from "@skillmetry/core/types/learning";
 import type { Tone } from "@skillmetry/ui/types/proficiency";
-import type { AssignedCourse } from "~/types/portal";
+import type { AssignedCourse } from "~/types/learning/course";
 
 const { t, locale } = useI18n();
 

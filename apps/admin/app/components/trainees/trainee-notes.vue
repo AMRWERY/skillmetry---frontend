@@ -40,7 +40,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { CandidateDetail } from "~/types/candidate";
+import type { CandidateDetail } from "~/types/candidates/candidate";
 
 const { t, locale } = useI18n();
 const auth = useAuthStore();

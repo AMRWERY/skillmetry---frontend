@@ -53,7 +53,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { Question } from "~/types/portal";
+import type { Question } from "~/types/assessments/assessment";
 
 const { t } = useI18n();
 

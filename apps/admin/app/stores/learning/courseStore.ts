@@ -1,6 +1,6 @@
 import type { Assignment, Course } from "@skillmetry/core/types/learning";
 import { assignments as assignmentMock, courses as courseMock } from "~/mocks/course.mock";
-import type { AssignInput, CourseInput } from "~/types/course";
+import type { AssignInput, CourseInput } from "~/types/learning/course";
 
 export const useCourseStore = defineStore("course", () => {
   const courses = ref<Course[]>(structuredClone(courseMock));

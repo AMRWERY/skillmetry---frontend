@@ -1,7 +1,7 @@
 import type { AuthResult } from "@skillmetry/core/types/auth";
-import type { CandidateAssignment } from "~/types/assessment";
-import type { Candidate, CandidateChanges, CandidateDetail } from "~/types/candidate";
-import type { Trainee } from "~/types/trainee";
+import type { CandidateAssignment } from "~/types/assessments/assessment";
+import type { Candidate, CandidateChanges, CandidateDetail } from "~/types/candidates/candidate";
+import type { Trainee, TraineeFilterValues } from "~/types/candidates/trainee";
 
 /** The registered candidates. Stage, assessment and progress stay empty until those parts exist. */
 export const useCandidateStore = defineStore("candidate", () => {
@@ -27,6 +27,19 @@ export const useCandidateStore = defineStore("candidate", () => {
     minutesSinceActivity: Math.max(0, Math.round((Date.now() - Date.parse(item.lastActiveAt ?? item.createdAt)) / 60_000)),
   });
   const rows = computed(() => candidates.value.map(toRow));
+
+  /** The rows that pass the list's search box and filters. */
+  const filtered = ({ search, status, stage, cohort }: TraineeFilterValues) => {
+    const query = search.trim().toLowerCase();
+    const matches = (filter: string, value: string) => filter === "all" || filter === value;
+    return rows.value.filter(
+      (row) =>
+        `${row.name} ${candidateCode(row.id)}`.toLowerCase().includes(query) &&
+        matches(status, row.status) &&
+        matches(stage, String(row.stage?.number ?? "pending")) &&
+        matches(cohort, row.cohort),
+    );
+  };
 
   const attempt = async (work: () => Promise<void>): Promise<AuthResult> => {
     try {
@@ -75,5 +88,5 @@ export const useCandidateStore = defineStore("candidate", () => {
     }
   };
 
-  return { assignments, assign, candidates, rows, current, loaded, failure, load, open, save };
+  return { filtered, assignments, assign, candidates, rows, current, loaded, failure, load, open, save };
 });

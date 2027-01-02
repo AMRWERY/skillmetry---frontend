@@ -130,7 +130,7 @@
 
 <script lang="ts" setup>
 import { trainees } from "~/mocks/trainee.mock";
-import type { ReviewDraft } from "~/types/review";
+import type { ReviewDraft } from "~/types/assessments/review";
 
 const { t, locale } = useI18n();
 const route = useRoute();

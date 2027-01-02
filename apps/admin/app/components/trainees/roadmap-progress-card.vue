@@ -39,7 +39,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { TraineeProfile } from "~/types/trainee";
+import type { TraineeProfile } from "~/types/candidates/trainee";
 
 const { t } = useI18n();
 

@@ -75,7 +75,7 @@
 <script lang="ts" setup>
 import type { Tone } from "@skillmetry/ui/types/proficiency";
 import { account, roadmapProgress, stages } from "~/mocks/portal.mock";
-import type { ModuleState } from "~/types/portal";
+import type { ModuleState } from "~/types/learning/roadmap";
 
 const { t } = useI18n();
 

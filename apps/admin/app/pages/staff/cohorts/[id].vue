@@ -55,7 +55,7 @@
 
 <script lang="ts" setup>
 import { cohortSize, cohortTrainees, skillCoverage } from "~/mocks/cohort.mock";
-import type { Track } from "~/types/cohort";
+import type { Track } from "~/types/candidates/cohort";
 
 const { t } = useI18n();
 

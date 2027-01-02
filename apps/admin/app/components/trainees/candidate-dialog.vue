@@ -23,7 +23,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { CandidateDetail } from "~/types/candidate";
+import type { CandidateDetail } from "~/types/candidates/candidate";
 
 const { t } = useI18n();
 const store = useCandidateStore();

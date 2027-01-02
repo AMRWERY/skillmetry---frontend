@@ -64,7 +64,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { StageProgress } from "~/types/dashboard";
+import type { StageProgress } from "~/types/system/dashboard";
 
 const { t } = useI18n();
 

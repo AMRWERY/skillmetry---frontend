@@ -1,5 +1,5 @@
 import type { BankQuestion, QuestionStatus } from "@skillmetry/core/types/authoring";
-import type { SaveResult } from "~/types/assessment";
+import type { SaveResult } from "~/types/assessments/assessment";
 
 /** The question bank. The server enforces the same rules and keeps the answer keys. */
 export const useQuestionStore = defineStore("question", () => {

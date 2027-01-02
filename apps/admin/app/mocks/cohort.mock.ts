@@ -1,5 +1,5 @@
 // Fictional sample data. Replace with cohorts.api.ts once the backend endpoint exists.
-import type { CohortTrainee, SkillCoverageItem } from "~/types/cohort";
+import type { CohortTrainee, SkillCoverageItem } from "~/types/candidates/cohort";
 
 export const cohortSize = 48;
 

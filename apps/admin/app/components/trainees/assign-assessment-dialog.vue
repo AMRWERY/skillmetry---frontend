@@ -40,14 +40,7 @@ const message = ref("");
 const saving = ref(false);
 const loaded = ref(false);
 
-/** Published assessments the candidate does not have yet, under their published name. */
-const choices = computed(() => {
-  const given = new Set(candidates.assignments.map((item) => item.assessmentId));
-  return assessments.docs.flatMap((doc) => {
-    const version = doc.versions.findLast((item) => item.publishedOn);
-    return version && !given.has(doc.id) ? [{ id: doc.id, name: version.content.name }] : [];
-  });
-});
+const choices = computed(() => assessments.assignable(candidates.assignments.map((item) => item.assessmentId)));
 
 watch(open, async (value) => {
   if (!value) return;

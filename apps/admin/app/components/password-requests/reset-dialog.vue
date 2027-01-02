@@ -20,7 +20,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { PasswordRequest } from "~/types/password-request";
+import type { PasswordRequest } from "~/types/auth/password-request";
 
 const props = defineProps<{ request?: PasswordRequest }>();
 const open = defineModel<boolean>({ required: true });

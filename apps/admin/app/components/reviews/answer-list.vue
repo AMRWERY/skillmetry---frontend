@@ -54,7 +54,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { StaffQuestion } from "~/types/review";
+import type { StaffQuestion } from "~/types/assessments/review";
 
 const { t } = useI18n();
 

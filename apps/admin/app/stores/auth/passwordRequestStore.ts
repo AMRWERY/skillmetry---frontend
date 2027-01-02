@@ -1,5 +1,5 @@
 import type { AuthResult } from "@skillmetry/core/types/auth";
-import type { PasswordRequest } from "~/types/password-request";
+import type { PasswordRequest } from "~/types/auth/password-request";
 
 /** Candidates who asked the admin to reset their password. */
 export const usePasswordRequestStore = defineStore("passwordRequest", () => {

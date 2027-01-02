@@ -33,7 +33,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { TraineeFilterValues } from "~/types/trainee";
+import type { TraineeFilterValues } from "~/types/candidates/trainee";
 
 const { t } = useI18n();
 
@@ -71,19 +71,7 @@ const options = computed(() => {
   };
 });
 
-const rows = computed(() => {
-  const { search, status, stage, cohort } = filters.value;
-  const query = search.trim().toLowerCase();
-  const matches = (filter: string, value: string) =>
-    filter === "all" || filter === value;
-  return store.rows.filter(
-    (x) =>
-      `${x.name} ${candidateCode(x.id)}`.toLowerCase().includes(query) &&
-      matches(status, x.status) &&
-      matches(stage, stageKey(x.stage?.number)) &&
-      matches(cohort, x.cohort),
-  );
-});
+const rows = computed(() => store.filtered(filters.value));
 
 definePageMeta({ layout: "staff", crumbs: ["nav.trainees"] });
 

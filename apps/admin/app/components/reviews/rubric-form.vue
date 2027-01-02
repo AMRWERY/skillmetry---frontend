@@ -62,7 +62,7 @@
 
 <script lang="ts" setup>
 import type { RubricCriterion } from "@skillmetry/core/types/learning";
-import type { TaskWork } from "~/types/review";
+import type { TaskWork } from "~/types/assessments/review";
 
 const { t } = useI18n();
 

@@ -40,7 +40,7 @@
 
 <script lang="ts" setup>
 import type { SelectOption } from "@skillmetry/ui/types/select";
-import type { TraineeFilterValues } from "~/types/trainee";
+import type { TraineeFilterValues } from "~/types/candidates/trainee";
 
 const { t } = useI18n();
 

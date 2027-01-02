@@ -58,7 +58,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { AttemptState, TestKind } from "~/types/review";
+import type { AttemptState, TestKind } from "~/types/assessments/review";
 
 const { t, locale } = useI18n();
 

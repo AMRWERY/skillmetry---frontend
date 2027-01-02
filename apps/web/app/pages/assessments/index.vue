@@ -84,7 +84,7 @@
 import type { Tone } from "@skillmetry/ui/types/proficiency";
 import { assessments, tasks } from "~/mocks/portal.mock";
 import type { RetestState } from "@skillmetry/core/types/learning";
-import type { AssessmentState } from "~/types/portal";
+import type { AssessmentState } from "~/types/assessments/assessment";
 
 const { t, locale } = useI18n();
 const attempt = useAttemptStore();

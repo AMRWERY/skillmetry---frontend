@@ -51,7 +51,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { SkillGap } from "~/types/dashboard";
+import type { SkillGap } from "~/types/system/dashboard";
 
 const { t } = useI18n();
 

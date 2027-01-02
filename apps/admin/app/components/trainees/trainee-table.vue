@@ -276,7 +276,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { Trainee, TraineeStatus } from "~/types/trainee";
+import type { Trainee, TraineeStatus } from "~/types/candidates/trainee";
 
 const { t, locale } = useI18n();
 

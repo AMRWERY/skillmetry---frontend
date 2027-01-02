@@ -1,5 +1,5 @@
 // Fictional sample data. Replace with reviews.api.ts once the backend endpoint exists.
-import type { TestAttempt, TestDefinition } from "~/types/review";
+import type { TestAttempt, TestDefinition } from "~/types/assessments/review";
 
 const choice = (
   id: string,

@@ -1,5 +1,5 @@
 // Fictional sample data. Replace with dashboard.api.ts once the backend endpoint exists.
-import type { DashboardData } from "~/types/dashboard";
+import type { DashboardData } from "~/types/system/dashboard";
 
 export const dashboardMock: DashboardData = {
   totalTrainees: 48,

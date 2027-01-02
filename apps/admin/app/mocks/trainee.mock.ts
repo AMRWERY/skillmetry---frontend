@@ -1,5 +1,5 @@
 // Names for the sample submissions on the review screens, until reviews come from the API.
-import type { Trainee } from "~/types/trainee";
+import type { Trainee } from "~/types/candidates/trainee";
 
 export const trainees: Pick<Trainee, "id" | "name" | "cohort">[] = [
   { id: "TRN-2041", name: "Nadia Mansour", cohort: "Q4-A" },

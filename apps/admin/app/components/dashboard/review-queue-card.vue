@@ -60,7 +60,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { PendingReview } from "~/types/dashboard";
+import type { PendingReview } from "~/types/system/dashboard";
 
 const { t } = useI18n();
 

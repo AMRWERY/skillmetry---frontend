@@ -34,10 +34,12 @@ export default defineNuxtConfig({
     },
   },
   veeValidate: { autoImports: true },
+  // Stores are grouped into folders by area.
+  pinia: { storesDirs: ["stores/**"] },
   runtimeConfig: {
-    // Server only (NUXT_API_UPSTREAM): where /api/v1 is forwarded to.
+    // Server only (NUXT_API_UPSTREAM): the backend that each app's server/api routes call.
     apiUpstream: "http://127.0.0.1:4000",
-    public: { apiBaseUrl: "/api/v1" },
+    public: { apiBaseUrl: "/api" },
   },
   fonts: {
     defaults: { weights: [400, 500, 600, 700], styles: ["normal"] },

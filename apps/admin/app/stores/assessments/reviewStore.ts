@@ -1,6 +1,6 @@
 import type { SkillScore } from "@skillmetry/core/types/learning";
 import { testAttempts, testDefinitions } from "~/mocks/review.mock";
-import type { ReviewDraft, TestAttempt, TestDefinition } from "~/types/review";
+import type { ReviewDraft, TestAttempt, TestDefinition } from "~/types/assessments/review";
 
 export const useReviewStore = defineStore("review", () => {
   const tests: TestDefinition[] = testDefinitions;

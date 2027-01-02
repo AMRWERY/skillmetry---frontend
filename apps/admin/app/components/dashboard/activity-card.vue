@@ -44,7 +44,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { Activity } from "~/types/dashboard";
+import type { Activity } from "~/types/system/dashboard";
 
 const { t, locale } = useI18n();
 

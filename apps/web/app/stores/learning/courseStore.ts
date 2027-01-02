@@ -1,6 +1,6 @@
 import type { AssignmentStatus } from "@skillmetry/core/types/learning";
 import { assignments, courses } from "~/mocks/portal.mock";
-import type { AssignedCourse } from "~/types/portal";
+import type { AssignedCourse } from "~/types/learning/course";
 
 const statusList: AssignmentStatus[] = ["notStarted", "inProgress", "done"];
 

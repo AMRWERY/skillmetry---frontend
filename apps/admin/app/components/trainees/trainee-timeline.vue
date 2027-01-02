@@ -25,7 +25,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { TimelineEvent } from "~/types/trainee";
+import type { TimelineEvent } from "~/types/candidates/trainee";
 
 const { t, locale } = useI18n();
 

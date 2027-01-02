@@ -1,5 +1,5 @@
 import type { AuthResult } from "@skillmetry/core/types/auth";
-import type { ProfileDetails } from "~/types/portal";
+import type { ProfileDetails } from "~/types/auth/profile";
 
 /** The trainee's name lives on the account. The photo is too big for a cookie, so it stays in localStorage. */
 export const useProfileStore = defineStore("profile", () => {

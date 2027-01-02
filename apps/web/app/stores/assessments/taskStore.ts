@@ -1,4 +1,4 @@
-import type { TaskSubmission } from "~/types/portal";
+import type { TaskSubmission } from "~/types/assessments/attempt";
 
 export const useTaskStore = defineStore("task", () => {
   const submissions = useCookie<Record<string, TaskSubmission>>("skillmetry_tasks", {

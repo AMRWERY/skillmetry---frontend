@@ -68,7 +68,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { SkillSnapshotItem } from "~/types/trainee";
+import type { SkillSnapshotItem } from "~/types/candidates/trainee";
 
 const { t } = useI18n();
 

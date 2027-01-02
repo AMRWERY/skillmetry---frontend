@@ -106,7 +106,7 @@
 
 <script lang="ts" setup>
 import { NuxtLinkLocale } from "#components";
-import type { NavGroup, NavItem } from "~/types/navigation";
+import type { NavGroup, NavItem } from "~/types/system/navigation";
 
 const { t } = useI18n();
 

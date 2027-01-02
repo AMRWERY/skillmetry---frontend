@@ -77,7 +77,7 @@
 
 <script lang="ts" setup>
 import { dashboardMock } from "~/mocks/dashboard.mock";
-import type { DashboardData } from "~/types/dashboard";
+import type { DashboardData } from "~/types/system/dashboard";
 
 const { t } = useI18n();
 const localePath = useLocalePath();

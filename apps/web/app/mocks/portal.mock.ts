@@ -4,15 +4,10 @@ import type {
   Retest,
   SkillScore,
 } from "@skillmetry/core/types/learning";
-import type {
-  Assessment,
-  Feedback,
-  PracticalTask,
-  Question,
-  RoadmapStage,
-  SkillResult,
-  TraineeAccount,
-} from "~/types/portal";
+import type { Assessment, Feedback, Question, SkillResult } from "~/types/assessments/assessment";
+import type { PracticalTask } from "~/types/assessments/attempt";
+import type { RoadmapStage } from "~/types/learning/roadmap";
+import type { TraineeAccount } from "~/types/auth/profile";
 
 // Demo data for one trainee, consistent with the staff app. Only published, trainee-visible information belongs here.
 export const account: TraineeAccount = {

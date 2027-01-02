@@ -27,7 +27,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { SkillCoverageItem } from "~/types/cohort";
+import type { SkillCoverageItem } from "~/types/candidates/cohort";
 
 const { t } = useI18n();
 

@@ -1,4 +1,4 @@
-import type { Attempt } from "~/types/portal";
+import type { Attempt } from "~/types/assessments/attempt";
 
 type Timing = Pick<Attempt, "startedAt" | "submittedAt">;
 type Work = Pick<Attempt, "answers" | "flagged">;

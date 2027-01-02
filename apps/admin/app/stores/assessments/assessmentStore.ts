@@ -1,5 +1,5 @@
 import type { AssessmentContent } from "@skillmetry/core/types/authoring";
-import type { AssessmentDoc } from "~/types/assessment";
+import type { AssessmentDoc } from "~/types/assessments/assessment";
 
 const AUTOSAVE_DELAY = 600;
 
@@ -37,6 +37,13 @@ export const useAssessmentStore = defineStore("assessment", () => {
       await report(error);
     }
   };
+
+  /** Published assessments not yet given to someone, under their published name. */
+  const assignable = (givenIds: string[]) =>
+    docs.value.flatMap((doc) => {
+      const version = doc.versions.findLast((item) => item.publishedOn);
+      return version && !givenIds.includes(doc.id) ? [{ id: doc.id, name: version.content.name }] : [];
+    });
 
   const replace = (doc: AssessmentDoc) => {
     const index = docs.value.findIndex((item) => item.id === doc.id);
@@ -133,5 +140,5 @@ export const useAssessmentStore = defineStore("assessment", () => {
     if (next) docs.value = docs.value.map((doc) => ({ ...doc, isDefault: doc.id === id }));
   };
 
-  return { docs, failure, publishing, hasUnsaved: () => autosave.any(), flush: () => autosave.flush(), find, load, create, saveContent, publish, startDraft, endEdit, setDefault };
+  return { assignable, docs, failure, publishing, hasUnsaved: () => autosave.any(), flush: () => autosave.flush(), find, load, create, saveContent, publish, startDraft, endEdit, setDefault };
 });

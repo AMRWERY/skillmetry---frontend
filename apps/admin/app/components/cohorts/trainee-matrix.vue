@@ -146,7 +146,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { CohortTrainee, StageStatus } from "~/types/cohort";
+import type { CohortTrainee, StageStatus } from "~/types/candidates/cohort";
 
 const { t } = useI18n();
 

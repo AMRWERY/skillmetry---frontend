@@ -36,7 +36,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { PasswordRequest } from "~/types/password-request";
+import type { PasswordRequest } from "~/types/auth/password-request";
 
 const { t, locale } = useI18n();
 const store = usePasswordRequestStore();
