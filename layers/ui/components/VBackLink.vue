@@ -1,6 +1,6 @@
 <template>
   <nuxt-link-locale
-    to="/sign-in"
+    to="/auth/sign-in"
     class="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-primary"
   >
     <Icon

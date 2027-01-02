@@ -4,6 +4,6 @@ export default defineNuxtRouteMiddleware((to) => {
   const { signedIn } = useAuthStore();
 
   if (!signedIn && /^\/staff(\/|$)/.test(path))
-    return navigateTo(localePath("/sign-in"));
-  if (signedIn && path === "/sign-in") return navigateTo(localePath("/staff"));
+    return navigateTo(localePath("/auth/sign-in"));
+  if (signedIn && path === "/auth/sign-in") return navigateTo(localePath("/staff"));
 });

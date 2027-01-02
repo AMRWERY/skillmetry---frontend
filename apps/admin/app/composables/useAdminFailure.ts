@@ -9,7 +9,7 @@ export function useAdminFailure() {
     const reason = apiFailure(error);
     if (reason.code === "UNAUTHENTICATED") {
       auth.user = null;
-      await navigateTo(localePath("/sign-in"));
+      await navigateTo(localePath("/auth/sign-in"));
     }
     return { ok: false, ...reason };
   };

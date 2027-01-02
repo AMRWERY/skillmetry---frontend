@@ -39,7 +39,7 @@
         </nuxt-link-locale>
         <nuxt-link-locale
           v-else
-          to="/sign-in"
+          to="/auth/sign-in"
           class="sm-btn sm-btn-primary whitespace-nowrap"
           >{{ t("nav.signIn") }}</nuxt-link-locale
         >

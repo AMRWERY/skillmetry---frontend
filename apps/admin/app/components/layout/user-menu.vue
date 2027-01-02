@@ -54,6 +54,6 @@ watch(
 const signOut = async () => {
   const result = await auth.signOut();
   if (!result.ok) return show(t(authErrorKey(result.code)));
-  await navigateTo(localePath("/sign-in"));
+  await navigateTo(localePath("/auth/sign-in"));
 };
 </script>

@@ -5,5 +5,5 @@
 export function useSignInRedirect() {
   const auth = useAuthStore();
   const localePath = useLocalePath();
-  return () => (auth.signedIn ? undefined : navigateTo(localePath("/sign-in")));
+  return () => (auth.signedIn ? undefined : navigateTo(localePath("/auth/sign-in")));
 }
