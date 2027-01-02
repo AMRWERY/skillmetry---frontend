@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('passwordRequests.title')" :subtitle="t('passwordRequests.subtitle')">
-      <VRefreshButton :refresh="store.load" />
+      <VRefreshButton :refresh="reload" />
     </page-heading>
 
     <p v-if="store.failure" class="rounded-xl bg-danger/15 p-3 text-sm" role="alert">
@@ -66,7 +66,7 @@ const dismiss = async () => {
   show(t(result.code === "NOT_FOUND" ? "passwordRequests.handled" : authErrorKey(result.code)));
 };
 
-const pending = useLoad(store.load);
+const { pending, reload } = useLoad(store.load);
 
 definePageMeta({ layout: "staff", crumbs: ["nav.passwordRequests"] });
 

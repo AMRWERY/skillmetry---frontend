@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('assessments.title')" :subtitle="t('assessments.subtitle')">
-      <VRefreshButton :refresh="refresh" />
+      <VRefreshButton :refresh="reload" />
       <button type="button" class="sm-btn sm-btn-primary" @click="run('create', create)" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'create'" />
         <Icon v-if="!(busy === 'create')" name="material-symbols:add" class="size-4" />
         {{ busy === 'create' ? t("busy.creating") : t("assessments.add") }}
@@ -80,7 +80,7 @@ const create = async () => {
 
 const assessments = useAssessmentStore();
 const refresh = () => Promise.all([useQuestionStore().load(), assessments.load()]);
-const pending = useLoad(refresh);
+const { pending, reload } = useLoad(refresh);
 
 definePageMeta({
   layout: "staff",

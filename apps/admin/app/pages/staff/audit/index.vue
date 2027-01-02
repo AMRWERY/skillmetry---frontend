@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('audit.title')" :subtitle="t('audit.subtitle')">
-      <VRefreshButton :refresh="store.load" />
+      <VRefreshButton :refresh="reload" />
     </page-heading>
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
@@ -34,7 +34,7 @@ import type { AuditEntry } from "@skillmetry/core/types/admin";
 
 const { t, locale } = useI18n();
 const store = useAuditStore();
-const pending = useLoad(store.load);
+const { pending, reload } = useLoad(store.load);
 
 const actor = ref("all");
 const action = ref("all");

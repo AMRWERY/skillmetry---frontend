@@ -2,6 +2,11 @@
   <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
     <page-heading :title="t('results.heading')" :lead="t('results.lead')" />
 
+    <div v-if="pending" class="grid gap-4">
+      <VSkeletonPanel :rows="3" bars />
+      <VSkeletonPanel :rows="3" />
+    </div>
+    <template v-else>
     <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
       {{ t("assessments.loadFailed") }}
     </p>
@@ -49,12 +54,14 @@
         <VScoreComparison class="mt-3" :rows="item.rows" :names="item.names" />
       </section>
     </template>
+    </template>
   </div>
 </template>
 
 <script lang="ts" setup>
 const { t, locale } = useI18n();
 const store = useAssessmentStore();
+const pending = useCandidateWork();
 
 const waiting = computed(() =>
   store.assessments.some((item) => item.state === "submitted" || item.retest?.state === "submitted"),
@@ -82,6 +89,6 @@ useSeoMeta({
 });
 
 definePageMeta({
-  middleware: ["trainee", "candidate-work"],
+  middleware: "trainee",
 });
 </script>

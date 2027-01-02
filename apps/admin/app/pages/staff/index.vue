@@ -8,14 +8,14 @@
       <select v-model="days" class="sm-btn sm-btn-secondary" :aria-label="t('dashboard.filters.range')">
         <option v-for="value in [7, 30, 90]" :key="value" :value="value">{{ t("dashboard.filters.lastDays", { n: value }) }}</option>
       </select>
-      <VRefreshButton :refresh="refresh" />
+      <VRefreshButton :refresh="reload" />
     </page-heading>
 
     <p v-if="insights.failure" class="sm-card p-5 text-sm text-danger" role="alert">{{ t(authErrorKey(insights.failure)) }}</p>
     <dashboard-skeleton v-if="pending" />
     <div v-else class="space-y-5">
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <VStatCard v-for="stat in stats" :key="stat.key" v-bind="stat" />
+        <VStatCard v-for="stat in stats" v-bind="stat" :key="stat.key" />
       </div>
       <div class="grid gap-5 xl:grid-cols-5">
         <trainee-progress-card class="xl:col-span-3" :stages="insights.stageProgress" :not-assessed="notAssessed" />
@@ -36,7 +36,7 @@ const insights = useInsightStore();
 const reviews = useReviewStore();
 
 const refresh = () => Promise.all([insights.load(), reviews.load()]);
-const pending = useLoad(refresh);
+const { pending, reload } = useLoad(refresh);
 
 const cohort = ref("");
 watch(cohort, (id) => {

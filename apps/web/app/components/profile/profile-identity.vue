@@ -30,14 +30,11 @@ const { show } = useToastStore();
 
 const problem = ref<"type" | "size" | "read" | null>(null);
 
-const setPhoto = (dataUrl: string) => {
+const save = async (dataUrl: string, done: string) => {
   problem.value = null;
-  store.setAvatar(dataUrl);
-  show(t("profile.photo.updated"));
+  const result = await store.setAvatar(dataUrl);
+  show(t(result.ok ? done : authErrorKey(result.code)));
 };
-const removePhoto = () => {
-  problem.value = null;
-  store.setAvatar("");
-  show(t("profile.photo.removed"));
-};
+const setPhoto = (dataUrl: string) => save(dataUrl, "profile.photo.updated");
+const removePhoto = () => save("", "profile.photo.removed");
 </script>

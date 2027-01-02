@@ -1,5 +1,9 @@
 <template>
-  <div v-if="attempt">
+  <VSkeletonRegion v-if="pending" class="mx-auto grid max-w-4xl gap-4 px-4 py-6 lg:grid-cols-[1fr_13rem]">
+    <VSkeletonForm :fields="4" />
+    <VSkeletonPanel :rows="3" />
+  </VSkeletonRegion>
+  <div v-else-if="attempt">
     <section v-if="store.submitted" class="mx-auto max-w-md px-4 py-24 text-center">
       <Icon name="material-symbols:check-circle" class="motion-slide-up size-16 text-success" />
       <h1 class="mt-4 text-2xl font-bold">{{ t("runner.done") }}</h1>
@@ -145,6 +149,14 @@ const route = useRoute();
 const store = useAttemptStore();
 const assessments = useAssessmentStore();
 const { busy, run } = useBusy();
+const localePath = useLocalePath();
+const toSignIn = useSignInRedirect();
+const { pending } = useLoad(async () => {
+  const id = String(route.params.id);
+  // The clock only starts from the instructions page.
+  const [result] = await Promise.all([store.open(id), assessments.load()]);
+  if (!result.ok) await (toSignIn() ?? navigateTo(localePath(`/assessments/${id}`)));
+});
 
 const title = computed(() => assessments.find(String(route.params.id))?.title ?? "");
 const attempt = computed(() => store.attempt);
@@ -185,17 +197,6 @@ useSeoMeta({
 
 definePageMeta({
   layout: "focus",
-  middleware: [
-    "trainee",
-    "candidate-work",
-    async (to) => {
-      const id = String(to.params.id);
-      const back = useLocalePath()(`/assessments/${id}`);
-      const toSignIn = useSignInRedirect();
-      // The clock only starts from the instructions page.
-      const result = await useAttemptStore().open(id);
-      if (!result.ok) return toSignIn() ?? navigateTo(back);
-    },
-  ],
+  middleware: "trainee",
 });
 </script>

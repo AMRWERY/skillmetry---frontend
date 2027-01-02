@@ -1,5 +1,10 @@
 <template>
-  <div v-if="assessment" class="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+  <VSkeletonRegion v-if="pending" class="mx-auto grid max-w-2xl gap-4 px-4 py-8 sm:px-6">
+    <VSkeleton class="h-3 w-24" />
+    <VSkeleton class="h-8 w-2/3" />
+    <VSkeletonPanel :rows="4" />
+  </VSkeletonRegion>
+  <div v-else-if="assessment" class="mx-auto max-w-2xl px-4 py-8 sm:px-6">
     <nuxt-link-locale to="/assessments" class="text-xs font-semibold text-primary">{{
       t("assessments.back")
     }}</nuxt-link-locale>
@@ -55,8 +60,13 @@ const localePath = useLocalePath();
 const store = useAssessmentStore();
 const attempts = useAttemptStore();
 
-// The middleware below has already rejected unknown ids.
 const assessment = computed(() => store.find(String(route.params.id)));
+
+const pending = useCandidateWork();
+// Only what was assigned to this candidate.
+watch(pending, () => {
+  if (!assessment.value) showError(createError({ statusCode: 404, fatal: true }));
+});
 
 const rules = [
   { key: "time", icon: "material-symbols:timer-outline" },
@@ -84,14 +94,6 @@ useSeoMeta({
 });
 
 definePageMeta({
-  middleware: [
-    "trainee",
-    "candidate-work",
-    (to) => {
-      // Only what was assigned to this candidate.
-      if (!useAssessmentStore().find(String(to.params.id)))
-        return abortNavigation(createError({ statusCode: 404, fatal: true }));
-    },
-  ],
+  middleware: "trainee",
 });
 </script>

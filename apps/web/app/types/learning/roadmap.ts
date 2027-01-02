@@ -1,14 +1,12 @@
+import type { RoadmapModuleDraft } from "@skillmetry/core/types/authoring";
+
 export type ModuleState = "done" | "current" | "locked";
 
-export interface RoadmapModule {
-  title: string;
-  state: ModuleState;
-  resources: string[];
-}
+export type RoadmapModule = RoadmapModuleDraft & { state: ModuleState };
 
-export interface RoadmapStage {
-  number: number;
+export interface Roadmap {
   name: string;
-  state: ModuleState;
+  progress: number;
+  stage: { number: number; id: string; name: string } | null;
   modules: RoadmapModule[];
 }

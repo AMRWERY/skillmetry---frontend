@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('roadmaps.title')" :subtitle="t('roadmaps.subtitle')">
-      <VRefreshButton :refresh="store.load" />
+      <VRefreshButton :refresh="reload" />
       <button type="button" class="sm-btn sm-btn-primary" :disabled="!!busy" @click="run('create', create)">
         <VLoadingSpinner v-if="busy === 'create'" />
         <Icon v-else name="material-symbols:add" class="size-4" />
@@ -62,7 +62,7 @@ const create = async () => {
   const id = await store.create();
   if (id) await navigateTo(localePath(`/staff/roadmaps/${id}`));
 };
-const pending = useLoad(store.load);
+const { pending, reload } = useLoad(store.load);
 
 definePageMeta({ layout: "staff", crumbs: ["nav.roadmaps"] });
 

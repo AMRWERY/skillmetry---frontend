@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('reviews.title')" :subtitle="t('reviews.subtitle')">
-      <VRefreshButton :refresh="store.load" />
+      <VRefreshButton :refresh="reload" />
     </page-heading>
 
     <VSkeletonStats v-if="pending" :count="3" />
@@ -54,7 +54,7 @@
     <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
       {{ t(authErrorKey(store.failure)) }}
     </p>
-    <VSkeletonCards :count="4" :lines="1" action v-if="pending && !store.failure" />
+    <VSkeletonCards :count="4" :lines="1" action v-if="pending" />
     <template v-else>
       <review-table v-if="!store.failure" :rows="rows" />
     </template>
@@ -116,7 +116,7 @@ const stats = computed(() => {
   ];
 });
 
-const pending = useLoad(() => store.load());
+const { pending, reload } = useLoad(() => store.load());
 
 definePageMeta({
   layout: "staff",

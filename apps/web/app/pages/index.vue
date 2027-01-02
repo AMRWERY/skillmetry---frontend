@@ -1,6 +1,12 @@
 <template>
   <div>
-    <section class="relative overflow-hidden">
+    <section class="relative isolate overflow-hidden">
+      <!-- Faded towards the text side, so the headline stays readable in both themes and directions. -->
+      <div class="absolute inset-0 -z-10" aria-hidden="true">
+        <img src="/img/hero-students.jpg" alt="" class="size-full object-cover opacity-45 rtl:-scale-x-100" />
+        <div class="absolute inset-0 bg-linear-to-r from-canvas via-canvas/80 to-canvas/30 rtl:bg-linear-to-l" />
+        <div class="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-canvas to-transparent" />
+      </div>
       <div
         class="pointer-events-none absolute -top-40 start-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-primary/20 blur-3xl rtl:translate-x-1/2"
         aria-hidden="true"

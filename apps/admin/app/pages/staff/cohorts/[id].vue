@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-6">
     <page-heading :title="t('cohort.title')" :subtitle="t('cohort.subtitle')">
-      <VRefreshButton :refresh="insights.load" />
+      <VRefreshButton :refresh="reload" />
       <nuxt-link-locale to="/staff/assessments" class="sm-btn sm-btn-primary">
         <Icon name="material-symbols:add" class="size-4" />{{ t("cohort.newAssessment") }}
       </nuxt-link-locale>
@@ -20,7 +20,7 @@
     </template>
     <template v-else>
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <VStatCard v-for="stat in stats" :key="stat.key" v-bind="stat" />
+        <VStatCard v-for="stat in stats" v-bind="stat" :key="stat.key" />
       </div>
 
       <div class="grid items-start gap-5 xl:grid-cols-3">
@@ -40,7 +40,7 @@ const route = useRoute();
 const insights = useInsightStore();
 const roadmap = useTraineeRoadmapStore();
 const { show } = useToastStore();
-const pending = useLoad(insights.load);
+const { pending, reload } = useLoad(insights.load);
 
 const trainees = computed(() => insights.inCohort(String(route.params.id)));
 const recommended = computed(() => trainees.value.find((item) => item.recommendation) ?? null);

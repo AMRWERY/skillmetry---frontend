@@ -2,7 +2,8 @@
   <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
     <page-heading :title="t('assessments.heading')" :lead="t('assessments.lead')" />
 
-    <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
+    <VSkeletonCards v-if="pending" :count="3" :lines="1" action />
+    <p v-else-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
       {{ t("assessments.loadFailed") }}
     </p>
     <VEmptyState v-else-if="!store.assessments.length" class="sm-card" icon="material-symbols:quiz-outline" :message="t('assessments.empty')" />
@@ -64,6 +65,7 @@ import type { AssessmentState } from "~/types/assessments/assessment";
 
 const { t, locale } = useI18n();
 const store = useAssessmentStore();
+const pending = useCandidateWork();
 
 const tones: Record<AssessmentState, Tone> = {
   open: "warning",
@@ -86,6 +88,6 @@ useSeoMeta({
 });
 
 definePageMeta({
-  middleware: ["trainee", "candidate-work"],
+  middleware: "trainee",
 });
 </script>

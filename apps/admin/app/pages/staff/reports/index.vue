@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('reports.title')" :subtitle="t('reports.subtitle')">
-      <VRefreshButton :refresh="insights.load" />
+      <VRefreshButton :refresh="reload" />
       <button type="button" class="sm-btn sm-btn-primary" :disabled="!rows.length" @click="download">
         <Icon name="material-symbols:download" class="size-4" />
         {{ t("reports.download") }}
@@ -36,7 +36,7 @@ import type { ReportFilters } from "@skillmetry/core/types/admin";
 
 const { t, locale } = useI18n();
 const insights = useInsightStore();
-const pending = useLoad(insights.load);
+const { pending, reload } = useLoad(insights.load);
 const skillIds = computed(() => insights.data.skills.map((skill) => skill.id));
 const skillNames = computed(() => Object.fromEntries(insights.data.skills.map((skill) => [skill.id, skill.name])));
 

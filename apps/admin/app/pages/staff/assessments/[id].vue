@@ -15,7 +15,7 @@
 <script lang="ts" setup>
 const questions = useQuestionStore();
 const assessments = useAssessmentStore();
-const pending = useLoad(() => Promise.all([questions.load(), assessments.load()]));
+const { pending } = useLoad(() => Promise.all([questions.load(), assessments.load()]));
 
 definePageMeta({
   layout: "staff",

@@ -1,7 +1,7 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('questions.title')" :subtitle="t('questions.subtitle')">
-      <VRefreshButton :refresh="store.load" />
+      <VRefreshButton :refresh="reload" />
       <nuxt-link-locale to="/staff/questions/new" class="sm-btn sm-btn-primary">
         <Icon name="material-symbols:add" class="size-4" />
         {{ t("questions.add") }}
@@ -132,7 +132,7 @@ const copy = async (id: string) => {
   if (created) await navigateTo(localePath(`/staff/questions/${created}`));
 };
 
-const pending = useLoad(() => store.load());
+const { pending, reload } = useLoad(() => store.load());
 
 definePageMeta({
   layout: "staff",

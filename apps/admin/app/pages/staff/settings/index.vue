@@ -49,7 +49,7 @@ const notices = [
 
 const organization = ref("");
 const error = ref(false);
-const pending = useLoad(async () => {
+const { pending } = useLoad(async () => {
   await store.load();
   organization.value = store.organization;
 });

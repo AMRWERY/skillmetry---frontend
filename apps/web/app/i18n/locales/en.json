@@ -176,14 +176,23 @@
       "description": "Your stages, modules and learning resources."
     },
     "heading": "Learning roadmap",
-    "lead": "Stages assigned from your results.",
+    "lead": "Stages your evaluator moves you through.",
     "state": {
       "done": "Completed",
       "current": "In progress",
       "locked": "Locked"
     },
     "locked": "Unlocks after your evaluator approves it.",
-    "later": "Resources appear when the stage unlocks."
+    "empty": "No roadmap is published yet.",
+    "details": "What this stage covers · {hours} h",
+    "sections": {
+      "objectives": "Objectives",
+      "lessons": "Lessons",
+      "tasks": "Practical tasks",
+      "criteria": "Completion criteria",
+      "resources": "Resources",
+      "checkpoint": "Checkpoint"
+    }
   },
   "profile": {
     "seo": {

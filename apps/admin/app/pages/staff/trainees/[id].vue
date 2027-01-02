@@ -5,7 +5,7 @@
         <Icon name="material-symbols:arrow-back" class="sm-arrow-back size-4 rtl:-scale-x-100" />
         {{ t("profile.back") }}
       </nuxt-link-locale>
-      <VRefreshButton :refresh="refresh" />
+      <VRefreshButton :refresh="reload" />
     </div>
 
     <template v-if="pending">
@@ -96,7 +96,7 @@ const refresh = async () => {
   const latest = submissions.value.find((item) => item.state === "published");
   await roadmap.loadFeedback(latest?.id);
 };
-const pending = useLoad(refresh);
+const { pending, reload } = useLoad(refresh);
 
 const tab = ref("overview");
 

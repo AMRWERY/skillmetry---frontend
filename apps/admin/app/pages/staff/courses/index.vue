@@ -8,7 +8,7 @@
         </p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <VRefreshButton :refresh="refresh" />
+        <VRefreshButton :refresh="reload" />
         <button type="button" class="sm-btn sm-btn-primary" @click="edit()">
           <Icon name="material-symbols:add" class="size-4" />
           {{ t("courses.add") }}
@@ -32,7 +32,7 @@
     <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
       {{ t(authErrorKey(store.failure)) }}
     </p>
-    <VSkeletonCards class="sm:grid-cols-2 xl:grid-cols-3" :count="6" :lines="3" action v-if="pending && !store.failure" />
+    <VSkeletonCards class="sm:grid-cols-2 xl:grid-cols-3" :count="6" :lines="3" action v-if="pending" />
     <template v-else>
       <div v-if="!store.failure">
         <course-library :courses="rows" @assign="assign" @edit="edit" />
@@ -88,7 +88,7 @@ const assign = (courseId: string) => {
 };
 
 const refresh = () => Promise.all([store.load(), useSkillStore().load()]);
-const pending = useLoad(refresh);
+const { pending, reload } = useLoad(refresh);
 
 definePageMeta({
   layout: "staff",

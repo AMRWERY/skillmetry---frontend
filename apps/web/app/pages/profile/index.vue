@@ -10,7 +10,10 @@
 
         <section class="sm-card p-5">
           <h2 class="text-sm font-bold">{{ t("profile.details") }}</h2>
-          <dl class="mt-4 grid gap-3 sm:grid-cols-3">
+          <VSkeletonRegion v-if="pending" class="mt-4 grid gap-3 sm:grid-cols-3">
+            <VSkeleton v-for="n in 3" :key="n" class="h-24 rounded-xl" />
+          </VSkeletonRegion>
+          <dl v-else class="mt-4 grid gap-3 sm:grid-cols-3">
             <div
               v-for="row in details"
               :key="row.label"
@@ -38,7 +41,7 @@ const auth = useAuthStore();
 const profile = useProfileStore();
 const { show } = useToastStore();
 
-onMounted(profile.loadDetails);
+const { pending } = useLoad(profile.loadDetails);
 
 const details = computed(() => [
   {

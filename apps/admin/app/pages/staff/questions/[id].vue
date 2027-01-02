@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts" setup>
-const pending = useLoad(useQuestionStore().load);
+const { pending } = useLoad(useQuestionStore().load);
 
 definePageMeta({
   layout: "staff",

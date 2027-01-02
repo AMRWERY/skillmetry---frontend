@@ -37,6 +37,7 @@ export const useAttemptStore = defineStore("attempt", () => {
   const open = async (id: string): Promise<AuthResult> => {
     // Send what is still unsaved first, so the answer includes it.
     await autosave.flush();
+    if (assessmentId.value !== id) attempt.value = null;
     return run(async () => keep(id, (await request<{ attempt: Attempt }>(url(id, "/attempt"))).attempt));
   };
 

@@ -7,7 +7,7 @@
           {{ t("trainees.subtitle") }}
         </p>
       </div>
-      <VRefreshButton :refresh="store.load" />
+      <VRefreshButton :refresh="reload" />
     </div>
 
     <trainee-filters v-model="filters" :options="options" />
@@ -36,7 +36,7 @@ import type { TraineeFilterValues } from "~/types/candidates/trainee";
 const { t } = useI18n();
 
 const store = useCandidateStore();
-const pending = useLoad(store.load);
+const { pending, reload } = useLoad(store.load);
 
 const route = useRoute();
 const filters = ref<TraineeFilterValues>({

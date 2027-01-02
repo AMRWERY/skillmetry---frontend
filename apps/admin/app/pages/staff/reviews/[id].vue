@@ -18,7 +18,7 @@ const route = useRoute();
 const store = useReviewStore();
 const skills = useSkillStore();
 const setCrumb = useCrumbTitle();
-const pending = useLoad(async () => {
+const { pending } = useLoad(async () => {
   const [result] = await Promise.all([store.open(String(route.params.id)), skills.load()]);
   if (!result.ok && result.code === "NOT_FOUND") showError(createError({ statusCode: 404, fatal: true }));
   setCrumb(store.current?.title);

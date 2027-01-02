@@ -13,7 +13,7 @@
 </template>
 
 <script lang="ts" setup>
-const pending = useLoad(useRoadmapStore().load);
+const { pending } = useLoad(useRoadmapStore().load);
 
 definePageMeta({ layout: "staff", crumbs: ["nav.roadmaps"], key: (route) => route.path });
 </script>

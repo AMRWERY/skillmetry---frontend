@@ -5,7 +5,13 @@
       :lead="t('home.lead')"
     />
 
-    <div class="sm-stagger grid gap-4 lg:grid-cols-3">
+    <div v-if="pending" class="grid gap-4 lg:grid-cols-3">
+      <VSkeletonPanel class="lg:col-span-2" :rows="3" />
+      <VSkeletonPanel :rows="2" bars />
+      <VSkeletonPanel class="lg:col-span-3" :rows="3" />
+    </div>
+
+    <div v-else class="sm-stagger grid gap-4 lg:grid-cols-3">
       <article class="sm-card p-5 lg:col-span-2">
         <h2 class="text-xs font-semibold text-content-secondary">
           {{ t("home.next") }}
@@ -34,16 +40,14 @@
         <h2 class="text-xs font-semibold text-content-secondary">
           {{ t("home.roadmap") }}
         </h2>
-        <p class="sm-num mt-2 text-3xl font-bold">{{ roadmapProgress }}%</p>
-        <VProgress
-          class="mt-2"
-          :value="roadmapProgress"
-          :label="t('home.roadmap')"
-        />
-        <p v-if="stage" class="mt-3 text-xs text-content-secondary">
-          {{ t("common.stage", { n: stage.number }) }} ·
-          <span dir="ltr">{{ stage.name }}</span>
-        </p>
+        <template v-if="roadmap">
+          <p class="sm-num mt-2 text-3xl font-bold">{{ roadmap.progress }}%</p>
+          <VProgress class="mt-2" :value="roadmap.progress" :label="t('home.roadmap')" />
+          <p v-if="roadmap.stage" class="mt-3 text-xs text-content-secondary">
+            {{ t("common.stage", { n: roadmap.stage.number }) }} · <bdi>{{ roadmap.stage.name }}</bdi>
+          </p>
+        </template>
+        <VEmptyState v-else icon="material-symbols:route-outline" compact :message="t('roadmap.empty')" />
         <nuxt-link-locale to="/roadmap" class="sm-btn sm-btn-secondary mt-4">{{
           t("home.viewRoadmap")
         }}</nuxt-link-locale>
@@ -95,12 +99,13 @@
 </template>
 
 <script lang="ts" setup>
-import { roadmapProgress, stages } from "~/mocks/portal.mock";
-
 const { t, locale } = useI18n();
 const profile = useProfileStore();
 const store = useAssessmentStore();
 const courseStore = useCourseStore();
+const roadmapStore = useRoadmapStore();
+const roadmap = computed(() => roadmapStore.roadmap);
+const pending = useCandidateWork(roadmapStore.load);
 
 const next = computed(() => store.assessments.find(store.isOpen));
 const feedback = computed(() => store.results.find((item) => item.feedback));
@@ -108,8 +113,6 @@ const openCourses = computed(() =>
   courseStore.rows.filter((row) => row.status !== "done").slice(0, 3),
 );
 const nextRetest = computed(() => store.assessments.find((item) => item.retest));
-
-const stage = stages.find((item) => item.state === "current");
 
 useSeoMeta({
   title: () => t("home.seo.title"),
@@ -119,6 +122,6 @@ useSeoMeta({
 });
 
 definePageMeta({
-  middleware: ["trainee", "candidate-work"],
+  middleware: "trainee",
 });
 </script>
