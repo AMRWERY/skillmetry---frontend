@@ -38,13 +38,13 @@
           </label>
         </div>
       </fieldset>
-      <issue-list :messages="issues.map((issue) => t(`skills.issues.${issue}`))" />
+      <issue-list :messages="messages" />
     </form>
     <template #actions>
       <button type="button" class="sm-btn sm-btn-secondary" @click="open = false">
         {{ t("common.cancel") }}
       </button>
-      <button type="submit" form="skill-form" class="sm-btn sm-btn-primary">
+      <button type="submit" form="skill-form" class="sm-btn sm-btn-primary" :disabled="saving">
         {{ t("common.save") }}
       </button>
     </template>
@@ -65,7 +65,8 @@ const open = defineModel<boolean>({ required: true });
 const numbers = ["theoryWeight", "practicalWeight", "minCoverage"] as const;
 
 const blank = (): CatalogSkill => ({
-  id: `sk-${Date.now()}`,
+  // The server gives a new skill its id.
+  id: "",
   name: "",
   category: "webFoundations",
   description: "",
@@ -78,21 +79,29 @@ const blank = (): CatalogSkill => ({
 });
 
 const form = ref(blank());
-const issues = ref<SkillIssue[]>([]);
+const messages = ref<string[]>([]);
+const saving = ref(false);
+const known: SkillIssue[] = ["name", "duplicate", "weights", "coverage", "cycle", "prerequisiteIds"];
 const others = computed(() => store.skills.filter((item) => item.id !== form.value.id));
 
 watch(open, (value) => {
   if (!value) return;
-  issues.value = [];
+  messages.value = [];
   form.value = props.skill
     ? { ...props.skill, prerequisiteIds: [...props.skill.prerequisiteIds] }
     : blank();
 });
 
-const submit = () => {
-  issues.value = skillIssues(form.value, store.skills);
-  if (issues.value.length || !store.save(form.value)) return;
-  open.value = false;
-  show(t("common.saved"));
+const submit = async () => {
+  messages.value = [];
+  saving.value = true;
+  const result = await store.save(form.value);
+  saving.value = false;
+  if (result.ok) {
+    open.value = false;
+    return show(t("common.saved"));
+  }
+  const issues = known.filter((issue) => result.fieldErrors?.[issue]);
+  messages.value = issues.length ? issues.map((issue) => t(`skills.issues.${issue}`)) : [t(authErrorKey(result.code))];
 };
 </script>

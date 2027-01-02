@@ -511,7 +511,8 @@
       "duplicate": "A skill with this name already exists.",
       "weights": "Theory and practical weights must be whole numbers totalling 100.",
       "coverage": "Coverage must be a whole number from 0 to 100.",
-      "cycle": "These prerequisites loop back to this skill."
+      "cycle": "These prerequisites loop back to this skill.",
+      "prerequisiteIds": "A chosen prerequisite no longer exists."
     },
     "categories": {
       "webFoundations": "Web Foundations",
@@ -523,7 +524,8 @@
       "vueEcosystem": "Vue Ecosystem",
       "nuxt": "Nuxt",
       "engineering": "Engineering Practice"
-    }
+    },
+    "loadFailed": "Skills could not be loaded."
   },
   "questions": {
     "title": "Question Bank",

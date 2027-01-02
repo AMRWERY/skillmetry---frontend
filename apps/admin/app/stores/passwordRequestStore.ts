@@ -5,20 +5,10 @@ import type { PasswordRequest } from "~/types/password-request";
 export const usePasswordRequestStore = defineStore("passwordRequest", () => {
   const base = `${useRuntimeConfig().public.apiBaseUrl}/admin/password-requests`;
   const auth = useAuthStore();
-  const localePath = useLocalePath();
+  const fail = useAdminFailure();
   const requests = ref<PasswordRequest[]>([]);
   /** Why the list could not be loaded; "" when it was. */
   const failure = ref("");
-
-  const fail = async (error: unknown): Promise<AuthResult> => {
-    const reason = apiFailure(error);
-    // The session ran out while the page was open.
-    if (reason.code === "UNAUTHENTICATED") {
-      auth.user = null;
-      await navigateTo(localePath("/sign-in"));
-    }
-    return { ok: false, ...reason };
-  };
 
   const load = async () => {
     try {

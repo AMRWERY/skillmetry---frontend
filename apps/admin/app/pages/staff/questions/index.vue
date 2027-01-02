@@ -6,6 +6,7 @@
         {{ t("questions.add") }}
       </nuxt-link-locale>
     </page-heading>
+    <skill-catalog-notice />
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
       <VSelect v-model="skill" :label="t('questions.columns.skills')" :options="skillOptions" />

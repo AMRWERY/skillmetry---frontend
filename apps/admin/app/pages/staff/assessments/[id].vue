@@ -13,6 +13,7 @@
         {{ t("versions.newDraft") }}
       </button>
     </page-heading>
+    <skill-catalog-notice />
     <p v-if="locked" class="rounded-lg bg-info/15 p-3 text-xs">{{ t("versions.locked") }}</p>
     <issue-list :messages="issues.map((issue) => t(`assessments.issues.${issue}`))" />
 

@@ -7,10 +7,12 @@
       </button>
     </page-heading>
 
+    <skill-catalog-notice />
+
     <VTabs v-model="category" :tabs="tabs" :label="t('skills.form.category')" />
     <search-field v-model="search" :label="t('skills.search')" />
 
-    <div :id="`panel-${category}`" role="tabpanel" :aria-labelledby="`tab-${category}`">
+    <div v-if="store.loaded" :id="`panel-${category}`" role="tabpanel" :aria-labelledby="`tab-${category}`">
       <VDataTable :columns="columns" :rows="rows" :empty="t('skills.empty')">
         <template #name="{ row }">
           <button type="button" class="cursor-pointer text-start font-semibold text-primary" @click="edit(row)">

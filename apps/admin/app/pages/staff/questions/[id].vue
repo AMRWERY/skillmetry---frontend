@@ -9,6 +9,7 @@
     <page-heading :title="t(isNew ? 'questions.add' : 'questions.editorTitle')" :subtitle="t('questions.editorSubtitle')">
       <VBadge :tone="locked ? 'success' : 'neutral'">{{ t(`questions.status.${saved?.status ?? "draft"}`) }}</VBadge>
     </page-heading>
+    <skill-catalog-notice />
     <p v-if="locked" class="rounded-lg bg-info/15 p-3 text-xs">{{ t("questions.locked") }}</p>
 
     <fieldset class="grid gap-5 lg:grid-cols-[1fr_20rem]" :disabled="locked">

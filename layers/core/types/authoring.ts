@@ -21,7 +21,7 @@ export interface CatalogSkill {
   minCoverage: number;
   active: boolean;
 }
-export type SkillIssue = "name" | "duplicate" | "weights" | "coverage" | "cycle";
+export type SkillIssue = "name" | "duplicate" | "weights" | "coverage" | "cycle" | "prerequisiteIds";
 
 export type QuestionType =
   | "single"

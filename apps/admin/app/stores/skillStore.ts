@@ -1,21 +1,50 @@
+import type { AuthResult } from "@skillmetry/core/types/auth";
 import type { CatalogSkill } from "@skillmetry/core/types/authoring";
-import { catalogSkills } from "~/mocks/skill.mock";
 
+/** The skill catalog, kept by the API. */
 export const useSkillStore = defineStore("skill", () => {
-  const skills = ref<CatalogSkill[]>(structuredClone(catalogSkills));
+  const base = `${useRuntimeConfig().public.apiBaseUrl}/admin/skills`;
+  const fail = useAdminFailure();
+  const skills = ref<CatalogSkill[]>([]);
+  const loaded = ref(false);
+  /** Why the catalog could not be loaded; "" when it was. */
+  const failure = ref("");
 
   const nameOf = (id: string) => skills.value.find((item) => item.id === id)?.name ?? id;
 
-  const save = (input: CatalogSkill) => {
-    if (skillIssues(input, skills.value).length) return false;
-    const skill = { ...input, name: input.name.trim(), prerequisiteIds: [...input.prerequisiteIds] };
-    const index = skills.value.findIndex((item) => item.id === skill.id);
-    const before = index === -1 ? undefined : skills.value[index];
-    useAuditStore().record(before ? "updated" : "created", "skill", skill.name, before, skill);
-    if (before) skills.value[index] = skill;
-    else skills.value.push(skill);
-    return true;
+  const load = async () => {
+    try {
+      skills.value = (await $fetch<{ skills: CatalogSkill[] }>(base)).skills;
+      loaded.value = true;
+      failure.value = "";
+    } catch (error) {
+      const result = await fail(error);
+      if (!result.ok) failure.value = result.code;
+    }
   };
 
-  return { skills, nameOf, save };
+  /** An empty id creates a skill. */
+  const save = async (input: CatalogSkill): Promise<AuthResult> => {
+    const issues = skillIssues(input, skills.value);
+    if (issues.length) {
+      return { ok: false, code: "VALIDATION", fieldErrors: Object.fromEntries(issues.map((issue) => [issue, issue])) };
+    }
+    const { id, ...body } = input;
+    const before = skills.value.find((item) => item.id === id);
+    try {
+      const { skill } = await $fetch<{ skill: CatalogSkill }>(id ? `${base}/${id}` : base, {
+        method: id ? "PUT" : "POST",
+        body,
+      });
+      const index = skills.value.findIndex((item) => item.id === skill.id);
+      if (index === -1) skills.value.push(skill);
+      else skills.value[index] = skill;
+      useAuditStore().record(before ? "updated" : "created", "skill", skill.name, before, skill);
+      return { ok: true };
+    } catch (error) {
+      return fail(error);
+    }
+  };
+
+  return { skills, loaded, failure, nameOf, load, save };
 });
