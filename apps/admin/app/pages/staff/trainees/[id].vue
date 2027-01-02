@@ -11,7 +11,11 @@
       {{ t("profile.back") }}
     </nuxt-link-locale>
 
-    <profile-header :trainee="shownTrainee" :profile="profile" />
+    <p v-if="!candidate" class="sm-card p-10 text-center text-sm text-danger" role="alert">
+      {{ t(authErrorKey(store.failure)) }}
+    </p>
+    <template v-else>
+    <profile-header :candidate="candidate" />
 
     <VTabs v-model="tab" :tabs="tabs" :label="t('profile.tabs.label')" />
 
@@ -25,68 +29,30 @@
           :aria-labelledby="`tab-${tab}`"
           class="space-y-5"
         >
-          <trainee-tests v-if="tab === 'assessments'" :trainee-id="trainee.id" />
-          <trainee-courses
-            v-else-if="tab === 'courses'"
-            :trainee-id="trainee.id"
-          />
-          <p
-            v-else-if="tab !== 'overview'"
-            class="sm-card p-10 text-center text-sm text-content-secondary"
-          >
+          <trainee-tests v-if="tab === 'assessments'" :trainee-id="candidate.id" />
+          <trainee-courses v-else-if="tab === 'courses'" :trainee-id="candidate.id" />
+          <p v-else-if="tab !== 'overview'" class="sm-card p-10 text-center text-sm text-content-secondary">
             {{ t("common.notBuilt") }}
           </p>
-          <p
-            v-else-if="!profile"
-            class="sm-card p-10 text-center text-sm text-content-secondary"
-          >
-            {{ t("profile.empty") }}
-          </p>
           <template v-else>
-            <div class="grid items-start gap-5 xl:grid-cols-5">
-              <div class="min-w-0 space-y-5 xl:col-span-3">
-                <profile-recommendation
-                  :recommendation="profile.recommendation"
-                  :approved="approved"
-                  @approve="approve"
-                />
-                <skill-snapshot :skills="profile.skills" />
-              </div>
-              <div class="min-w-0 space-y-5 xl:col-span-2">
-                <roadmap-progress-card
-                  :roadmap="profile.roadmap"
-                  :current="profile.currentStage.number"
-                />
-                <recent-submission :submission="profile.submission" />
-                <trainee-timeline :events="profile.timeline" />
-              </div>
-            </div>
-            <trainee-notes
-              :name="trainee.name"
-              :feedback="profile.feedback"
-              :note="profile.privateNote"
-            />
+            <p class="sm-card p-10 text-center text-sm text-content-secondary">{{ t("profile.empty") }}</p>
+            <trainee-notes :name="candidate.name" :note="candidate.note" />
           </template>
         </div>
       </Transition>
     </div>
+    </template>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { traineeProfiles, trainees } from "~/mocks/trainee.mock";
 import type { TabItem } from "@skillmetry/ui/types/tab";
-import type { Trainee } from "~/types/trainee";
 
 const { t } = useI18n();
-const route = useRoute();
-
-const { show } = useToastStore();
+const store = useCandidateStore();
 const reviews = useReviewStore();
 
-// The middleware above has already rejected unknown ids.
-const trainee = trainees.find((x) => x.id === route.params.id)!;
-const profile = traineeProfiles[trainee.id];
+const candidate = computed(() => store.current);
 
 const tab = ref("overview");
 
@@ -96,40 +62,29 @@ const tabs = computed<TabItem[]>(() =>
     label: t(`profile.tabs.${value}`),
     count:
       value === "assessments"
-        ? reviews.byTrainee(trainee.id).length
+        ? reviews.byTrainee(candidate.value?.id ?? "").length
         : undefined,
   })),
 );
-
-const approved = ref(false);
-// Approving clears the "awaiting approval" badge in the header too.
-const shownTrainee = computed<Trainee>(() =>
-  approved.value ? { ...trainee, status: "active" } : trainee,
-);
-
-const approve = () => {
-  approved.value = true;
-  show(t("cohort.recommendation.approvedDemo"));
-};
 
 definePageMeta({
   layout: "staff",
   crumbs: ["nav.trainees"],
   // Runs before render, so the server and the browser agree on the breadcrumb.
-  middleware: (to) => {
-    const trainee = trainees.find((x) => x.id === to.params.id);
-    if (!trainee)
-      return abortNavigation(
-        createError({ statusCode: 404, statusMessage: "Trainee not found" }),
-      );
-    to.meta.crumbTitle = trainee.name;
+  middleware: async (to) => {
+    const store = useCandidateStore();
+    const result = await store.open(String(to.params.id));
+    if (!result.ok && result.code === "NOT_FOUND")
+      return abortNavigation(createError({ statusCode: 404, statusMessage: "Trainee not found" }));
+    to.meta.crumbTitle = store.current?.name;
   },
 });
 
+const title = () => candidate.value?.name ?? t("trainees.title");
 useSeoMeta({
-  title: () => trainee.name,
-  ogTitle: () => trainee.name,
-  description: () => t("profile.seoDescription", { name: trainee.name }),
-  ogDescription: () => t("profile.seoDescription", { name: trainee.name }),
+  title,
+  ogTitle: title,
+  description: () => t("profile.seoDescription", { name: title() }),
+  ogDescription: () => t("profile.seoDescription", { name: title() }),
 });
 </script>

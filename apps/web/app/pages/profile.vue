@@ -39,8 +39,6 @@
 </template>
 
 <script lang="ts" setup>
-import { account } from "~/mocks/portal.mock";
-
 const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const auth = useAuthStore();
@@ -50,13 +48,14 @@ const course = useCourseStore();
 const profile = useProfileStore();
 const { show } = useToastStore();
 
+onMounted(profile.loadDetails);
+
 const details = computed(() => [
-  { label: t("profile.id"), value: account.id },
-  { label: t("profile.cohort"), value: account.cohort },
-  { label: t("profile.evaluator"), value: account.evaluator },
+  { label: t("profile.id"), value: auth.user ? candidateCode(auth.user.id) : "—" },
+  { label: t("profile.cohort"), value: profile.details?.cohort || "—" },
   {
     label: t("profile.started"),
-    value: formatDate(account.startedOn, locale.value),
+    value: profile.details ? formatDate(profile.details.startedOn, locale.value) : "—",
   },
 ]);
 

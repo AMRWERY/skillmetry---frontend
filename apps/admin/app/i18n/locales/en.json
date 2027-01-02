@@ -190,11 +190,9 @@
   },
   "trainees": {
     "title": "Trainees",
-    "subtitle": "Track cohort roster, evidence-backed assessment signals, assigned evaluators, and Vue.js / Nuxt.js roadmap stages.",
-    "add": "Add trainee",
+    "subtitle": "Registered candidates with their cohort, assessment signals and Vue.js / Nuxt.js roadmap stages.",
     "filters": {
       "search": "Search by name or ID…",
-      "evaluator": "Evaluator",
       "stage": "Stage",
       "cohort": "Cohort"
     },
@@ -204,7 +202,6 @@
       "assessment": "Latest Assessment",
       "signal": "Overall Signal",
       "progress": "Roadmap Progress",
-      "evaluator": "Assigned Evaluator",
       "status": "Status",
       "activity": "Last Activity",
       "actions": "Actions"
@@ -218,14 +215,12 @@
       "selectAll": "Select all trainees",
       "select": "Select {name}",
       "selected": "{n} selected",
-      "assign": "Assign evaluator",
       "export": "Export",
       "clear": "Clear"
     },
     "pendingBaseline": "Pending Baseline",
-    "unassigned": "Unassigned",
     "progressFor": "Roadmap progress for {name}",
-    "empty": "No trainees yet. Add the first one to get started.",
+    "empty": "No candidates yet. They appear here when they register.",
     "noMatch": "No trainees match these filters."
   },
   "profile": {
@@ -233,7 +228,6 @@
     "started": "Started {date}",
     "assign": "Assign Assessment",
     "edit": "Edit Profile",
-    "addNote": "Add Note",
     "empty": "No profile details for this trainee yet.",
     "timeline": "Chronological Timeline",
     "tabs": {
@@ -285,11 +279,13 @@
       "shared": "Shared with {name}"
     },
     "note": {
-      "title": "Private Evaluator Notes",
+      "title": "Private Notes",
       "staffOnly": "Staff-Only · Hidden from Trainee",
       "coaching": "Internal Coaching Note"
     },
-    "seoDescription": "Assessment results, skill evidence and roadmap progress for {name}."
+    "seoDescription": "Assessment results, skill evidence and roadmap progress for {name}.",
+    "editTitle": "Cohort and note",
+    "saved": "Saved."
   },
   "reviews": {
     "title": "Review Queue",

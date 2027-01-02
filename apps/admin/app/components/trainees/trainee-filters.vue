@@ -16,20 +16,13 @@
       />
     </label>
     <div
-      class="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:w-[680px] lg:grid-cols-4"
+      class="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:w-[520px] lg:grid-cols-3"
     >
       <VSelect
         v-model="filters.status"
         :label="t('trainees.columns.status')"
         :options="options.status"
       />
-      
-      <VSelect
-        v-model="filters.evaluator"
-        :label="t('trainees.filters.evaluator')"
-        :options="options.evaluator"
-      />
-
       <VSelect
         v-model="filters.stage"
         :label="t('trainees.filters.stage')"
@@ -52,7 +45,7 @@ import type { TraineeFilterValues } from "~/types/trainee";
 const { t } = useI18n();
 
 defineProps<{
-  options: Record<"status" | "evaluator" | "stage" | "cohort", SelectOption[]>;
+  options: Record<"status" | "stage" | "cohort", SelectOption[]>;
 }>();
 
 const filters = defineModel<TraineeFilterValues>({ required: true });

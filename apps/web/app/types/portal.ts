@@ -85,3 +85,8 @@ export interface Attempt {
   flagged: string[];
   submittedAt?: number;
 }
+
+export interface ProfileDetails {
+  cohort: string;
+  startedOn: string;
+}

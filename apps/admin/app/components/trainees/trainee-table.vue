@@ -10,13 +10,6 @@
         </p>
         <button
           type="button"
-          class="sm-btn sm-btn-secondary min-h-7"
-          @click="notBuilt"
-        >
-          {{ t("trainees.bulk.assign") }}
-        </button>
-        <button
-          type="button"
           class="sm-btn sm-btn-primary min-h-7"
           @click="assigning = true"
         >
@@ -116,10 +109,11 @@
                 }}</span>
               </td>
               <td class="px-3 py-3">
-                <bdi class="block">{{ row.assessment.name }}</bdi>
+                <bdi class="block">{{ row.assessment?.name ?? "—" }}</bdi>
                 <span
+                  v-if="row.assessment"
                   class="font-mono"
-                  :class="scoreClass(row.assessment.score)"
+                  :class="scoreClass(row.assessment?.score ?? null)"
                 >
                   <span v-if="row.assessment.score !== null"
                     ><span class="sm-num">{{ row.assessment.score }}%</span> ·
@@ -129,9 +123,9 @@
               </td>
               <td
                 class="px-3 py-3 font-semibold"
-                :class="signalClass(row.assessment.score)"
+                :class="signalClass(row.assessment?.score ?? null)"
               >
-                {{ signal(row.assessment.score) }}
+                {{ signal(row.assessment?.score ?? null) }}
               </td>
               <td class="px-3 py-3">
                 <div class="flex items-center gap-2">
@@ -147,12 +141,6 @@
                   }}</span>
                 </div>
               </td>
-              <td
-                class="px-3 py-3"
-                :class="{ 'text-content-secondary': !row.evaluator }"
-              >
-                {{ row.evaluator ?? t("trainees.unassigned") }}
-              </td>
               <td class="px-3 py-3">
                 <VBadge :tone="statusTone[row.status]">{{
                   t(`status.${row.status}`)
@@ -162,18 +150,13 @@
                 {{ formatAge(row.minutesSinceActivity, locale) }}
               </td>
               <td class="px-3 py-3 text-end">
-                <component
-                  :is="row.status === 'notAssessed' ? 'button' : NuxtLinkLocale"
-                  v-bind="
-                    row.status === 'notAssessed'
-                      ? { type: 'button', onClick: notBuilt }
-                      : { to: `/staff/trainees/${row.id}` }
-                  "
+                <nuxt-link-locale
+                  :to="`/staff/trainees/${row.id}`"
                   class="sm-btn"
                   :class="actions[row.status].class"
                 >
                   {{ t(`trainees.actions.${actions[row.status].key}`) }}
-                </component>
+                </nuxt-link-locale>
               </td>
             </tr>
           </TransitionGroup>
@@ -227,9 +210,9 @@
               </dt>
               <dd
                 class="font-semibold"
-                :class="signalClass(row.assessment.score)"
+                :class="signalClass(row.assessment?.score ?? null)"
               >
-                {{ signal(row.assessment.score) }}
+                {{ signal(row.assessment?.score ?? null) }}
               </dd>
             </div>
             <div>
@@ -244,19 +227,14 @@
             </div>
             <div>
               <dt class="text-content-secondary">
-                {{ t("trainees.columns.evaluator") }}
-              </dt>
-              <dd>{{ row.evaluator ?? t("trainees.unassigned") }}</dd>
-            </div>
-            <div>
-              <dt class="text-content-secondary">
                 {{ t("trainees.columns.assessment") }}
               </dt>
               <dd>
-                <bdi class="block">{{ row.assessment.name }}</bdi>
+                <bdi class="block">{{ row.assessment?.name ?? "—" }}</bdi>
                 <span
+                  v-if="row.assessment"
                   class="font-mono"
-                  :class="scoreClass(row.assessment.score)"
+                  :class="scoreClass(row.assessment?.score ?? null)"
                 >
                   <span v-if="row.assessment.score !== null"
                     ><span class="sm-num">{{ row.assessment.score }}%</span> ·
@@ -274,18 +252,13 @@
               </dd>
             </div>
           </dl>
-          <component
-            :is="row.status === 'notAssessed' ? 'button' : NuxtLinkLocale"
-            v-bind="
-              row.status === 'notAssessed'
-                ? { type: 'button', onClick: notBuilt }
-                : { to: `/staff/trainees/${row.id}` }
-            "
+          <nuxt-link-locale
+            :to="`/staff/trainees/${row.id}`"
             class="sm-btn w-full"
             :class="actions[row.status].class"
           >
             {{ t(`trainees.actions.${actions[row.status].key}`) }}
-          </component>
+          </nuxt-link-locale>
         </li>
       </TransitionGroup>
     </template>
@@ -303,7 +276,6 @@
 </template>
 
 <script lang="ts" setup>
-import { NuxtLinkLocale } from "#components";
 import type { Trainee, TraineeStatus } from "~/types/trainee";
 
 const { t, locale } = useI18n();
@@ -322,7 +294,6 @@ const columns = [
   "assessment",
   "signal",
   "progress",
-  "evaluator",
   "status",
   "activity",
   "actions",
@@ -339,7 +310,7 @@ const actions: Record<TraineeStatus, { key: string; class: string }> = {
   awaitingApproval: { key: "review", class: "sm-btn-primary" },
   needsCalibration: { key: "review", class: "sm-btn-primary" },
   active: { key: "inspect", class: "sm-btn-secondary" },
-  notAssessed: { key: "assign", class: "sm-btn-secondary" },
+  notAssessed: { key: "inspect", class: "sm-btn-secondary" },
 };
 
 const signal = (score: number | null) =>

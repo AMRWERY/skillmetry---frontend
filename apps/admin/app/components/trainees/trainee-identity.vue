@@ -11,7 +11,7 @@
       <span
         class="block whitespace-nowrap font-mono text-[11px] font-normal text-content-secondary"
       >
-        <bdi>{{ id }}</bdi> · <bdi>{{ cohort }}</bdi>
+        <bdi>{{ candidateCode(id) }}</bdi><template v-if="cohort"> · <bdi>{{ cohort }}</bdi></template>
       </span>
     </span>
   </div>

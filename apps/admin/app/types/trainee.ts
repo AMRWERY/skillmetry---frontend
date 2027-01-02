@@ -10,14 +10,14 @@ export interface Trainee {
   cohort: string;
   /** null until the baseline diagnostic places the trainee. */
   stage: { number: number; name: string } | null;
+  /** null until the candidate has been given an assessment. */
   assessment: {
     name: string;
     score: number | null;
     verified: number;
     expected: number;
-  };
+  } | null;
   roadmapProgress: number | null;
-  evaluator: string | null;
   status: TraineeStatus;
   minutesSinceActivity: number;
 }
@@ -25,7 +25,6 @@ export interface Trainee {
 export interface TraineeFilterValues {
   search: string;
   status: string;
-  evaluator: string;
   stage: string;
   cohort: string;
 }

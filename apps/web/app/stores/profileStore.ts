@@ -1,8 +1,20 @@
 import type { AuthResult } from "@skillmetry/core/types/auth";
+import type { ProfileDetails } from "~/types/portal";
 
 /** The trainee's name lives on the account. The photo is too big for a cookie, so it stays in localStorage. */
 export const useProfileStore = defineStore("profile", () => {
   const auth = useAuthStore();
+  const base = useRuntimeConfig().public.apiBaseUrl;
+  /** What the admin keeps about this candidate; null until loaded. */
+  const details = ref<ProfileDetails | null>(null);
+  const loadDetails = async () => {
+    details.value = null;
+    try {
+      details.value = (await $fetch<{ profile: ProfileDetails }>(`${base}/auth/profile`)).profile;
+    } catch {
+      // The page shows a dash; the rest of the profile still works.
+    }
+  };
   // initOnMounted: the server cannot read localStorage, so hydrate with the defaults first.
   const saved = useLocalStorage<{ owner: string; avatar: string }>(
     "skillmetry_profile",
@@ -26,5 +38,5 @@ export const useProfileStore = defineStore("profile", () => {
     saved.value = { owner: "", avatar: "" };
   };
 
-  return { name, email, avatar, setName, setAvatar, reset };
+  return { details, loadDetails, name, email, avatar, setName, setAvatar, reset };
 });

@@ -87,10 +87,10 @@
 
 <script lang="ts" setup>
 import type { SkillId } from "@skillmetry/core/types/learning";
-import { trainees } from "~/mocks/trainee.mock";
 
 const { t } = useI18n();
 const store = useCourseStore();
+const candidates = useCandidateStore();
 const reviews = useReviewStore();
 const { show } = useToastStore();
 
@@ -106,6 +106,7 @@ const invalid = ref(false);
 
 watch(open, (value) => {
   if (!value) return;
+  void candidates.load();
   courses.value = [...(props.courseIds ?? [])];
   selected.value = [...(props.traineeIds ?? [])];
   reason.value = "";
@@ -113,10 +114,11 @@ watch(open, (value) => {
   invalid.value = false;
 });
 
-const cohorts = [...new Set(trainees.map((x) => x.cohort))].sort();
+const trainees = computed(() => candidates.candidates);
+const cohorts = computed(() => [...new Set(trainees.value.map((x) => x.cohort).filter(Boolean))].sort());
 
 const addCohort = (cohort: string) => {
-  const ids = trainees.filter((x) => x.cohort === cohort).map((x) => x.id);
+  const ids = trainees.value.filter((x) => x.cohort === cohort).map((x) => x.id);
   selected.value = [...new Set([...selected.value, ...ids])];
 };
 
