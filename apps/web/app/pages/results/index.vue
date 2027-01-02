@@ -6,12 +6,7 @@
       {{ t("assessments.loadFailed") }}
     </p>
     <p v-if="waiting" class="mb-4 rounded-lg bg-info/15 p-4 text-sm">{{ t("results.pending") }}</p>
-    <p
-      v-if="!store.failure && !store.results.length"
-      class="sm-card p-10 text-center text-sm text-content-secondary"
-    >
-      {{ t("results.empty") }}
-    </p>
+    <VEmptyState v-if="!store.failure && !store.results.length" class="sm-card" icon="material-symbols:bar-chart" :message="t('results.empty')" />
 
     <template v-else-if="store.results.length">
       <section class="sm-card p-5">

@@ -1,10 +1,5 @@
 <template>
-  <p
-    v-if="!courses.length"
-    class="sm-card p-12 text-center text-sm text-content-secondary"
-  >
-    {{ t("courses.empty") }}
-  </p>
+  <VEmptyState v-if="!courses.length" class="sm-card" icon="material-symbols:menu-book-outline" :message="t('courses.empty')" />
   <TransitionGroup
     v-else
     tag="ul"

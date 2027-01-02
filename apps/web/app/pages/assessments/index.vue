@@ -5,9 +5,7 @@
     <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
       {{ t("assessments.loadFailed") }}
     </p>
-    <p v-else-if="!store.assessments.length" class="sm-card p-10 text-center text-sm text-content-secondary">
-      {{ t("assessments.empty") }}
-    </p>
+    <VEmptyState v-else-if="!store.assessments.length" class="sm-card" icon="material-symbols:quiz-outline" :message="t('assessments.empty')" />
 
     <ul v-else class="sm-stagger grid gap-4">
       <li

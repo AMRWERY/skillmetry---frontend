@@ -1,7 +1,7 @@
 <template>
   <VDialog v-model="open" :title="t('assessments.addQuestions')">
     <search-field v-model="search" :label="t('questions.search')" />
-    <p v-if="!rows.length" class="py-6 text-center text-xs">{{ t("assessments.noQuestions") }}</p>
+    <VEmptyState v-if="!rows.length" icon="material-symbols:quiz-outline" compact :message="t('assessments.noQuestions')" />
     <ul v-else class="mt-3 max-h-[45vh] space-y-1 overflow-y-auto">
       <li v-for="question in rows" :key="question.id">
         <label class="flex items-start gap-2 rounded-lg p-2 text-xs hover:bg-surface-hover">

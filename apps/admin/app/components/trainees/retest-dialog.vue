@@ -29,7 +29,7 @@
         </div>
       </template>
       <template v-else>
-        <p v-if="!choices.length" class="text-sm">{{ t("tests.noCourses") }}</p>
+        <VEmptyState v-if="!choices.length" icon="material-symbols:menu-book-outline" compact :message="t('tests.noCourses')" />
         <label
           v-for="choice in choices"
           :key="choice.id"

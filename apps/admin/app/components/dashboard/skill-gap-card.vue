@@ -16,9 +16,7 @@
       </button>
     </div>
 
-    <p v-if="!gaps.length" class="mt-4 text-sm text-content-secondary">
-      {{ t("dashboard.gaps.empty") }}
-    </p>
+    <VEmptyState v-if="!gaps.length" icon="material-symbols:trending-up" compact :message="t('dashboard.gaps.empty')" />
     <ul v-else class="mt-4 space-y-4">
       <li v-for="gap in gaps" :key="gap.skill">
         <div class="flex justify-between gap-2 text-xs">

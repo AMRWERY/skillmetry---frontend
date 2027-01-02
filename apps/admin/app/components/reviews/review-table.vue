@@ -1,11 +1,6 @@
 <template>
   <section class="sm-card overflow-hidden">
-    <p
-      v-if="!rows.length"
-      class="px-4 py-12 text-center text-sm text-content-secondary"
-    >
-      {{ t("reviews.empty") }}
-    </p>
+    <VEmptyState v-if="!rows.length" icon="material-symbols:fact-check-outline" :message="t('reviews.empty')" />
     <TransitionGroup v-else tag="ul" name="sm-list" class="divide-y divide-border">
       <li
         v-for="row in rows"

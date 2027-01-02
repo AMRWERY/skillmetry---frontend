@@ -34,11 +34,9 @@
             <trainee-tests :trainee-id="candidate.id" />
           </template>
           <trainee-courses v-else-if="tab === 'courses'" :trainee-id="candidate.id" />
-          <p v-else-if="tab !== 'overview'" class="sm-card p-10 text-center text-sm text-content-secondary">
-            {{ t("common.notBuilt") }}
-          </p>
+          <VEmptyState v-else-if="tab !== 'overview'" class="sm-card" icon="material-symbols:construction" :message="t('common.notBuilt')" />
           <template v-else>
-            <p class="sm-card p-10 text-center text-sm text-content-secondary">{{ t("profile.empty") }}</p>
+            <VEmptyState class="sm-card" icon="material-symbols:analytics-outline" :message="t('profile.empty')" />
             <trainee-notes :name="candidate.name" :note="candidate.note" />
           </template>
         </div>

@@ -12,9 +12,7 @@
       }}</span>
     </div>
 
-    <p v-if="!items.length" class="mt-4 text-sm text-content-secondary">
-      {{ t("dashboard.activity.empty") }}
-    </p>
+    <VEmptyState v-if="!items.length" icon="material-symbols:history" compact :message="t('dashboard.activity.empty')" />
     <ul v-else class="mt-2 divide-y divide-border">
       <li v-for="item in items" :key="item.id" class="flex gap-3 py-3">
         <span

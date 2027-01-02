@@ -5,12 +5,7 @@
     <p v-if="store.failure" class="sm-card mb-4 p-5 text-sm text-danger" role="alert">
       {{ t("assessments.loadFailed") }}
     </p>
-    <p
-      v-if="!store.failure && !store.rows.length"
-      class="sm-card p-10 text-center text-sm text-content-secondary"
-    >
-      {{ t("courses.empty") }}
-    </p>
+    <VEmptyState v-if="!store.failure && !store.rows.length" class="sm-card" icon="material-symbols:menu-book-outline" :message="t('courses.empty')" />
     <ul class="sm-stagger grid gap-4">
       <li v-for="row in store.rows" :key="row.id">
         <course-card :row="row" @status="setStatus(row.id, $event)" />

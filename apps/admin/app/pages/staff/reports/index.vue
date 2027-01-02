@@ -19,9 +19,7 @@
       {{ t("reports.asOf", { date: formatDate(today, locale) }) }} · {{ t("reports.disclaimer") }}
     </p>
 
-    <p v-if="!rows.length" class="sm-card px-4 py-12 text-center text-sm text-content-secondary">
-      {{ t("reports.empty") }}
-    </p>
+    <VEmptyState v-if="!rows.length" class="sm-card" icon="material-symbols:bar-chart" :message="t('reports.empty')" />
     <div v-else class="grid gap-4 lg:grid-cols-2">
       <report-section v-for="section in sections" :key="section.key" :title="t(`reports.sections.${section.key}`)" :bars="section.bars" />
     </div>

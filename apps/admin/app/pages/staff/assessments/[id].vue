@@ -37,9 +37,7 @@
           </label>
         </div>
 
-        <p v-if="!content.sections.length" class="sm-card p-8 text-center text-sm text-content-secondary">
-          {{ t("assessments.noSections") }}
-        </p>
+        <VEmptyState v-if="!content.sections.length" class="sm-card" icon="material-symbols:playlist-add" :message="t('assessments.noSections')" />
         <section v-for="(section, index) in content.sections" :key="section.id" class="sm-card grid gap-3 p-4">
           <div class="flex flex-wrap items-center gap-2">
             <input v-model="section.title" maxlength="100" class="sm-input min-w-0 flex-1 font-bold" dir="auto" :aria-label="t('assessments.form.sectionTitle')" />

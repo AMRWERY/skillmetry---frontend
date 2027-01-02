@@ -1,10 +1,5 @@
 <template>
-  <p
-    v-if="!tests.length"
-    class="sm-card p-10 text-center text-sm text-content-secondary"
-  >
-    {{ t("tests.empty") }}
-  </p>
+  <VEmptyState v-if="!tests.length" class="sm-card" icon="material-symbols:quiz-outline" :message="t('tests.empty')" />
   <div v-else class="space-y-4">
     <section v-for="test in tests" :key="test.id" class="sm-card p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">

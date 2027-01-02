@@ -53,9 +53,8 @@
           <tr v-if="!rows.length">
             <td
               :colspan="columns.length"
-              class="px-4 py-8 text-center text-content-secondary"
-            >
-              {{ t("cohort.matrix.empty") }}
+             >
+              <VEmptyState icon="material-symbols:group-outline" :message="t('cohort.matrix.empty')" />
             </td>
           </tr>
           <tr

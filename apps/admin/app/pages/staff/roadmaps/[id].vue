@@ -21,9 +21,7 @@
           {{ t("roadmaps.form.name") }}
           <input v-model="content.name" class="sm-input" dir="auto" maxlength="100" />
         </label>
-        <p v-if="!content.modules.length" class="sm-card p-4 text-center text-xs text-content-secondary">
-          {{ t("roadmaps.noModules") }}
-        </p>
+        <VEmptyState v-if="!content.modules.length" icon="material-symbols:route" compact :message="t('roadmaps.noModules')" />
         <ol class="space-y-2">
           <li v-for="(item, index) in content.modules" :key="item.id" class="sm-card flex flex-wrap items-center gap-2 p-2">
             <span class="sm-num text-xs text-content-secondary">{{ index + 1 }}</span>

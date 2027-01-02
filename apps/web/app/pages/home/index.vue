@@ -27,7 +27,7 @@
             >{{ t("home.open") }}</nuxt-link-locale
           >
         </template>
-        <p v-else class="mt-3 text-sm">{{ t("home.allDone") }}</p>
+        <VEmptyState v-else icon="material-symbols:task-alt" compact :message="t('home.allDone')" />
       </article>
 
       <article class="sm-card p-5">
@@ -80,7 +80,7 @@
             }}</VBadge>
           </li>
         </ul>
-        <p v-else class="mt-2 text-sm">{{ t("home.noCourses") }}</p>
+        <VEmptyState v-else icon="material-symbols:menu-book-outline" compact :message="t('home.noCourses')" />
         <p v-if="nextRetest" class="mt-3 text-xs text-content-secondary">
           {{ t("learning.retest.label") }} ·
           <bdi>{{ nextRetest.title }}</bdi> ·

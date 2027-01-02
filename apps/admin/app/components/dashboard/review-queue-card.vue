@@ -15,12 +15,7 @@
       </nuxt-link-locale>
     </div>
 
-    <p
-      v-if="!reviews.length"
-      class="border-t border-border p-5 text-sm text-content-secondary"
-    >
-      {{ t("dashboard.queue.empty") }}
-    </p>
+    <VEmptyState v-if="!reviews.length" icon="material-symbols:fact-check-outline" compact :message="t('dashboard.queue.empty')" />
     <ul v-else class="flex-1">
       <li
         v-for="review in reviews"

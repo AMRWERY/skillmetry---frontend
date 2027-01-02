@@ -11,12 +11,7 @@
         }}
       </button>
     </div>
-    <p
-      v-if="!rows.length"
-      class="sm-card p-10 text-center text-sm text-content-secondary"
-    >
-      {{ t("assigned.empty") }}
-    </p>
+    <VEmptyState v-if="!rows.length" class="sm-card" icon="material-symbols:menu-book-outline" :message="t('assigned.empty')" />
     <ul v-else class="space-y-3">
       <li v-for="row in rows" :key="row.id" class="sm-card space-y-2 p-5">
         <div class="flex flex-wrap items-center justify-between gap-2">

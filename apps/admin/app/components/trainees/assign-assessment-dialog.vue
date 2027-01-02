@@ -1,6 +1,6 @@
 <template>
   <VDialog v-model="open" class="w-[min(92vw,28rem)]!" :title="t('profile.assign')">
-    <p v-if="loaded && !choices.length" class="p-1 text-xs">{{ t("assignment.none") }}</p>
+    <VEmptyState v-if="loaded && !choices.length" icon="material-symbols:assignment-outline" compact :message="t('assignment.none')" />
     <div v-else class="space-y-3 p-1">
       <label class="grid gap-1 text-xs font-semibold text-content">
         {{ t("assignment.assessment") }}

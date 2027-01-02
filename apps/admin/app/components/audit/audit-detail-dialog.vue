@@ -6,7 +6,7 @@
         {{ entry.actor }} · {{ t(`audit.actions.${entry.action}`) }} ·
         <bdi>{{ entry.requestId }}</bdi>
       </p>
-      <p v-if="!changes.length" class="mt-3 text-xs">{{ t("audit.noChanges") }}</p>
+      <VEmptyState v-if="!changes.length" icon="material-symbols:difference-outline" compact :message="t('audit.noChanges')" />
       <dl v-else class="mt-3 max-h-[50vh] space-y-2 overflow-y-auto">
         <div v-for="change in changes" :key="change.field" class="rounded-lg border border-border p-2 text-xs">
           <dt class="font-bold text-content" dir="ltr">{{ change.field }}</dt>

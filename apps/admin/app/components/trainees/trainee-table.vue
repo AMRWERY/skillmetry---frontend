@@ -32,12 +32,7 @@
       </div>
     </Transition>
 
-    <p
-      v-if="!rows.length"
-      class="px-4 py-10 text-center text-sm text-content-secondary"
-    >
-      {{ emptyText }}
-    </p>
+    <VEmptyState v-if="!rows.length" icon="material-symbols:group-outline" :message="emptyText" />
 
     <template v-else>
       <!-- Wide screens: table. Narrow screens: the stacked list below. -->

@@ -1,12 +1,7 @@
 <template>
   <!-- Stacked below lg; on a narrow desktop a wide table scrolls inside its card. -->
   <section class="sm-card overflow-x-auto">
-    <p
-      v-if="!rows.length"
-      class="px-4 py-12 text-center text-sm text-content-secondary"
-    >
-      {{ empty }}
-    </p>
+    <VEmptyState v-if="!rows.length" icon="material-symbols:inbox-outline" :message="empty" />
     <table v-else class="block w-full text-start text-xs lg:table">
       <thead class="sr-only lg:not-sr-only lg:table-header-group">
         <tr class="lg:border-b lg:border-border">

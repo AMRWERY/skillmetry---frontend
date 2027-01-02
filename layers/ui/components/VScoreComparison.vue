@@ -1,7 +1,5 @@
 <template>
-  <p v-if="!rows.length" class="text-sm text-content-secondary">
-    {{ t("comparison.empty") }}
-  </p>
+  <VEmptyState v-if="!rows.length" icon="material-symbols:compare-arrows" compact :message="t('comparison.empty')" />
   <div v-else class="overflow-x-auto">
     <table class="w-full text-xs">
       <thead class="border-b border-border text-content-secondary">
