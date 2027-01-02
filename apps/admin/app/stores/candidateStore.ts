@@ -1,4 +1,5 @@
 import type { AuthResult } from "@skillmetry/core/types/auth";
+import type { CandidateAssignment } from "~/types/assessment";
 import type { Candidate, CandidateChanges, CandidateDetail } from "~/types/candidate";
 import type { Trainee } from "~/types/trainee";
 
@@ -10,6 +11,7 @@ export const useCandidateStore = defineStore("candidate", () => {
   const request = useRequestFetch();
   const candidates = ref<Candidate[]>([]);
   const current = ref<CandidateDetail | null>(null);
+  const assignments = ref<CandidateAssignment[]>([]);
   const loaded = ref(false);
   /** Why the last load failed; "" when it did not. */
   const failure = ref("");
@@ -46,8 +48,10 @@ export const useCandidateStore = defineStore("candidate", () => {
 
   const open = (id: string) => {
     current.value = null;
+    assignments.value = [];
     return attempt(async () => {
       current.value = (await request<{ candidate: CandidateDetail }>(`${base}/${encodeURIComponent(id)}`)).candidate;
+      assignments.value = (await request<{ assignments: CandidateAssignment[] }>(`${base}/${encodeURIComponent(id)}/assignments`)).assignments;
     });
   };
 
@@ -61,5 +65,15 @@ export const useCandidateStore = defineStore("candidate", () => {
     }
   };
 
-  return { candidates, rows, current, loaded, failure, load, open, save };
+  const assign = async (id: string, assessmentId: string, dueOn: string): Promise<AuthResult> => {
+    try {
+      const body = { assessmentId, dueOn };
+      assignments.value = (await $fetch<{ assignments: CandidateAssignment[] }>(`${base}/${id}/assignments`, { method: "POST", body })).assignments;
+      return { ok: true };
+    } catch (error) {
+      return fail(error);
+    }
+  };
+
+  return { assignments, assign, candidates, rows, current, loaded, failure, load, open, save };
 });

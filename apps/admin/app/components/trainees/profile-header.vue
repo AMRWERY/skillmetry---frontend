@@ -24,13 +24,14 @@
       <button type="button" class="sm-btn sm-btn-secondary" @click="assigning = true">
         <Icon name="material-symbols:menu-book-outline" class="size-4" />{{ t("courses.assign") }}
       </button>
-      <button type="button" class="sm-btn sm-btn-secondary" @click="notBuilt">
+      <button type="button" class="sm-btn sm-btn-secondary" @click="testing = true">
         <Icon name="material-symbols:assignment-add-outline" class="size-4" />{{ t("profile.assign") }}
       </button>
       <button type="button" class="sm-btn sm-btn-primary" @click="editing = true">
         <Icon name="material-symbols:edit-outline" class="size-4" />{{ t("profile.edit") }}
       </button>
     </div>
+    <assign-assessment-dialog v-model="testing" :candidate-id="candidate.id" />
     <assign-dialog v-model="assigning" :trainee-ids="[candidate.id]" />
     <candidate-dialog v-model="editing" :candidate="candidate" />
   </section>
@@ -40,10 +41,10 @@
 import type { CandidateDetail } from "~/types/candidate";
 
 const { t, locale } = useI18n();
-const { notBuilt } = useToastStore();
 
 defineProps<{ candidate: CandidateDetail }>();
 
 const assigning = ref(false);
 const editing = ref(false);
+const testing = ref(false);
 </script>

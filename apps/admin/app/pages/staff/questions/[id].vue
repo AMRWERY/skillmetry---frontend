@@ -10,6 +10,9 @@
       <VBadge :tone="locked ? 'success' : 'neutral'">{{ t(`questions.status.${saved?.status ?? "draft"}`) }}</VBadge>
     </page-heading>
     <skill-catalog-notice />
+    <p v-if="store.failure" class="rounded-lg bg-danger/10 p-3 text-xs text-danger" role="alert">
+      {{ t(authErrorKey(store.failure)) }}
+    </p>
     <p v-if="locked" class="rounded-lg bg-info/15 p-3 text-xs">{{ t("questions.locked") }}</p>
 
     <fieldset class="grid gap-5 lg:grid-cols-[1fr_20rem]" :disabled="locked">
@@ -129,7 +132,7 @@ const saved = computed(() => store.find(form.value.id));
 const locked = computed(() => ["published", "archived"].includes(saved.value?.status ?? ""));
 
 const blank = (): BankQuestion => ({
-  id: `q-${Date.now()}`,
+  id: "",
   title: "",
   prompt: "",
   type: "single",
@@ -157,6 +160,7 @@ const form = ref<BankQuestion>(existing ? JSON.parse(JSON.stringify(existing)) :
 const tags = ref(form.value.tags.join(", "));
 const issues = ref<QuestionIssue[]>([]);
 const previewing = ref(false);
+const saving = ref(false);
 
 const hasOptions = computed(() => ["single", "multiple", "trueFalse"].includes(form.value.type));
 
@@ -173,10 +177,15 @@ const submit = async (status?: QuestionStatus) => {
   form.value.tags = tags.value.split(",").map((tag) => tag.trim()).filter(Boolean);
   const target = status ?? saved.value?.status ?? "draft";
   issues.value = saveIssues(form.value, target);
-  if (issues.value.length || !store.saveDraft(form.value, target)) return;
-  if (status) store.move(form.value.id, status);
+  if (issues.value.length || saving.value) return;
+  saving.value = true;
+  const result = await store.saveDraft(form.value, target);
+  saving.value = false;
+  if (!result.ok) return show(t(authErrorKey(result.code)));
+  form.value.id = result.id!;
+  form.value.status = target;
   show(t("common.saved"));
-  if (isNew) await navigateTo(localePath(`/staff/questions/${form.value.id}`), { replace: true });
+  if (isNew) await navigateTo(localePath(`/staff/questions/${result.id}`), { replace: true });
 };
 
 // Removing a ticked option must not leave a hidden answer behind.
@@ -188,12 +197,18 @@ watch(
 );
 
 const copy = async () => {
-  const created = store.copyAsDraft(form.value.id);
+  const created = await store.copyAsDraft(form.value.id);
   if (created) await navigateTo(localePath(`/staff/questions/${created}`));
 };
 const archive = () => store.move(form.value.id, "archived");
 
-definePageMeta({ layout: "staff", crumbs: ["nav.questionBank"], key: (route) => String(route.params.id) });
+definePageMeta({
+  layout: "staff",
+  crumbs: ["nav.questionBank"],
+  key: (route) => String(route.params.id),
+  // Loaded before the page copies the question into its form.
+  middleware: () => useQuestionStore().load(),
+});
 
 useSeoMeta({
   title: () => t("questions.editorTitle"),

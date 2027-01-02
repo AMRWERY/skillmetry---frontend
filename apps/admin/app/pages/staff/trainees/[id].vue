@@ -29,7 +29,10 @@
           :aria-labelledby="`tab-${tab}`"
           class="space-y-5"
         >
-          <trainee-tests v-if="tab === 'assessments'" :trainee-id="candidate.id" />
+          <template v-if="tab === 'assessments'">
+            <trainee-assignments />
+            <trainee-tests :trainee-id="candidate.id" />
+          </template>
           <trainee-courses v-else-if="tab === 'courses'" :trainee-id="candidate.id" />
           <p v-else-if="tab !== 'overview'" class="sm-card p-10 text-center text-sm text-content-secondary">
             {{ t("common.notBuilt") }}

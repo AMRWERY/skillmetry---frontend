@@ -649,7 +649,9 @@
       "noSections": "Add at least one section.",
       "emptySection": "Every section needs a question.",
       "unpublishedQuestion": "Remove questions that are not published."
-    }
+    },
+    "default": "Default for new candidates",
+    "makeDefault": "Make default"
   },
   "roadmaps": {
     "title": "Roadmaps",
@@ -804,5 +806,13 @@
       "requested": "Requested",
       "actions": "Actions"
     }
+  },
+  "assignment": {
+    "assessment": "Assessment",
+    "heading": "Assigned assessments",
+    "empty": "Nothing assigned yet.",
+    "invalid": "Pick an assessment and a date from today on.",
+    "duplicate": "This candidate already has that assessment.",
+    "done": "Assessment assigned."
   }
 }

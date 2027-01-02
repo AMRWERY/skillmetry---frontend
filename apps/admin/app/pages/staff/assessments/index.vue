@@ -7,11 +7,24 @@
       </button>
     </page-heading>
 
+    <p v-if="store.failure" class="rounded-lg bg-danger/10 p-3 text-xs text-danger" role="alert">
+      {{ t(authErrorKey(store.failure)) }}
+    </p>
+
     <VDataTable :columns="columns" :rows="rows" :empty="t('assessments.empty')">
       <template #name="{ row }">
         <nuxt-link-locale :to="`/staff/assessments/${row.id}`" class="font-semibold text-primary" dir="auto">
           {{ row.name || t("common.untitled") }}
         </nuxt-link-locale>
+        <VBadge v-if="row.isDefault" class="ms-2" tone="info">{{ t("assessments.default") }}</VBadge>
+        <button
+          v-else-if="row.canBeDefault"
+          type="button"
+          class="ms-2 cursor-pointer text-xs font-semibold text-primary"
+          @click="store.setDefault(row.id)"
+        >
+          {{ t("assessments.makeDefault") }}
+        </button>
       </template>
       <template #status="{ row }">
         <VBadge :tone="row.publishedOn ? 'success' : 'neutral'">{{
@@ -44,6 +57,8 @@ const rows = computed(() =>
     const version = latest(doc);
     return {
       id: doc.id,
+      isDefault: doc.isDefault,
+      canBeDefault: doc.versions.some((item) => item.publishedOn),
       name: version.content.name,
       version: version.number,
       publishedOn: version.publishedOn,
@@ -52,9 +67,19 @@ const rows = computed(() =>
   }),
 );
 
-const create = () => navigateTo(localePath(`/staff/assessments/${store.create()}`));
+const create = async () => {
+  const id = await store.create();
+  if (id) await navigateTo(localePath(`/staff/assessments/${id}`));
+};
 
-definePageMeta({ layout: "staff", crumbs: ["nav.assessmentBuilder"] });
+definePageMeta({
+  layout: "staff",
+  crumbs: ["nav.assessmentBuilder"],
+  middleware: async () => {
+    await useQuestionStore().load();
+    await useAssessmentStore().load();
+  },
+});
 
 useSeoMeta({
   title: () => t("assessments.title"),

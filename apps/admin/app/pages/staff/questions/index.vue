@@ -7,6 +7,9 @@
       </nuxt-link-locale>
     </page-heading>
     <skill-catalog-notice />
+    <p v-if="store.failure" class="rounded-lg bg-danger/10 p-3 text-xs text-danger" role="alert">
+      {{ t(authErrorKey(store.failure)) }}
+    </p>
 
     <div class="sm-card flex flex-wrap items-center gap-3 p-4">
       <VSelect v-model="skill" :label="t('questions.columns.skills')" :options="skillOptions" />
@@ -121,11 +124,15 @@ const openPreview = (question: BankQuestion) => {
 };
 
 const copy = async (id: string) => {
-  const created = store.copyAsDraft(id);
+  const created = await store.copyAsDraft(id);
   if (created) await navigateTo(localePath(`/staff/questions/${created}`));
 };
 
-definePageMeta({ layout: "staff", crumbs: ["nav.questionBank"] });
+definePageMeta({
+  layout: "staff",
+  crumbs: ["nav.questionBank"],
+  middleware: () => useQuestionStore().load(),
+});
 
 useSeoMeta({
   title: () => t("questions.title"),

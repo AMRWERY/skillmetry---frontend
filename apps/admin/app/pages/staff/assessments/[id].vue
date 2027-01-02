@@ -14,6 +14,9 @@
       </button>
     </page-heading>
     <skill-catalog-notice />
+    <p v-if="store.failure" class="rounded-lg bg-danger/10 p-3 text-xs text-danger" role="alert">
+      {{ t(authErrorKey(store.failure)) }}
+    </p>
     <p v-if="locked" class="rounded-lg bg-info/15 p-3 text-xs">{{ t("versions.locked") }}</p>
     <issue-list :messages="issues.map((issue) => t(`assessments.issues.${issue}`))" />
 
@@ -152,22 +155,31 @@ const previewOf = (ids: string[]) =>
     return question ? [toPreview(question)] : [];
   });
 
-const publish = () => {
+const publish = async () => {
   if (!content.value) return;
   issues.value = assessmentIssues(content.value, questions.questions);
-  if (issues.value.length || !store.publish(id)) return;
+  if (issues.value.length || !(await store.publish(id))) return;
   load();
   show(t("versions.publishedToast"));
 };
 
-const startDraft = () => {
-  store.startDraft(id);
+const startDraft = async () => {
+  await store.startDraft(id);
   shown.value = latest(doc.value!).number;
 };
 
-onBeforeUnmount(() => store.endEdit(id));
+onBeforeUnmount(() => void store.endEdit(id));
 
-definePageMeta({ layout: "staff", crumbs: ["nav.assessmentBuilder"], key: (route) => route.path });
+definePageMeta({
+  layout: "staff",
+  crumbs: ["nav.assessmentBuilder"],
+  key: (route) => route.path,
+  // Loaded before the page copies the version into its form.
+  middleware: async () => {
+    await useQuestionStore().load();
+    await useAssessmentStore().load();
+  },
+});
 
 useSeoMeta({
   title: () => content.value?.name || t("assessments.title"),
