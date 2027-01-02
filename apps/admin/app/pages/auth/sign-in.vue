@@ -25,7 +25,7 @@
           {{ t("auth.signIn.forgot") }}
         </nuxt-link-locale>
       </div>
-      <VSubmitButton :loading="loading">{{ t("auth.signIn.submit") }}</VSubmitButton>
+      <VSubmitButton :loading="loading" :loading-label="t('busy.signingIn')">{{ t("auth.signIn.submit") }}</VSubmitButton>
     </form>
 
   </section>
@@ -52,7 +52,7 @@ const [password] = defineField("password");
 const onSubmit = handleSubmit(async (form) => {
   loading.value = true;
   failure.value = "";
-  const result = await auth.signIn(form.email, form.password);
+  const result = await atLeast(auth.signIn(form.email, form.password));
   loading.value = false;
   if (!result.ok) return (failure.value = result.code);
   await navigateTo(localePath("/staff"));

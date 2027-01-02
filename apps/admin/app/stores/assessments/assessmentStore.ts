@@ -118,7 +118,7 @@ export const useAssessmentStore = defineStore("assessment", () => {
     try {
       await endEdit(id);
       if (autosave.has(id)) return false;
-      const next = await change(`/${id}/publish`, "POST");
+      const next = await atLeast(change(`/${id}/publish`, "POST"));
       if (!next) return false;
       replace(next);
       log("published", next);

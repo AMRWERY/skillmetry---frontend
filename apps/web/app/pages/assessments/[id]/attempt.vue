@@ -130,8 +130,8 @@
           <button type="button" class="sm-btn sm-btn-secondary" @click="confirming = false">
             {{ t("runner.keepGoing") }}
           </button>
-          <button type="button" class="sm-btn sm-btn-primary" @click="submit">
-            {{ t("runner.submit") }}
+          <button type="button" class="sm-btn sm-btn-primary" @click="submit" :disabled="!!busy"><VLoadingSpinner v-if="busy" />
+            {{ busy ? t("busy.submitting") : t("runner.submit") }}
           </button>
         </template>
       </VDialog>
@@ -144,6 +144,7 @@ const { t } = useI18n();
 const route = useRoute();
 const store = useAttemptStore();
 const assessments = useAssessmentStore();
+const { busy, run } = useBusy();
 
 const title = computed(() => assessments.find(String(route.params.id))?.title ?? "");
 const attempt = computed(() => store.attempt);
@@ -165,8 +166,10 @@ const navigatorLabel = (id: string, position: number) => {
 };
 
 const submit = async () => {
+  await run("submit", async () => {
+    submitFailed.value = !(await atLeast(store.submit())).ok;
+  });
   confirming.value = false;
-  submitFailed.value = !(await store.submit()).ok;
 };
 
 onBeforeRouteLeave(() => {

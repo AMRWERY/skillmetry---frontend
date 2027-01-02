@@ -82,8 +82,8 @@
         </template>
         <template v-else>
           <p v-if="missing.length" class="text-xs text-danger" role="alert">{{ t("reviews.gaps") }}</p>
-          <button type="button" class="sm-btn sm-btn-primary min-h-11 w-full" :disabled="publishing" @click="publish">
-            <Icon name="material-symbols:publish" class="sm-arrow-up size-4" />{{ t("reviews.publish") }}
+          <button type="button" class="sm-btn sm-btn-primary min-h-11 w-full" :disabled="publishing" @click="publish"><VLoadingSpinner v-if="publishing" />
+            <Icon v-if="!(publishing)" name="material-symbols:publish" class="sm-arrow-up size-4" />{{ publishing ? t("busy.publishing") : t("reviews.publish") }}
           </button>
         </template>
       </aside>
@@ -159,7 +159,7 @@ const publish = async () => {
   tried.value = true;
   if (unmarkedQuestions(review.value!.questions, draft.value).length) return;
   publishing.value = true;
-  const result = await store.publish(review.value!.id, draft.value);
+  const result = await atLeast(store.publish(review.value!.id, draft.value));
   publishing.value = false;
   show(result.ok ? t("reviews.publishedToast") : t(authErrorKey(result.code)));
 };

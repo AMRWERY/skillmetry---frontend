@@ -703,17 +703,11 @@
   },
   "settings": {
     "title": "الإعدادات",
-    "subtitle": "المؤسسة والمظهر والإشعارات.",
-    "appearance": "المظهر",
-    "language": "اللغة",
+    "subtitle": "المؤسسة والإشعارات والأمان.",
     "organization": "المؤسسة",
     "organizationName": "اسم المؤسسة",
     "organizationError": "أدخل اسم المؤسسة.",
     "notifications": "الإشعارات داخل التطبيق",
-    "theme": {
-      "dark": "داكن",
-      "light": "فاتح"
-    },
     "notify": {
       "assignment": "تكليف جديد",
       "review": "مراجعة منتظرة",

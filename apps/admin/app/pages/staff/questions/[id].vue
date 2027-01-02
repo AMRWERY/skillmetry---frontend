@@ -80,20 +80,20 @@
         {{ t("common.preview") }}
       </button>
       <template v-if="locked">
-        <button type="button" class="sm-btn sm-btn-primary" @click="copy">{{ t("questions.copy") }}</button>
-        <button v-if="saved?.status === 'published'" type="button" class="sm-btn sm-btn-secondary" @click="archive">
-          {{ t("questions.archive") }}
+        <button type="button" class="sm-btn sm-btn-primary" @click="run('copy', copy)" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'copy'" />{{ busy === 'copy' ? t("busy.copying") : t("questions.copy") }}</button>
+        <button v-if="saved?.status === 'published'" type="button" class="sm-btn sm-btn-secondary" @click="run('archive', archive)" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'archive'" />
+          {{ busy === 'archive' ? t("busy.archiving") : t("questions.archive") }}
         </button>
       </template>
       <template v-else>
-        <button type="button" class="sm-btn sm-btn-secondary" @click="submit()">{{ t("questions.saveDraft") }}</button>
-        <button v-if="saved?.status !== 'inReview'" type="button" class="sm-btn sm-btn-secondary" @click="submit('inReview')">
-          {{ t("questions.submit") }}
+        <button type="button" class="sm-btn sm-btn-secondary" @click="run('save', () => submit())" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'save'" />{{ busy === 'save' ? t("busy.saving") : t("questions.saveDraft") }}</button>
+        <button v-if="saved?.status !== 'inReview'" type="button" class="sm-btn sm-btn-secondary" @click="run('inReview', () => submit('inReview'))" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'inReview'" />
+          {{ busy === 'inReview' ? t("busy.submitting") : t("questions.submit") }}
         </button>
-        <button v-else type="button" class="sm-btn sm-btn-secondary" @click="submit('draft')">
-          {{ t("questions.returnDraft") }}
+        <button v-else type="button" class="sm-btn sm-btn-secondary" @click="run('draft', () => submit('draft'))" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'draft'" />
+          {{ busy === 'draft' ? t("busy.returning") : t("questions.returnDraft") }}
         </button>
-        <button type="button" class="sm-btn sm-btn-primary" @click="submit('published')">{{ t("common.publish") }}</button>
+        <button type="button" class="sm-btn sm-btn-primary" @click="run('publish', () => submit('published'))" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'publish'" />{{ busy === 'publish' ? t("busy.publishing") : t("common.publish") }}</button>
       </template>
     </div>
 
@@ -161,6 +161,7 @@ const tags = ref(form.value.tags.join(", "));
 const issues = ref<QuestionIssue[]>([]);
 const previewing = ref(false);
 const saving = ref(false);
+const { busy, run } = useBusy();
 
 const hasOptions = computed(() => ["single", "multiple", "trueFalse"].includes(form.value.type));
 
@@ -179,7 +180,7 @@ const submit = async (status?: QuestionStatus) => {
   issues.value = saveIssues(form.value, target);
   if (issues.value.length || saving.value) return;
   saving.value = true;
-  const result = await store.saveDraft(form.value, target);
+  const result = await atLeast(store.saveDraft(form.value, target));
   saving.value = false;
   if (!result.ok) return show(t(authErrorKey(result.code)));
   form.value.id = result.id!;
@@ -197,10 +198,10 @@ watch(
 );
 
 const copy = async () => {
-  const created = await store.copyAsDraft(form.value.id);
+  const created = await atLeast(store.copyAsDraft(form.value.id));
   if (created) await navigateTo(localePath(`/staff/questions/${created}`));
 };
-const archive = () => store.move(form.value.id, "archived");
+const archive = () => atLeast(store.move(form.value.id, "archived"));
 
 definePageMeta({
   layout: "staff",

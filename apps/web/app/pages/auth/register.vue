@@ -35,7 +35,7 @@
         autocomplete="new-password"
         :error="errors.confirm"
       />
-      <VSubmitButton :loading="loading">{{ t("auth.register.submit") }}</VSubmitButton>
+      <VSubmitButton :loading="loading" :loading-label="t('busy.creatingAccount')">{{ t("auth.register.submit") }}</VSubmitButton>
     </form>
 
     <p class="mt-6 text-center text-xs text-content-muted">
@@ -77,7 +77,7 @@ const [confirm] = defineField("confirm");
 const onSubmit = handleSubmit(async (form) => {
   loading.value = true;
   failure.value = "";
-  const result = await auth.register(form.name, form.email, form.password);
+  const result = await atLeast(auth.register(form.name, form.email, form.password));
   loading.value = false;
   if (result.ok) return navigateTo(localePath("/home"));
   // The one rule the browser cannot check: the password's size in bytes.

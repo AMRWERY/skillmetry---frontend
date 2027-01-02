@@ -195,7 +195,6 @@
     "id": "Trainee ID",
     "cohort": "Cohort",
     "started": "Started",
-    "preferences": "Language and theme",
     "signOut": "Sign out",
     "name": "Display name",
     "nameError": "Use 2 to 60 characters.",
@@ -207,9 +206,12 @@
       "size": "Choose an image up to 10 MB.",
       "read": "That image could not be read.",
       "formats": "PNG, JPEG or WebP, up to 10 MB",
-      "updated": "Photo updated (demo only).",
+      "updated": "Photo updated.",
       "removed": "Photo removed."
-    }
+    },
+    "details": "Training details",
+    "account": "Account",
+    "signOutText": "Leave your account on this device."
   },
   "courses": {
     "seo": {
@@ -256,5 +258,9 @@
       "submit": "Save password",
       "same": "Choose a password different from the temporary one."
     }
+  },
+  "userMenu": {
+    "label": "Account menu for {name}",
+    "signOut": "Sign out"
   }
 }

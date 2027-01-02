@@ -703,17 +703,11 @@
   },
   "settings": {
     "title": "Settings",
-    "subtitle": "Organization, appearance and notifications.",
-    "appearance": "Appearance",
-    "language": "Language",
+    "subtitle": "Organization, notifications and security.",
     "organization": "Organization",
     "organizationName": "Organization name",
     "organizationError": "Enter the organization name.",
     "notifications": "In-app notifications",
-    "theme": {
-      "dark": "Dark",
-      "light": "Light"
-    },
     "notify": {
       "assignment": "New assignment",
       "review": "Review waiting",

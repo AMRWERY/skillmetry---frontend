@@ -12,8 +12,8 @@
     </form>
     <template #actions>
       <button type="button" class="sm-btn sm-btn-secondary" @click="open = false">{{ t("common.cancel") }}</button>
-      <button type="submit" form="reset-password" class="sm-btn sm-btn-primary" :disabled="saving">
-        {{ t("passwordRequests.set") }}
+      <button type="submit" form="reset-password" class="sm-btn sm-btn-primary" :disabled="saving"><VLoadingSpinner v-if="saving" />
+        {{ saving ? t("busy.settingPassword") : t("passwordRequests.set") }}
       </button>
     </template>
   </VDialog>
@@ -42,7 +42,7 @@ const save = async () => {
   if (!props.request) return;
   if (!isPassword(password.value)) return (error.value = "auth.passwordError");
   saving.value = true;
-  const result = await store.reset(props.request.id, password.value);
+  const result = await atLeast(store.reset(props.request.id, password.value));
   saving.value = false;
   if (result.ok) {
     open.value = false;

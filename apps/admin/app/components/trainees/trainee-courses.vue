@@ -34,7 +34,7 @@
         <form
           v-else
           class="flex flex-wrap items-center gap-2"
-          @submit.prevent="changeDue(row.id, row.dueOn)"
+          @submit.prevent="run(`date-${row.id}`, () => changeDue(row.id, row.dueOn))"
         >
           <div class="flex items-center gap-2 text-xs font-semibold">
             {{ t("assign.due") }}
@@ -50,17 +50,15 @@
             v-if="drafts[row.id] !== undefined && drafts[row.id] !== row.dueOn"
             type="submit"
             class="sm-btn sm-btn-primary"
-          >
-            {{ t("assigned.saveDate") }}
+           :disabled="!!busy"><VLoadingSpinner v-if="busy === `date-${row.id}`" />
+            {{ busy === `date-${row.id}` ? t("busy.saving") : t("assigned.saveDate") }}
           </button>
           <button
             type="button"
             class="sm-btn sm-btn-secondary ms-auto"
-            @click="remove(row.id)"
-          >
-            <Icon name="material-symbols:delete-outline" class="size-4" />{{
-              t("assigned.remove")
-            }}
+            @click="run(`remove-${row.id}`, () => remove(row.id))"
+           :disabled="!!busy"><VLoadingSpinner v-if="busy === `remove-${row.id}`" />
+            <Icon v-if="!(busy === `remove-${row.id}`)" name="material-symbols:delete-outline" class="size-4" />{{ busy === `remove-${row.id}` ? t("busy.removing") : t("assigned.remove") }}
           </button>
         </form>
       </li>
@@ -76,6 +74,7 @@ import type { Tone } from "@skillmetry/ui/types/proficiency";
 const { t, locale } = useI18n();
 const store = useCourseStore();
 const { show } = useToastStore();
+const { busy, run } = useBusy();
 
 const props = defineProps<{ traineeId: string }>();
 
@@ -106,14 +105,14 @@ const changeDue = async (id: string, current: string) => {
   const next = drafts.value[id] ?? current;
   if (next === current) return;
   if (!isTodayOrLater(next, todayIso())) return show(t("assigned.badDate"));
-  const result = await store.changeDue(id, next);
+  const result = await atLeast(store.changeDue(id, next));
   if (!result.ok) return show(t(authErrorKey(result.code)));
   delete drafts.value[id];
   show(t("assigned.saved"));
 };
 
 const remove = async (id: string) => {
-  const result = await store.remove(id);
+  const result = await atLeast(store.remove(id));
   show(result.ok ? t("assigned.removed") : t(authErrorKey(result.code)));
 };
 </script>

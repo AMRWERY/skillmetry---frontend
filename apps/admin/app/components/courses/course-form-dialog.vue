@@ -73,8 +73,8 @@
       >
         {{ t("common.cancel") }}
       </button>
-      <button type="submit" form="course-form" class="sm-btn sm-btn-primary">
-        {{ t("common.save") }}
+      <button type="submit" form="course-form" class="sm-btn sm-btn-primary" :disabled="!!busy"><VLoadingSpinner v-if="busy" />
+        {{ busy ? t("busy.saving") : t("common.save") }}
       </button>
     </template>
   </VDialog>
@@ -86,6 +86,7 @@ import type { Course, CourseKind, SkillId } from "@skillmetry/core/types/learnin
 const { t } = useI18n();
 const store = useCourseStore();
 const skills = useSkillStore();
+const { busy, run } = useBusy();
 const { show } = useToastStore();
 
 const props = defineProps<{ course?: Course }>();
@@ -133,15 +134,15 @@ watch(open, (value) => {
   });
 });
 
-const onSubmit = handleSubmit(async (values) => {
-  const result = await store.save({
+const onSubmit = handleSubmit((values) => run("save", async () => {
+  const result = await atLeast(store.save({
     ...values,
     minutes: Number(values.minutes),
     description: values.description ?? "",
     id: props.course?.id,
-  });
+  }));
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("courses.saved"));
-});
+}));
 </script>

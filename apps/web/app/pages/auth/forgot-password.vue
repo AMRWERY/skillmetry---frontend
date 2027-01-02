@@ -14,7 +14,7 @@
         {{ t(authErrorKey(failure)) }}
       </p>
       <VEmailField v-model="email" :error="errors.email" placeholder="name@code95.com" />
-      <VSubmitButton :loading="loading">{{ t("auth.forgot.submit") }}</VSubmitButton>
+      <VSubmitButton :loading="loading" :loading-label="t('busy.sending')">{{ t("auth.forgot.submit") }}</VSubmitButton>
     </form>
 
     <VBackLink />
@@ -41,7 +41,7 @@ const [email] = defineField("email");
 const onSubmit = handleSubmit(async (form) => {
   loading.value = true;
   failure.value = "";
-  const result = await auth.requestReset(form.email);
+  const result = await atLeast(auth.requestReset(form.email));
   loading.value = false;
   if (result.ok) sent.value = true;
   else failure.value = result.code;

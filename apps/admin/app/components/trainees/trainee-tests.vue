@@ -72,9 +72,9 @@
         <button
           type="button"
           class="sm-btn sm-btn-secondary min-h-7"
-          @click="cancel(test.retest.id)"
-        >
-          {{ t("tests.cancel") }}
+          @click="run(test.retest.id, () => cancel(test.retest!.id))"
+         :disabled="!!busy"><VLoadingSpinner v-if="busy === test.retest.id" />
+          {{ busy === test.retest.id ? t("busy.cancelling") : t("tests.cancel") }}
         </button>
       </div>
 
@@ -98,6 +98,7 @@ const reviews = useReviewStore();
 const retests = useRetestStore();
 const skills = useSkillStore();
 const { show } = useToastStore();
+const { busy, run } = useBusy();
 
 const props = defineProps<{ traineeId: string }>();
 
@@ -136,7 +137,7 @@ const schedule = (id: string) => {
 };
 
 const cancel = async (id: string) => {
-  const result = await retests.cancel(id);
+  const result = await atLeast(retests.cancel(id));
   show(result.ok ? t("tests.cancelled") : t(authErrorKey(result.code)));
 };
 </script>

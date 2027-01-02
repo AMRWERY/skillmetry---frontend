@@ -1,9 +1,9 @@
 <template>
   <div class="sm-stagger space-y-5">
     <page-heading :title="t('assessments.title')" :subtitle="t('assessments.subtitle')">
-      <button type="button" class="sm-btn sm-btn-primary" @click="create">
-        <Icon name="material-symbols:add" class="size-4" />
-        {{ t("assessments.add") }}
+      <button type="button" class="sm-btn sm-btn-primary" @click="run('create', create)" :disabled="!!busy"><VLoadingSpinner v-if="busy === 'create'" />
+        <Icon v-if="!(busy === 'create')" name="material-symbols:add" class="size-4" />
+        {{ busy === 'create' ? t("busy.creating") : t("assessments.add") }}
       </button>
     </page-heading>
 
@@ -21,9 +21,9 @@
           v-else-if="row.canBeDefault"
           type="button"
           class="ms-2 cursor-pointer text-xs font-semibold text-primary"
-          @click="store.setDefault(row.id)"
-        >
-          {{ t("assessments.makeDefault") }}
+          @click="run(row.id, () => atLeast(store.setDefault(row.id)))"
+         :disabled="!!busy"><VLoadingSpinner v-if="busy === row.id" />
+          {{ busy === row.id ? t("busy.updating") : t("assessments.makeDefault") }}
         </button>
       </template>
       <template #status="{ row }">
@@ -67,8 +67,10 @@ const rows = computed(() =>
   }),
 );
 
+const { busy, run } = useBusy();
+
 const create = async () => {
-  const id = await store.create();
+  const id = await atLeast(store.create());
   if (id) await navigateTo(localePath(`/staff/assessments/${id}`));
 };
 

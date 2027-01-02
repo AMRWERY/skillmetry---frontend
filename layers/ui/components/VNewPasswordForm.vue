@@ -12,14 +12,14 @@
       autocomplete="new-password"
       :error="errors.confirm"
     />
-    <VSubmitButton>{{ submitLabel }}</VSubmitButton>
+    <VSubmitButton :loading="loading" :loading-label="t('busy.changing')">{{ submitLabel }}</VSubmitButton>
   </form>
 </template>
 
 <script lang="ts" setup>
 const { t } = useI18n();
 
-defineProps<{ submitLabel: string }>();
+defineProps<{ submitLabel: string; loading?: boolean }>();
 const emit = defineEmits<{ done: [password: string] }>();
 
 const { handleSubmit, errors, defineField, values } = useForm<{

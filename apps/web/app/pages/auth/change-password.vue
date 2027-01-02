@@ -9,7 +9,7 @@
     <p v-if="failure" class="mt-8 rounded-xl bg-danger/15 p-3 text-xs" role="alert">
       {{ t(failure) }}
     </p>
-    <VNewPasswordForm class="mt-8" :submit-label="t('auth.change.submit')" @done="save" />
+    <VNewPasswordForm class="mt-8" :loading="loading" :submit-label="t('auth.change.submit')" @done="save" />
 
     <button
       type="button"
@@ -27,10 +27,13 @@ const localePath = useLocalePath();
 const auth = useAuthStore();
 
 const failure = ref("");
+const loading = ref(false);
 
 const save = async (password: string) => {
   failure.value = "";
-  const result = await auth.changePassword(password);
+  loading.value = true;
+  const result = await atLeast(auth.changePassword(password));
+  loading.value = false;
   if (result.ok) return navigateTo(localePath("/home"));
   failure.value = newPasswordErrorKey(result);
 };

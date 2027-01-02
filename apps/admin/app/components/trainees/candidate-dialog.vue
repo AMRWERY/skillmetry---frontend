@@ -15,8 +15,8 @@
       <button type="button" class="sm-btn sm-btn-secondary" :disabled="saving" @click="open = false">
         {{ t("common.cancel") }}
       </button>
-      <button type="button" class="sm-btn sm-btn-primary" :disabled="saving" @click="submit">
-        {{ t("common.save") }}
+      <button type="button" class="sm-btn sm-btn-primary" :disabled="saving" @click="submit"><VLoadingSpinner v-if="saving" />
+        {{ saving ? t("busy.saving") : t("common.save") }}
       </button>
     </template>
   </VDialog>
@@ -49,7 +49,7 @@ const submit = async () => {
     cohort: cohort.value,
     ...(note.value.trim() === (props.candidate.note?.body ?? "") ? {} : { note: note.value }),
   };
-  const result = await store.save(props.candidate.id, changes);
+  const result = await atLeast(store.save(props.candidate.id, changes));
   saving.value = false;
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;

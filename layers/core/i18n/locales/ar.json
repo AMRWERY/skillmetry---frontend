@@ -142,5 +142,26 @@
       "title": "حدث خطأ",
       "message": "حاول مرة أخرى بعد قليل."
     }
+  },
+  "busy": {
+    "saving": "جارٍ الحفظ…",
+    "signingIn": "جارٍ تسجيل الدخول…",
+    "creatingAccount": "جارٍ إنشاء الحساب…",
+    "sending": "جارٍ الإرسال…",
+    "changing": "جارٍ التغيير…",
+    "submitting": "جارٍ التسليم…",
+    "starting": "جارٍ البدء…",
+    "opening": "جارٍ الفتح…",
+    "assigning": "جارٍ الإسناد…",
+    "creating": "جارٍ الإنشاء…",
+    "updating": "جارٍ التحديث…",
+    "publishing": "جارٍ النشر…",
+    "copying": "جارٍ النسخ…",
+    "archiving": "جارٍ الأرشفة…",
+    "returning": "جارٍ الإرجاع…",
+    "removing": "جارٍ الإزالة…",
+    "cancelling": "جارٍ الإلغاء…",
+    "dismissing": "جارٍ التجاهل…",
+    "settingPassword": "جارٍ تعيين كلمة المرور…"
   }
 }

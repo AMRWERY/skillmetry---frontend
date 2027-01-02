@@ -56,8 +56,8 @@
       >
         {{ t("common.cancel") }}
       </button>
-      <button type="button" class="sm-btn sm-btn-primary" @click="submit">
-        {{ t("common.save") }}
+      <button type="button" class="sm-btn sm-btn-primary" @click="run('save', submit)" :disabled="!!busy"><VLoadingSpinner v-if="busy" />
+        {{ busy ? t("busy.saving") : t("common.save") }}
       </button>
     </template>
   </VDialog>
@@ -70,6 +70,7 @@ const { t } = useI18n();
 const courseStore = useCourseStore();
 const retests = useRetestStore();
 const { show } = useToastStore();
+const { busy, run } = useBusy();
 
 const props = defineProps<{ traineeId: string; testId: string }>();
 
@@ -119,8 +120,8 @@ const submit = async () => {
   if (invalid.value) return;
   const existing = retests.pending(props.testId);
   const result = existing
-    ? await retests.reschedule(existing.id, trigger)
-    : await retests.schedule(props.testId, trigger);
+    ? await atLeast(retests.reschedule(existing.id, trigger))
+    : await atLeast(retests.schedule(props.testId, trigger));
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("tests.scheduled"));

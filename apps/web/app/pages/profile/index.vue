@@ -1,35 +1,32 @@
 <template>
-  <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
     <page-heading :title="t('profile.heading')" :lead="t('profile.lead')" />
 
-    <div class="sm-stagger grid gap-4">
-      <profile-editor />
+    <div class="sm-stagger grid items-start gap-5 lg:grid-cols-[20rem_1fr]">
+      <profile-identity />
 
-      <section class="sm-card p-5">
-        <dl class="grid gap-4 text-sm sm:grid-cols-2">
-          <div v-for="row in details" :key="row.label">
-            <dt class="text-xs text-content-secondary">{{ row.label }}</dt>
-            <dd class="mt-0.5 font-semibold">{{ row.value }}</dd>
-          </div>
-        </dl>
-      </section>
+      <div class="grid gap-5">
+        <profile-editor />
 
-      <section
-        class="sm-card flex flex-wrap items-center justify-between gap-3 p-5"
-      >
-        <div class="flex flex-wrap gap-2">
-          <button
-            type="button"
-            class="sm-btn sm-btn-secondary"
-            @click="signOut"
-          >
-            <Icon
-              name="material-symbols:logout"
-              class="sm-arrow size-4 rtl:-scale-x-100"
-            />{{ t("profile.signOut") }}
-          </button>
-        </div>
-      </section>
+        <section class="sm-card p-5">
+          <h2 class="text-sm font-bold">{{ t("profile.details") }}</h2>
+          <dl class="mt-4 grid gap-3 sm:grid-cols-3">
+            <div
+              v-for="row in details"
+              :key="row.label"
+              class="rounded-xl border border-border bg-canvas p-4"
+            >
+              <Icon :name="row.icon" class="size-5 text-primary" />
+              <dt class="mt-3 text-xs text-content-secondary">
+                {{ row.label }}
+              </dt>
+              <dd class="mt-0.5 text-sm font-bold" dir="auto">
+                {{ row.value }}
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
     </div>
   </div>
 </template>
@@ -44,19 +41,24 @@ const { show } = useToastStore();
 onMounted(profile.loadDetails);
 
 const details = computed(() => [
-  { label: t("profile.id"), value: auth.user ? candidateCode(auth.user.id) : "—" },
-  { label: t("profile.cohort"), value: profile.details?.cohort || "—" },
+  {
+    label: t("profile.id"),
+    icon: "material-symbols:badge-outline",
+    value: auth.user ? candidateCode(auth.user.id) : "—",
+  },
+  {
+    label: t("profile.cohort"),
+    icon: "material-symbols:group-outline",
+    value: profile.details?.cohort || "—",
+  },
   {
     label: t("profile.started"),
-    value: profile.details ? formatDate(profile.details.startedOn, locale.value) : "—",
+    icon: "material-symbols:calendar-month-outline",
+    value: profile.details
+      ? formatDate(profile.details.startedOn, locale.value)
+      : "—",
   },
 ]);
-
-const signOut = async () => {
-  const result = await auth.signOut();
-  if (!result.ok) return show(t(authErrorKey(result.code)));
-  await navigateTo(localePath("/"));
-};
 
 useSeoMeta({
   title: () => t("profile.seo.title"),

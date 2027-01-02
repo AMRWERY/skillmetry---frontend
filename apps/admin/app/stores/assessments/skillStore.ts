@@ -5,6 +5,8 @@ import type { CatalogSkill } from "@skillmetry/core/types/authoring";
 export const useSkillStore = defineStore("skill", () => {
   const base = `${useRuntimeConfig().public.apiBaseUrl}/admin/skills`;
   const fail = useAdminFailure();
+  // useRequestFetch sends the admin's cookie when a page loads this during server rendering.
+  const request = useRequestFetch();
   const skills = ref<CatalogSkill[]>([]);
   const loaded = ref(false);
   /** Why the catalog could not be loaded; "" when it was. */
@@ -14,7 +16,7 @@ export const useSkillStore = defineStore("skill", () => {
 
   const load = async () => {
     try {
-      skills.value = (await $fetch<{ skills: CatalogSkill[] }>(base)).skills;
+      skills.value = (await request<{ skills: CatalogSkill[] }>(base)).skills;
       loaded.value = true;
       failure.value = "";
     } catch (error) {

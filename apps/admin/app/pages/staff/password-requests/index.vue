@@ -27,8 +27,8 @@
       <p>{{ t("passwordRequests.confirmDismiss", { email: target?.email ?? "" }) }}</p>
       <template #actions>
         <button type="button" class="sm-btn sm-btn-secondary" @click="dismissing = false">{{ t("common.cancel") }}</button>
-        <button type="button" class="sm-btn sm-btn-secondary text-danger" @click="dismiss">
-          {{ t("passwordRequests.dismiss") }}
+        <button type="button" class="sm-btn sm-btn-secondary text-danger" @click="run('dismiss', dismiss)" :disabled="!!busy"><VLoadingSpinner v-if="busy" />
+          {{ busy ? t("busy.dismissing") : t("passwordRequests.dismiss") }}
         </button>
       </template>
     </VDialog>
@@ -40,6 +40,7 @@ import type { PasswordRequest } from "~/types/auth/password-request";
 
 const { t, locale } = useI18n();
 const store = usePasswordRequestStore();
+const { busy, run } = useBusy();
 const { show } = useToastStore();
 
 const columns = computed(() =>
@@ -56,8 +57,8 @@ const ask = (request: PasswordRequest, action: "reset" | "dismiss") => {
   else dismissing.value = true;
 };
 const dismiss = async () => {
+  const result = await atLeast(store.dismiss(target.value!.id));
   dismissing.value = false;
-  const result = await store.dismiss(target.value!.id);
   if (result.ok) return show(t("passwordRequests.dismissed"));
   show(t(result.code === "NOT_FOUND" ? "passwordRequests.handled" : authErrorKey(result.code)));
 };

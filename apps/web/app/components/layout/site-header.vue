@@ -25,18 +25,7 @@
 
         <VToggleTheme />
 
-        <nuxt-link-locale
-          v-if="auth.signedIn"
-          to="/profile"
-          class="rounded-full"
-          :aria-label="t('nav.profile')"
-        >
-          <VAvatar
-            :name="profile.name"
-            :src="profile.avatar"
-            class="size-9 rounded-full border border-border-strong text-xs pointer-coarse:size-11"
-          />
-        </nuxt-link-locale>
+        <user-menu v-if="auth.signedIn" />
         <nuxt-link-locale
           v-else
           to="/auth/sign-in"
@@ -84,7 +73,6 @@
 const { t } = useI18n();
 const route = useRoute();
 const auth = useAuthStore();
-const profile = useProfileStore();
 const open = ref(false);
 
 const links = computed(() =>

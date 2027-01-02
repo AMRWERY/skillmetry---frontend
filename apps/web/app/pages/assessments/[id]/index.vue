@@ -25,8 +25,12 @@
         class="sm-btn sm-btn-primary mt-6 min-h-11 px-5 text-sm"
         :disabled="starting"
         @click="start"
-      >
-        {{ assessment.started ? t("intro.resume") : t("intro.start") }}
+      ><VLoadingSpinner v-if="starting" />
+        {{
+          starting
+            ? t(assessment.started ? "busy.opening" : "busy.starting")
+            : t(assessment.started ? "intro.resume" : "intro.start")
+        }}
       </button>
       <template v-else>
         <p class="mt-5 rounded-lg bg-info/15 p-3 text-sm">
@@ -66,7 +70,7 @@ const failed = ref(false);
 const start = async () => {
   const id = assessment.value!.id;
   starting.value = true;
-  const result = await attempts.start(id);
+  const result = await atLeast(attempts.start(id));
   starting.value = false;
   failed.value = !result.ok;
   if (result.ok) await navigateTo(localePath(`/assessments/${id}/attempt`));

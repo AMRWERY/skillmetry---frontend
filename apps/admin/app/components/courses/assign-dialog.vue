@@ -78,8 +78,8 @@
       >
         {{ t("common.cancel") }}
       </button>
-      <button type="button" class="sm-btn sm-btn-primary" @click="submit">
-        {{ t("assign.submit") }}
+      <button type="button" class="sm-btn sm-btn-primary" @click="run('assign', submit)" :disabled="!!busy"><VLoadingSpinner v-if="busy" />
+        {{ busy ? t("busy.assigning") : t("assign.submit") }}
       </button>
     </template>
   </VDialog>
@@ -93,6 +93,7 @@ const store = useCourseStore();
 const candidates = useCandidateStore();
 const reviews = useReviewStore();
 const { show } = useToastStore();
+const { busy, run } = useBusy();
 
 const props = defineProps<{ traineeIds?: string[]; courseIds?: string[] }>();
 
@@ -145,12 +146,12 @@ const submit = async () => {
     !reason.value.trim() ||
     !isTodayOrLater(dueOn.value, todayIso());
   if (invalid.value) return;
-  const result = await store.assign({
+  const result = await atLeast(store.assign({
     courseIds: courses.value,
     candidateIds: selected.value,
     reason: reason.value,
     dueOn: dueOn.value,
-  });
+  }));
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("assign.result", { created: result.created, skipped: result.skipped }));

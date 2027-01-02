@@ -8,9 +8,9 @@
   <div v-else class="space-y-5">
     <page-heading :title="content.name || t('common.untitled')" :subtitle="t('assessments.builderSubtitle')">
       <button type="button" class="sm-btn sm-btn-secondary" @click="previewing = true">{{ t("common.preview") }}</button>
-      <button v-if="!locked" type="button" class="sm-btn sm-btn-primary" :disabled="store.publishing" @click="publish">{{ t("common.publish") }}</button>
-      <button v-else-if="latest(doc).publishedOn" type="button" class="sm-btn sm-btn-primary" @click="startDraft">
-        {{ t("versions.newDraft") }}
+      <button v-if="!locked" type="button" class="sm-btn sm-btn-primary" :disabled="store.publishing" @click="publish"><VLoadingSpinner v-if="store.publishing" />{{ store.publishing ? t("busy.publishing") : t("common.publish") }}</button>
+      <button v-else-if="latest(doc).publishedOn" type="button" class="sm-btn sm-btn-primary" @click="run('draft', startDraft)" :disabled="!!busy"><VLoadingSpinner v-if="busy" />
+        {{ busy ? t("busy.creating") : t("versions.newDraft") }}
       </button>
     </page-heading>
     <skill-catalog-notice />
@@ -115,6 +115,7 @@ const { show } = useToastStore();
 
 const id = String(route.params.id);
 const doc = computed(() => store.find(id));
+const { busy, run } = useBusy();
 
 const shown = ref(doc.value ? latest(doc.value).number : 0);
 const content = ref<AssessmentContent>();
@@ -164,7 +165,7 @@ const publish = async () => {
 };
 
 const startDraft = async () => {
-  await store.startDraft(id);
+  await atLeast(store.startDraft(id));
   shown.value = latest(doc.value!).number;
 };
 

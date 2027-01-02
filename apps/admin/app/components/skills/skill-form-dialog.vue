@@ -44,8 +44,8 @@
       <button type="button" class="sm-btn sm-btn-secondary" @click="open = false">
         {{ t("common.cancel") }}
       </button>
-      <button type="submit" form="skill-form" class="sm-btn sm-btn-primary" :disabled="saving">
-        {{ t("common.save") }}
+      <button type="submit" form="skill-form" class="sm-btn sm-btn-primary" :disabled="saving"><VLoadingSpinner v-if="saving" />
+        {{ saving ? t("busy.saving") : t("common.save") }}
       </button>
     </template>
   </VDialog>
@@ -95,7 +95,7 @@ watch(open, (value) => {
 const submit = async () => {
   messages.value = [];
   saving.value = true;
-  const result = await store.save(form.value);
+  const result = await atLeast(store.save(form.value));
   saving.value = false;
   if (result.ok) {
     open.value = false;

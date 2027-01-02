@@ -142,5 +142,26 @@
       "title": "Something went wrong",
       "message": "Try again in a moment."
     }
+  },
+  "busy": {
+    "saving": "Saving…",
+    "signingIn": "Signing in…",
+    "creatingAccount": "Creating account…",
+    "sending": "Sending…",
+    "changing": "Changing…",
+    "submitting": "Submitting…",
+    "starting": "Starting…",
+    "opening": "Opening…",
+    "assigning": "Assigning…",
+    "creating": "Creating…",
+    "updating": "Updating…",
+    "publishing": "Publishing…",
+    "copying": "Copying…",
+    "archiving": "Archiving…",
+    "returning": "Returning…",
+    "removing": "Removing…",
+    "cancelling": "Cancelling…",
+    "dismissing": "Dismissing…",
+    "settingPassword": "Setting password…"
   }
 }

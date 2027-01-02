@@ -18,8 +18,8 @@
       <button type="button" class="sm-btn sm-btn-secondary" :disabled="saving" @click="open = false">
         {{ t("common.cancel") }}
       </button>
-      <button type="button" class="sm-btn sm-btn-primary" :disabled="saving || !choices.length" @click="submit">
-        {{ t("assign.submit") }}
+      <button type="button" class="sm-btn sm-btn-primary" :disabled="saving || !choices.length" @click="submit"><VLoadingSpinner v-if="saving" />
+        {{ saving ? t("busy.assigning") : t("assign.submit") }}
       </button>
     </template>
   </VDialog>
@@ -58,7 +58,7 @@ const submit = async () => {
     return;
   }
   saving.value = true;
-  const result = await candidates.assign(props.candidateId, assessmentId.value, dueOn.value);
+  const result = await atLeast(candidates.assign(props.candidateId, assessmentId.value, dueOn.value));
   saving.value = false;
   if (!result.ok) {
     message.value = result.code === "ALREADY_ASSIGNED" ? "assignment.duplicate" : authErrorKey(result.code);
