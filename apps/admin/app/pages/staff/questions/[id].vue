@@ -180,7 +180,7 @@ const submit = async (status?: QuestionStatus) => {
   issues.value = saveIssues(form.value, target);
   if (issues.value.length || saving.value) return;
   saving.value = true;
-  const result = await atLeast(store.saveDraft(form.value, target));
+  const result = await store.saveDraft(form.value, target);
   saving.value = false;
   if (!result.ok) return show(t(authErrorKey(result.code)));
   form.value.id = result.id!;
@@ -198,10 +198,10 @@ watch(
 );
 
 const copy = async () => {
-  const created = await atLeast(store.copyAsDraft(form.value.id));
+  const created = await store.copyAsDraft(form.value.id);
   if (created) await navigateTo(localePath(`/staff/questions/${created}`));
 };
-const archive = () => atLeast(store.move(form.value.id, "archived"));
+const archive = () => store.move(form.value.id, "archived");
 
 definePageMeta({
   layout: "staff",

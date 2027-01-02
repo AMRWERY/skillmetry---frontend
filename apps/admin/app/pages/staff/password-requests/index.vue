@@ -57,7 +57,7 @@ const ask = (request: PasswordRequest, action: "reset" | "dismiss") => {
   else dismissing.value = true;
 };
 const dismiss = async () => {
-  const result = await atLeast(store.dismiss(target.value!.id));
+  const result = await store.dismiss(target.value!.id);
   dismissing.value = false;
   if (result.ok) return show(t("passwordRequests.dismissed"));
   show(t(result.code === "NOT_FOUND" ? "passwordRequests.handled" : authErrorKey(result.code)));

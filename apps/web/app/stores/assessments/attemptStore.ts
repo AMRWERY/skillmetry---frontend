@@ -41,7 +41,7 @@ export const useAttemptStore = defineStore("attempt", () => {
   };
 
   const start = (id: string) =>
-    run(async () => keep(id, (await $fetch<{ attempt: Attempt }>(url(id, "/start"), { method: "POST" })).attempt));
+    run(async () => keep(id, (await atLeast($fetch<{ attempt: Attempt }>(url(id, "/start"), { method: "POST" }))).attempt));
 
   const autosave = createAutosave<Pick<Attempt, "answers" | "flagged">>(
     (id) =>
@@ -87,7 +87,7 @@ export const useAttemptStore = defineStore("attempt", () => {
     const id = assessmentId.value;
     await autosave.flush();
     return run(async () => {
-      await $fetch(url(id, "/submit"), { method: "POST" });
+      await atLeast($fetch(url(id, "/submit"), { method: "POST" }));
       if (attempt.value) attempt.value.submittedAt = new Date().toISOString();
       autosave.discard(id);
     });

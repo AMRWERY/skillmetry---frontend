@@ -146,12 +146,12 @@ const submit = async () => {
     !reason.value.trim() ||
     !isTodayOrLater(dueOn.value, todayIso());
   if (invalid.value) return;
-  const result = await atLeast(store.assign({
+  const result = await store.assign({
     courseIds: courses.value,
     candidateIds: selected.value,
     reason: reason.value,
     dueOn: dueOn.value,
-  }));
+  });
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("assign.result", { created: result.created, skipped: result.skipped }));

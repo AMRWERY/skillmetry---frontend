@@ -35,7 +35,7 @@ watch(
 const invalid = ref(false);
 
 const save = async () => {
-  const result = await atLeast(store.setName(name.value));
+  const result = await store.setName(name.value);
   invalid.value = !result.ok && result.code === "VALIDATION";
   if (!invalid.value) show(t(result.ok ? "profile.saved" : authErrorKey(result.code)));
 };

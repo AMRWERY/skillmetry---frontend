@@ -120,8 +120,8 @@ const submit = async () => {
   if (invalid.value) return;
   const existing = retests.pending(props.testId);
   const result = existing
-    ? await atLeast(retests.reschedule(existing.id, trigger))
-    : await atLeast(retests.schedule(props.testId, trigger));
+    ? await retests.reschedule(existing.id, trigger)
+    : await retests.schedule(props.testId, trigger);
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("tests.scheduled"));

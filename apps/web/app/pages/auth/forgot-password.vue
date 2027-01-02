@@ -41,7 +41,7 @@ const [email] = defineField("email");
 const onSubmit = handleSubmit(async (form) => {
   loading.value = true;
   failure.value = "";
-  const result = await atLeast(auth.requestReset(form.email));
+  const result = await auth.requestReset(form.email);
   loading.value = false;
   if (result.ok) sent.value = true;
   else failure.value = result.code;

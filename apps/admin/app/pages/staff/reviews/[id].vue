@@ -159,7 +159,7 @@ const publish = async () => {
   tried.value = true;
   if (unmarkedQuestions(review.value!.questions, draft.value).length) return;
   publishing.value = true;
-  const result = await atLeast(store.publish(review.value!.id, draft.value));
+  const result = await store.publish(review.value!.id, draft.value);
   publishing.value = false;
   show(result.ok ? t("reviews.publishedToast") : t(authErrorKey(result.code)));
 };

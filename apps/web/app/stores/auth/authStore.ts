@@ -22,7 +22,7 @@ export const useAuthStore = defineStore("auth", () => {
 
   const send = async (path: string, body: Record<string, string>, method: "POST" | "PATCH" = "POST"): Promise<AuthResult> => {
     try {
-      const response = await $fetch<{ user?: AuthUser }>(`${base}${path}`, { method, body });
+      const response = await atLeast($fetch<{ user?: AuthUser }>(`${base}${path}`, { method, body }));
       if (response.user) user.value = response.user;
       return { ok: true };
     } catch (error) {

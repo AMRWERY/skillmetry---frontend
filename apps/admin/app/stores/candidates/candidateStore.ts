@@ -70,7 +70,7 @@ export const useCandidateStore = defineStore("candidate", () => {
 
   const save = async (id: string, changes: CandidateChanges): Promise<AuthResult> => {
     try {
-      const { candidate } = await $fetch<{ candidate: CandidateDetail }>(`${base}/${id}`, { method: "PATCH", body: changes });
+      const { candidate } = await atLeast($fetch<{ candidate: CandidateDetail }>(`${base}/${id}`, { method: "PATCH", body: changes }));
       current.value = candidate;
       return { ok: true };
     } catch (error) {
@@ -81,7 +81,7 @@ export const useCandidateStore = defineStore("candidate", () => {
   const assign = async (id: string, assessmentId: string, dueOn: string): Promise<AuthResult> => {
     try {
       const body = { assessmentId, dueOn };
-      assignments.value = (await $fetch<{ assignments: CandidateAssignment[] }>(`${base}/${id}/assignments`, { method: "POST", body })).assignments;
+      assignments.value = (await atLeast($fetch<{ assignments: CandidateAssignment[] }>(`${base}/${id}/assignments`, { method: "POST", body }))).assignments;
       return { ok: true };
     } catch (error) {
       return fail(error);

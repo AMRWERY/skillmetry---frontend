@@ -44,7 +44,7 @@ export const useReviewStore = defineStore("review", () => {
   const publish = async (id: string, draft: ReviewDraft): Promise<AuthResult> => {
     try {
       const path = `${base}/${encodeURIComponent(id)}`;
-      current.value = (await $fetch<{ review: ReviewDetail }>(path, { method: "PUT", body: draft })).review;
+      current.value = (await atLeast($fetch<{ review: ReviewDetail }>(path, { method: "PUT", body: draft }))).review;
       await load();
       return { ok: true };
     } catch (error) {

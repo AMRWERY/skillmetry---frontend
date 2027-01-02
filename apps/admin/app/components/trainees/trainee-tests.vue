@@ -137,7 +137,7 @@ const schedule = (id: string) => {
 };
 
 const cancel = async (id: string) => {
-  const result = await atLeast(retests.cancel(id));
+  const result = await retests.cancel(id);
   show(result.ok ? t("tests.cancelled") : t(authErrorKey(result.code)));
 };
 </script>

@@ -32,7 +32,7 @@ const loading = ref(false);
 const save = async (password: string) => {
   failure.value = "";
   loading.value = true;
-  const result = await atLeast(auth.changePassword(password));
+  const result = await auth.changePassword(password);
   loading.value = false;
   if (result.ok) return navigateTo(localePath("/home"));
   failure.value = newPasswordErrorKey(result);

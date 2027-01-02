@@ -58,7 +58,7 @@ const [password] = defineField("password");
 const onSubmit = handleSubmit(async (form) => {
   loading.value = true;
   failure.value = "";
-  const result = await atLeast(auth.signIn(form.email, form.password));
+  const result = await auth.signIn(form.email, form.password);
   loading.value = false;
   if (!result.ok) return (failure.value = result.code);
   await navigateTo(localePath("/home"));

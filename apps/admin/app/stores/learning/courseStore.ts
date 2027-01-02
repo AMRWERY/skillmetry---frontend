@@ -36,10 +36,10 @@ export const useCourseStore = defineStore("course", () => {
 
   const save = ({ id, ...body }: CourseInput) =>
     run(async () => {
-      const { course } = await $fetch<{ course: Course }>(id ? `${api}/courses/${encodeURIComponent(id)}` : `${api}/courses`, {
+      const { course } = await atLeast($fetch<{ course: Course }>(id ? `${api}/courses/${encodeURIComponent(id)}` : `${api}/courses`, {
         method: id ? "PUT" : "POST",
         body,
-      });
+      }));
       const index = courses.value.findIndex((item) => item.id === course.id);
       if (index === -1) courses.value.push(course);
       else courses.value[index] = course;
@@ -49,7 +49,7 @@ export const useCourseStore = defineStore("course", () => {
   const assign = async (input: AssignInput): Promise<(AssignResult & { ok: true }) | Extract<AuthResult, { ok: false }>> => {
     let counts: AssignResult = { created: 0, skipped: 0 };
     const result = await run(async () => {
-      counts = await $fetch<AssignResult>(`${api}/course-assignments`, { method: "POST", body: input });
+      counts = await atLeast($fetch<AssignResult>(`${api}/course-assignments`, { method: "POST", body: input }));
       await loadAssignments();
     });
     return result.ok ? { ok: true, ...counts } : result;
@@ -57,13 +57,13 @@ export const useCourseStore = defineStore("course", () => {
 
   const changeDue = (id: string, dueOn: string) =>
     run(async () => {
-      await $fetch(`${api}/course-assignments/${encodeURIComponent(id)}`, { method: "PATCH", body: { dueOn } });
+      await atLeast($fetch(`${api}/course-assignments/${encodeURIComponent(id)}`, { method: "PATCH", body: { dueOn } }));
       await loadAssignments();
     });
 
   const remove = (id: string) =>
     run(async () => {
-      await $fetch(`${api}/course-assignments/${encodeURIComponent(id)}`, { method: "DELETE" });
+      await atLeast($fetch(`${api}/course-assignments/${encodeURIComponent(id)}`, { method: "DELETE" }));
       await loadAssignments();
     });
 

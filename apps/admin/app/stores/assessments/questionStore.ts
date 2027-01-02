@@ -25,7 +25,7 @@ export const useQuestionStore = defineStore("question", () => {
 
   const send = async (path: string, method: "POST" | "PUT", body: object): Promise<SaveResult> => {
     try {
-      const { question } = await $fetch<{ question: BankQuestion }>(`${base}${path}`, { method, body });
+      const { question } = await atLeast($fetch<{ question: BankQuestion }>(`${base}${path}`, { method, body }));
       const current = find(question.id);
       const action = !current
         ? "created"

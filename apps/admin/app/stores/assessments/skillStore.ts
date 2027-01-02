@@ -34,10 +34,10 @@ export const useSkillStore = defineStore("skill", () => {
     const { id, ...body } = input;
     const before = skills.value.find((item) => item.id === id);
     try {
-      const { skill } = await $fetch<{ skill: CatalogSkill }>(id ? `${base}/${id}` : base, {
+      const { skill } = await atLeast($fetch<{ skill: CatalogSkill }>(id ? `${base}/${id}` : base, {
         method: id ? "PUT" : "POST",
         body,
-      });
+      }));
       const index = skills.value.findIndex((item) => item.id === skill.id);
       if (index === -1) skills.value.push(skill);
       else skills.value[index] = skill;

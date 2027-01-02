@@ -70,7 +70,7 @@ const failed = ref(false);
 const start = async () => {
   const id = assessment.value!.id;
   starting.value = true;
-  const result = await atLeast(attempts.start(id));
+  const result = await attempts.start(id);
   starting.value = false;
   failed.value = !result.ok;
   if (result.ok) await navigateTo(localePath(`/assessments/${id}/attempt`));

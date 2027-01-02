@@ -167,7 +167,7 @@ const navigatorLabel = (id: string, position: number) => {
 
 const submit = async () => {
   await run("submit", async () => {
-    submitFailed.value = !(await atLeast(store.submit())).ok;
+    submitFailed.value = !(await store.submit()).ok;
   });
   confirming.value = false;
 };

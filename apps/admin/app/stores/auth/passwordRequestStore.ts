@@ -23,7 +23,7 @@ export const usePasswordRequestStore = defineStore("passwordRequest", () => {
   const act = async (path: string, method: "POST" | "DELETE", body?: Record<string, string>): Promise<AuthResult> => {
     let result: AuthResult = { ok: true };
     try {
-      await $fetch(`${base}${path}`, { method, body });
+      await atLeast($fetch(`${base}${path}`, { method, body }));
     } catch (error) {
       result = await fail(error);
     }

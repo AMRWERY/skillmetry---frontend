@@ -95,7 +95,7 @@ watch(open, (value) => {
 const submit = async () => {
   messages.value = [];
   saving.value = true;
-  const result = await atLeast(store.save(form.value));
+  const result = await store.save(form.value);
   saving.value = false;
   if (result.ok) {
     open.value = false;

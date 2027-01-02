@@ -42,7 +42,7 @@ const save = async () => {
   if (!props.request) return;
   if (!isPassword(password.value)) return (error.value = "auth.passwordError");
   saving.value = true;
-  const result = await atLeast(store.reset(props.request.id, password.value));
+  const result = await store.reset(props.request.id, password.value);
   saving.value = false;
   if (result.ok) {
     open.value = false;

@@ -37,19 +37,19 @@ export const useRetestStore = defineStore("retest", () => {
 
   const schedule = (assignmentId: string, trigger: RetestTrigger) =>
     run(async () => {
-      await $fetch(path(), { method: "POST", body: { assignmentId, trigger } });
+      await atLeast($fetch(path(), { method: "POST", body: { assignmentId, trigger } }));
       await refresh();
     });
 
   const reschedule = (id: string, trigger: RetestTrigger) =>
     run(async () => {
-      await $fetch(`${api}/retests/${encodeURIComponent(id)}`, { method: "PUT", body: { trigger } });
+      await atLeast($fetch(`${api}/retests/${encodeURIComponent(id)}`, { method: "PUT", body: { trigger } }));
       await refresh();
     });
 
   const cancel = (id: string) =>
     run(async () => {
-      await $fetch(`${api}/retests/${encodeURIComponent(id)}`, { method: "DELETE" });
+      await atLeast($fetch(`${api}/retests/${encodeURIComponent(id)}`, { method: "DELETE" }));
       await refresh();
     });
 

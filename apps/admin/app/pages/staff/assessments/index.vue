@@ -21,7 +21,7 @@
           v-else-if="row.canBeDefault"
           type="button"
           class="ms-2 cursor-pointer text-xs font-semibold text-primary"
-          @click="run(row.id, () => atLeast(store.setDefault(row.id)))"
+          @click="run(row.id, () => store.setDefault(row.id))"
          :disabled="!!busy"><VLoadingSpinner v-if="busy === row.id" />
           {{ busy === row.id ? t("busy.updating") : t("assessments.makeDefault") }}
         </button>
@@ -70,7 +70,7 @@ const rows = computed(() =>
 const { busy, run } = useBusy();
 
 const create = async () => {
-  const id = await atLeast(store.create());
+  const id = await store.create();
   if (id) await navigateTo(localePath(`/staff/assessments/${id}`));
 };
 

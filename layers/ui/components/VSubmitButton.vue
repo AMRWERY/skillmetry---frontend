@@ -7,7 +7,11 @@
     <VLoadingSpinner v-if="loading" />
     <template v-if="loading && loadingLabel">{{ loadingLabel }}</template>
     <slot v-else />
-    <Icon v-if="!loading" name="material-symbols:arrow-forward" class="sm-arrow size-4 rtl:-scale-x-100" />
+    <Icon
+      v-if="!loading"
+      name="material-symbols:arrow-forward"
+      class="sm-arrow size-4 rtl:-scale-x-100"
+    />
   </button>
 </template>
 

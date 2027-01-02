@@ -49,7 +49,7 @@ const submit = async () => {
     cohort: cohort.value,
     ...(note.value.trim() === (props.candidate.note?.body ?? "") ? {} : { note: note.value }),
   };
-  const result = await atLeast(store.save(props.candidate.id, changes));
+  const result = await store.save(props.candidate.id, changes);
   saving.value = false;
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;

@@ -22,7 +22,7 @@ export const useAuthStore = defineStore("auth", () => {
 
   const signIn = async (email: string, password: string): Promise<AuthResult> => {
     try {
-      user.value = (await $fetch<{ user: AuthUser }>(`${base}/login`, { method: "POST", body: { email, password } })).user;
+      user.value = (await atLeast($fetch<{ user: AuthUser }>(`${base}/login`, { method: "POST", body: { email, password } }))).user;
       return { ok: true };
     } catch (error) {
       return { ok: false, ...apiFailure(error) };

@@ -165,7 +165,7 @@ const publish = async () => {
 };
 
 const startDraft = async () => {
-  await atLeast(store.startDraft(id));
+  await store.startDraft(id);
   shown.value = latest(doc.value!).number;
 };
 

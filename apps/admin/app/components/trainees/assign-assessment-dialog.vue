@@ -58,7 +58,7 @@ const submit = async () => {
     return;
   }
   saving.value = true;
-  const result = await atLeast(candidates.assign(props.candidateId, assessmentId.value, dueOn.value));
+  const result = await candidates.assign(props.candidateId, assessmentId.value, dueOn.value);
   saving.value = false;
   if (!result.ok) {
     message.value = result.code === "ALREADY_ASSIGNED" ? "assignment.duplicate" : authErrorKey(result.code);

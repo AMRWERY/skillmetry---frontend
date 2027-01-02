@@ -101,7 +101,7 @@ export const useAssessmentStore = defineStore("assessment", () => {
   };
 
   const create = async () => {
-    const doc = await change("", "POST");
+    const doc = await atLeast(change("", "POST"));
     if (!doc) return;
     replace(doc);
     useAuditStore().record("created", "assessment", doc.id);
@@ -129,14 +129,14 @@ export const useAssessmentStore = defineStore("assessment", () => {
   };
 
   const startDraft = async (id: string) => {
-    const next = await change(`/${id}/drafts`, "POST");
+    const next = await atLeast(change(`/${id}/drafts`, "POST"));
     if (!next) return;
     replace(next);
     log("created", next);
   };
 
   const setDefault = async (id: string) => {
-    const next = await change(`/${id}/default`, "PUT", {});
+    const next = await atLeast(change(`/${id}/default`, "PUT", {}));
     if (next) docs.value = docs.value.map((doc) => ({ ...doc, isDefault: doc.id === id }));
   };
 

@@ -105,14 +105,14 @@ const changeDue = async (id: string, current: string) => {
   const next = drafts.value[id] ?? current;
   if (next === current) return;
   if (!isTodayOrLater(next, todayIso())) return show(t("assigned.badDate"));
-  const result = await atLeast(store.changeDue(id, next));
+  const result = await store.changeDue(id, next);
   if (!result.ok) return show(t(authErrorKey(result.code)));
   delete drafts.value[id];
   show(t("assigned.saved"));
 };
 
 const remove = async (id: string) => {
-  const result = await atLeast(store.remove(id));
+  const result = await store.remove(id);
   show(result.ok ? t("assigned.removed") : t(authErrorKey(result.code)));
 };
 </script>

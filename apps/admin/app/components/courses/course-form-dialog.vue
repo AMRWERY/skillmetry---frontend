@@ -135,12 +135,12 @@ watch(open, (value) => {
 });
 
 const onSubmit = handleSubmit((values) => run("save", async () => {
-  const result = await atLeast(store.save({
+  const result = await store.save({
     ...values,
     minutes: Number(values.minutes),
     description: values.description ?? "",
     id: props.course?.id,
-  }));
+  });
   if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("courses.saved"));
