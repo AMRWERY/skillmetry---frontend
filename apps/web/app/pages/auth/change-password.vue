@@ -43,10 +43,10 @@ const signOut = async () => {
 definePageMeta({
   layout: "auth",
   middleware: () => {
-    const localePath = useLocalePath();
     const auth = useAuthStore();
-    if (!auth.signedIn) return navigateTo(localePath("/auth/sign-in"));
-    if (!auth.user?.mustChangePassword) return navigateTo(localePath("/home"));
+    if (!auth.signedIn) return abortNavigation(createError({ statusCode: 401, fatal: true }));
+    // Only for replacing a temporary password.
+    if (!auth.user?.mustChangePassword) return abortNavigation(createError({ statusCode: 403, fatal: true }));
   },
 });
 

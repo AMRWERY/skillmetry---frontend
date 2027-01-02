@@ -175,7 +175,7 @@ definePageMeta({
     const redirect = useSignInRedirect();
     const [result] = await Promise.all([store.open(String(to.params.id)), skills.load()]);
     if (!result.ok && result.code === "NOT_FOUND")
-      return abortNavigation(createError({ statusCode: 404, statusMessage: "Review not found" }));
+      return abortNavigation(createError({ statusCode: 404, statusMessage: "Review not found", fatal: true }));
     to.meta.crumbTitle = store.current?.title;
     return redirect();
   },

@@ -95,7 +95,7 @@
     "confirmPassword": "Confirm password",
     "showPassword": "Show password",
     "emailError": "Enter a valid email address.",
-    "workEmailError": "Use your company email, ending with @code95.com.",
+    "workEmailError": "Use your company email, ending with {'@'}code95.com.",
     "passwordError": "Use at least 8 characters.",
     "confirmError": "The passwords do not match.",
     "back": "Back to sign in",
@@ -121,5 +121,26 @@
     "unreachable": "Cannot reach the server. Check your connection and try again.",
     "genericError": "Something went wrong. Please try again.",
     "passwordTooLong": "This password is too long."
+  },
+  "errorPage": {
+    "seoTitle": "Something went wrong",
+    "signIn": "Sign in",
+    "home": "Go to home",
+    "unauthenticated": {
+      "title": "Sign in to continue",
+      "message": "This page is only for signed-in users."
+    },
+    "forbidden": {
+      "title": "You cannot open this page",
+      "message": "Your account does not have access to it."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "message": "The address is wrong, or the page is no longer there."
+    },
+    "failed": {
+      "title": "Something went wrong",
+      "message": "Try again in a moment."
+    }
   }
 }

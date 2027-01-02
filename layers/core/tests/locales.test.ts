@@ -12,3 +12,11 @@ for (const folder of ["apps/admin/app/i18n", "apps/web/app/i18n", "layers/core/i
     keys(JSON.parse(readFileSync(new URL(`../../../${folder}/locales/${code}.json`, import.meta.url), "utf8"))).sort();
   test(`${folder}: en and ar have the same keys`, () => assert.deepEqual(load("ar"), load("en")));
 }
+
+// A bare "@" starts vue-i18n's linked-message syntax and throws when the message is shown.
+for (const folder of ["apps/admin/app/i18n", "apps/web/app/i18n", "layers/core/i18n"])
+  for (const code of ["en", "ar"])
+    test(`${folder}/${code}: every "@" is written as {'@'}`, () => {
+      const text = readFileSync(new URL(`../../../${folder}/locales/${code}.json`, import.meta.url), "utf8");
+      assert.deepEqual(text.split("\n").filter((line) => line.replaceAll("{'@'}", "").includes("@")), []);
+    });

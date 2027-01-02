@@ -86,7 +86,7 @@ definePageMeta({
       useSkillStore().load(),
     ]);
     if (!result.ok && result.code === "NOT_FOUND")
-      return abortNavigation(createError({ statusCode: 404, statusMessage: "Trainee not found" }));
+      return abortNavigation(createError({ statusCode: 404, statusMessage: "Trainee not found", fatal: true }));
     to.meta.crumbTitle = store.current?.name;
     return redirect();
   },
