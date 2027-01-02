@@ -23,7 +23,8 @@
       "administration": "Administration"
     },
     "courses": "Courses",
-    "passwordRequests": "Password requests"
+    "passwordRequests": "Password requests",
+    "profile": "Profile"
   },
   "dashboard": {
     "title": "Staff Dashboard",
@@ -782,5 +783,9 @@
     "duplicate": "This candidate already has that assessment.",
     "done": "Assessment assigned.",
     "none": "This candidate already has every published assessment. Publish another one to assign it."
+  },
+  "adminProfile": {
+    "title": "My profile",
+    "subtitle": "Your photo, shown on your account."
   }
 }

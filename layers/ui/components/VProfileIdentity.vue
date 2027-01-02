@@ -7,34 +7,37 @@
     </div>
 
     <div class="relative -mt-12 grid justify-items-center gap-2 px-5 pb-6 text-center">
-      <avatar-picker
-        :name="store.name"
-        :src="store.avatar"
-        @pick="setPhoto"
-        @remove="removePhoto"
-        @problem="problem = $event"
-      />
+      <VAvatarPicker :name="name" :src="src" @pick="setPhoto" @remove="removePhoto" @problem="problem = $event" />
       <p v-if="problem" class="text-xs text-danger" role="alert">{{ t(`profile.photo.${problem}`) }}</p>
       <div class="mt-2 min-w-0 max-w-full">
-        <h2 class="truncate text-lg font-bold" dir="auto">{{ store.name }}</h2>
-        <p class="break-all text-xs text-content-secondary" dir="ltr">{{ store.email }}</p>
+        <h2 class="truncate text-lg font-bold" dir="auto">{{ name }}</h2>
+        <p class="break-all text-xs text-content-secondary" dir="ltr">{{ email }}</p>
       </div>
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
+import type { AuthResult } from "../../core/types/auth";
+
+const props = defineProps<{
+  name: string;
+  email: string;
+  src: string;
+  /** Keeps the new photo on the account; "" removes it. */
+  save: (dataUrl: string) => Promise<AuthResult>;
+}>();
+
 const { t } = useI18n();
-const store = useProfileStore();
 const { show } = useToastStore();
 
 const problem = ref<"type" | "size" | "read" | null>(null);
 
-const save = async (dataUrl: string, done: string) => {
+const keep = async (dataUrl: string, done: string) => {
   problem.value = null;
-  const result = await store.setAvatar(dataUrl);
+  const result = await props.save(dataUrl);
   show(t(result.ok ? done : authErrorKey(result.code)));
 };
-const setPhoto = (dataUrl: string) => save(dataUrl, "profile.photo.updated");
-const removePhoto = () => save("", "profile.photo.removed");
+const setPhoto = (dataUrl: string) => keep(dataUrl, "profile.photo.updated");
+const removePhoto = () => keep("", "profile.photo.removed");
 </script>

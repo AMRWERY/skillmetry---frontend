@@ -3,7 +3,7 @@
     <page-heading :title="t('profile.heading')" :lead="t('profile.lead')" />
 
     <div class="sm-stagger grid items-start gap-5 lg:grid-cols-[20rem_1fr]">
-      <profile-identity />
+      <VProfileIdentity :name="profile.name" :email="profile.email" :src="profile.avatar" :save="profile.setAvatar" />
 
       <div class="grid gap-5">
         <profile-editor />

@@ -165,5 +165,17 @@
     "dismissing": "Dismissing…",
     "settingPassword": "Setting password…",
     "refreshing": "Refreshing…"
+  },
+  "profile": {
+    "photo": {
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "type": "Choose a PNG, JPEG or WebP image.",
+      "size": "Choose an image up to 10 MB.",
+      "read": "That image could not be read.",
+      "formats": "PNG, JPEG or WebP, up to 10 MB",
+      "updated": "Photo updated.",
+      "removed": "Photo removed."
+    }
   }
 }

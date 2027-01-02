@@ -208,16 +208,6 @@
     "name": "Display name",
     "nameError": "Use 2 to 60 characters.",
     "saved": "Profile saved.",
-    "photo": {
-      "change": "Change photo",
-      "remove": "Remove photo",
-      "type": "Choose a PNG, JPEG or WebP image.",
-      "size": "Choose an image up to 10 MB.",
-      "read": "That image could not be read.",
-      "formats": "PNG, JPEG or WebP, up to 10 MB",
-      "updated": "Photo updated.",
-      "removed": "Photo removed."
-    },
     "details": "Training details",
     "account": "Account",
     "signOutText": "Leave your account on this device."

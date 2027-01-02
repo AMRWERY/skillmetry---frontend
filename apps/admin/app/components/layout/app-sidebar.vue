@@ -91,16 +91,6 @@
         </ul>
       </div>
     </nav>
-
-    <p
-      class="flex items-center gap-2 whitespace-nowrap border-t border-border p-4 ps-8 text-xs text-content-secondary"
-    >
-      <span
-        class="size-2 shrink-0 rounded-full bg-success"
-        aria-hidden="true"
-      />
-      <span :class="fadeClass">{{ settings.organization || t("app.tagline") }}</span>
-    </p>
   </div>
 </template>
 

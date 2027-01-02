@@ -7,9 +7,7 @@
       :aria-label="t('userMenu.label', { name: user.name })"
       @click="open = !open"
     >
-      <span class="grid size-7 place-items-center rounded-full bg-primary-soft text-[11px] text-on-primary-soft">{{
-        initials(user.name)
-      }}</span>
+      <VAvatar :name="user.name" :src="profile.avatar" class="size-7 rounded-full text-[11px]" />
       <span class="hidden md:inline">{{ user.name }}</span>
       <Icon name="material-symbols:keyboard-arrow-down" class="sm-arrow-down hidden size-4 md:block" />
     </button>
@@ -20,7 +18,11 @@
         <p class="truncate text-xs text-content-secondary" dir="ltr">{{ user.email }}</p>
         <p class="text-xs font-semibold text-primary">{{ t("userMenu.role") }}</p>
       </div>
-      <nuxt-link-locale to="/staff/settings" class="sm-btn mt-2 w-full justify-start hover:bg-surface-hover">
+      <nuxt-link-locale to="/staff/profile" class="sm-btn mt-2 w-full justify-start hover:bg-surface-hover">
+        <Icon name="material-symbols:account-circle-outline" class="size-4" />
+        {{ t("nav.profile") }}
+      </nuxt-link-locale>
+      <nuxt-link-locale to="/staff/settings" class="sm-btn w-full justify-start hover:bg-surface-hover">
         <Icon name="material-symbols:settings-outline" class="size-4" />
         {{ t("nav.settings") }}
       </nuxt-link-locale>
@@ -37,6 +39,7 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const route = useRoute();
 const auth = useAuthStore();
+const profile = useProfileStore();
 const { show } = useToastStore();
 // Signing out clears the account just before the page changes.
 const user = computed(() => ({ name: auth.user?.name ?? "", email: auth.user?.email ?? "" }));
