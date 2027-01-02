@@ -87,7 +87,7 @@ export function overallScore(items: ScoredItem[]): number | null {
 }
 
 export function skillScores(items: ScoredItem[]): SkillScore[] {
-  const skills: SkillId[] = ["composition", "pinia", "typescript", "nuxtSsr"];
+  const skills = [...new Set(["composition", "pinia", "typescript", "nuxtSsr", ...items.flatMap((item) => item.skills)])];
   return skills.map((skill) => ({
     skill,
     score: overallScore(items.filter((item) => item.skills.includes(skill))),

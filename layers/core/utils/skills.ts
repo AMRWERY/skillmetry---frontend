@@ -1,6 +1,6 @@
 import type { SkillId } from "../types/learning.ts";
 
-// Product names, so they stay untranslated.
+// Names of the skills the sample dashboards use. Screens backed by the API get names from it.
 export const skillNames: Record<SkillId, string> = {
   composition: "Vue 3 Composition API",
   pinia: "Pinia State Management",

@@ -80,7 +80,7 @@
 
       <div v-if="test.rows.length" class="mt-4">
         <h3 class="mb-2 text-xs font-bold">{{ t("comparison.heading") }}</h3>
-        <VScoreComparison :rows="test.rows" />
+        <VScoreComparison :rows="test.rows" :names="skillNamesById" />
       </div>
     </section>
 
@@ -96,37 +96,33 @@
 const { t, locale } = useI18n();
 const reviews = useReviewStore();
 const retests = useRetestStore();
+const skills = useSkillStore();
 const { show } = useToastStore();
 
 const props = defineProps<{ traineeId: string }>();
 
+const skillNamesById = computed(() => Object.fromEntries(skills.skills.map((item) => [item.id, item.name])));
+
+/** One block per assigned assessment that has been submitted at least once. */
 const tests = computed(() => {
   const attempts = reviews.byTrainee(props.traineeId);
-  return [...new Set(attempts.map((item) => item.testId))].map((id) => {
+  return [...new Set(attempts.map((item) => item.assignmentId))].map((id) => {
     const own = attempts
-      .filter((item) => item.testId === id)
+      .filter((item) => item.assignmentId === id)
       .sort((a, b) => a.attempt - b.attempt);
     const published = own.filter((item) => item.state === "published");
-    const pending = retests.pending(props.traineeId, id);
+    const pending = retests.pending(id);
+    const scores = (item: (typeof own)[number]) =>
+      item.skills.map((entry) => ({ skill: entry.skillId, score: entry.score }));
     return {
       id,
-      title: reviews.testOf(id)?.title ?? id,
-      attempts: own.map((item) => ({
-        ...item,
-        score: reviews.results(item.id).overall,
-      })),
-      canSchedule: !pending && published.length > 0,
-      retest: pending && {
-        ...pending,
-        state: retests.stateOf(pending),
-        progress: retests.progressOf(pending),
-      },
+      title: own[0]!.title,
+      attempts: own,
+      canSchedule: !pending,
+      retest: pending,
       rows:
         published.length > 1
-          ? compareScores(
-              reviews.results(published[0]!.id).skills,
-              reviews.results(published.at(-1)!.id).skills,
-            )
+          ? compareScores(scores(published[0]!), scores(published.at(-1)!))
           : [],
     };
   });
@@ -139,8 +135,8 @@ const schedule = (id: string) => {
   open.value = true;
 };
 
-const cancel = (id: string) => {
-  retests.cancel(id);
-  show(t("tests.cancelled"));
+const cancel = async (id: string) => {
+  const result = await retests.cancel(id);
+  show(result.ok ? t("tests.cancelled") : t(authErrorKey(result.code)));
 };
 </script>

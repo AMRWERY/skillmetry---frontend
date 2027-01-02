@@ -43,7 +43,11 @@ export const useAuthStore = defineStore("auth", () => {
       return { ok: false, ...apiFailure(error) };
     }
     user.value = null;
+    // The next person on this browser must not see this one's work.
     useProfileStore().reset();
+    useAssessmentStore().reset();
+    useAttemptStore().reset();
+    useCourseStore().reset();
     return { ok: true };
   };
 

@@ -35,7 +35,7 @@
         {{ course.description }}
       </p>
       <VBadge tone="neutral" class="w-fit"
-        ><bdi>{{ skillNames[course.skill] }}</bdi></VBadge
+        ><bdi>{{ skills.nameOf(course.skill) }}</bdi></VBadge
       >
       <p class="text-xs text-content-muted">
         {{ t("courses.openCount", { n: openCount(course.id) }) }}
@@ -77,6 +77,7 @@ import type { Course, CourseKind } from "@skillmetry/core/types/learning";
 
 const { t } = useI18n();
 const store = useCourseStore();
+const skills = useSkillStore();
 
 defineProps<{ courses: Course[] }>();
 

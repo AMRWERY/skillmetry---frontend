@@ -349,7 +349,7 @@
     "feedback": "Feedback for the trainee",
     "publish": "Publish review",
     "publishedOn": "Published {date}",
-    "publishedToast": "Review published (demo only).",
+    "publishedToast": "Review published.",
     "gaps": "Complete the highlighted items before publishing."
   },
   "courses": {
@@ -362,7 +362,7 @@
     "empty": "No courses match these filters.",
     "openCount": "Open assignments: {n}",
     "openLink": "Open {title}",
-    "saved": "Course saved (demo only).",
+    "saved": "Course saved.",
     "form": {
       "title": "Title",
       "url": "Link",
@@ -397,7 +397,7 @@
     "in1month": "In 1 month",
     "noCourses": "This trainee has no unfinished courses.",
     "invalid": "Pick a date from today on, or at least one course.",
-    "scheduled": "Re-test scheduled (demo only).",
+    "scheduled": "Re-test scheduled.",
     "reschedule": "Reschedule",
     "cancel": "Cancel re-test",
     "cancelled": "Re-test cancelled."

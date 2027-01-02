@@ -35,7 +35,7 @@
         </h3>
         <mark-picker
           v-model="rubric[criterion]"
-          :name="criterion"
+          :name="`${name}-${criterion}`"
           :label="t(`reviews.criteria.${criterion}`)"
           :disabled="readonly"
         />
@@ -67,6 +67,8 @@ import type { TaskWork } from "~/types/assessments/review";
 const { t } = useI18n();
 
 const props = defineProps<{
+  /** Keeps the radio groups of two tasks apart. */
+  name: string;
   work: TaskWork;
   missing: string[];
   readonly: boolean;

@@ -96,7 +96,7 @@ const inDays = (days: number) =>
 
 watch(open, (value) => {
   if (!value) return;
-  const trigger = retests.pending(props.traineeId, props.testId)?.trigger;
+  const trigger = retests.pending(props.testId)?.trigger;
   type.value = trigger?.type ?? "date";
   opensOn.value = trigger?.type === "date" ? trigger.opensOn : "";
   selected.value = choices.value
@@ -107,17 +107,21 @@ watch(open, (value) => {
   invalid.value = false;
 });
 
-const submit = () => {
+const submit = async () => {
   const trigger: RetestTrigger =
     type.value === "date"
       ? { type: "date", opensOn: opensOn.value }
       : { type: "courses", assignmentIds: [...selected.value] };
-  const existing = retests.pending(props.traineeId, props.testId);
-  const ok = existing
-    ? retests.reschedule(existing.id, trigger)
-    : retests.schedule(props.traineeId, props.testId, trigger);
-  invalid.value = !ok;
-  if (!ok) return;
+  invalid.value =
+    trigger.type === "date"
+      ? !isTodayOrLater(trigger.opensOn, todayIso())
+      : !trigger.assignmentIds.length;
+  if (invalid.value) return;
+  const existing = retests.pending(props.testId);
+  const result = existing
+    ? await retests.reschedule(existing.id, trigger)
+    : await retests.schedule(props.testId, trigger);
+  if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("tests.scheduled"));
 };

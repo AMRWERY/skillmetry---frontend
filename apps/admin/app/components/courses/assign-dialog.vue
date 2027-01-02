@@ -107,6 +107,8 @@ const invalid = ref(false);
 watch(open, (value) => {
   if (!value) return;
   void candidates.load();
+  void reviews.load();
+  if (!store.courses.length) void store.load();
   courses.value = [...(props.courseIds ?? [])];
   selected.value = [...(props.traineeIds ?? [])];
   reason.value = "";
@@ -130,25 +132,28 @@ const scoreFor = (skill: SkillId) => {
     .filter((item) => item.state === "published")
     .sort((a, b) => b.submittedOn.localeCompare(a.submittedOn));
   for (const attempt of published) {
-    const found = reviews
-      .results(attempt.id)
-      .skills.find((item) => item.skill === skill);
-    if (found && found.score !== null) return found.score;
+    const found = attempt.skills.find((item) => item.skillId === skill);
+    if (found) return found.score;
   }
   return null;
 };
 
-const submit = () => {
-  const result = store.assign({
+const submit = async () => {
+  invalid.value =
+    !courses.value.length ||
+    !selected.value.length ||
+    !reason.value.trim() ||
+    !isTodayOrLater(dueOn.value, todayIso());
+  if (invalid.value) return;
+  const result = await store.assign({
     courseIds: courses.value,
-    traineeIds: selected.value,
+    candidateIds: selected.value,
     reason: reason.value,
     dueOn: dueOn.value,
   });
-  invalid.value = !result;
-  if (!result) return;
+  if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
-  show(t("assign.result", result));
+  show(t("assign.result", { created: result.created, skipped: result.skipped }));
 };
 
 const rowClass =

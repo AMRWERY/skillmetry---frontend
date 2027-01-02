@@ -1,57 +1,56 @@
-import type { SkillScore } from "@skillmetry/core/types/learning";
-import { testAttempts, testDefinitions } from "~/mocks/review.mock";
-import type { ReviewDraft, TestAttempt, TestDefinition } from "~/types/assessments/review";
+import type { AuthResult } from "@skillmetry/core/types/auth";
+import type { ReviewDetail, ReviewDraft, ReviewRow } from "~/types/assessments/review";
 
+/** Submitted attempts, from the API. Scores exist only once a review is published. */
 export const useReviewStore = defineStore("review", () => {
-  const tests: TestDefinition[] = testDefinitions;
-  const attempts = ref<TestAttempt[]>(structuredClone(testAttempts));
+  const base = `${useRuntimeConfig().public.apiBaseUrl}/admin/reviews`;
+  const fail = useAdminFailure();
+  // useRequestFetch sends the admin's cookie during server rendering.
+  const request = useRequestFetch();
+  const rows = ref<ReviewRow[]>([]);
+  const current = ref<ReviewDetail | null>(null);
+  const loaded = ref(false);
+  /** Why the last load failed; "" when it did not. */
+  const failure = ref("");
 
-  const waiting = computed(
-    () => attempts.value.filter((item) => item.state === "needsReview").length,
-  );
+  const waiting = computed(() => rows.value.filter((item) => item.state === "needsReview").length);
+  const byTrainee = (candidateId: string) => rows.value.filter((item) => item.candidateId === candidateId);
 
-  const testOf = (testId: string) => tests.find((item) => item.id === testId);
-
-  const byTrainee = (traineeId: string) =>
-    attempts.value.filter((item) => item.traineeId === traineeId);
-
-  /** Scores exist only once a review is published. */
-  const results = (id: string): { skills: SkillScore[]; overall: number | null } => {
-    const attempt = attempts.value.find((item) => item.id === id);
-    const test = attempt && testOf(attempt.testId);
-    const review = attempt?.review;
-    if (!attempt || !test || !review)
-      return { skills: skillScores([]), overall: null };
-    const score = rubricScore(review.rubric);
-    const items =
-      test.kind === "task"
-        ? [{ skills: test.skills, weight: 1, fraction: score === null ? null : score / 100 }]
-        : scoredQuestions(test.questions, attempt.answers, review.marks);
-    return { skills: skillScores(items), overall: overallScore(items) };
+  const attempt = async (work: () => Promise<void>): Promise<AuthResult> => {
+    try {
+      await work();
+      failure.value = "";
+      return { ok: true };
+    } catch (error) {
+      const result = await fail(error);
+      if (!result.ok) failure.value = result.code;
+      return result;
+    }
   };
 
-  const publish = (id: string, draft: ReviewDraft) => {
-    const attempt = attempts.value.find((item) => item.id === id);
-    const test = attempt && testOf(attempt.testId);
-    if (!attempt || !test || attempt.state === "published") return false;
-    const gaps =
-      test.kind === "task"
-        ? missingRubric(draft.rubric, draft.comments)
-        : missingMarks(test.questions, draft.marks);
-    if (gaps.length) return false;
+  const load = () =>
+    attempt(async () => {
+      rows.value = (await request<{ reviews: ReviewRow[] }>(base)).reviews;
+      loaded.value = true;
+    });
 
-    attempt.review = {
-      marks: { ...draft.marks },
-      rubric: { ...draft.rubric },
-      comments: { ...draft.comments },
-      feedback: draft.feedback.trim(),
-      publishedOn: todayIso(),
-    };
-    attempt.state = "published";
-    if (attempt.attempt > 1)
-      useRetestStore().complete(attempt.traineeId, attempt.testId);
-    return true;
+  const open = (id: string) => {
+    current.value = null;
+    return attempt(async () => {
+      current.value = (await request<{ review: ReviewDetail }>(`${base}/${encodeURIComponent(id)}`)).review;
+    });
   };
 
-  return { tests, attempts, waiting, testOf, byTrainee, results, publish };
+  const publish = async (id: string, draft: ReviewDraft): Promise<AuthResult> => {
+    try {
+      const path = `${base}/${encodeURIComponent(id)}`;
+      current.value = (await $fetch<{ review: ReviewDetail }>(path, { method: "PUT", body: draft })).review;
+      await load();
+      return { ok: true };
+    } catch (error) {
+      return fail(error);
+    }
+  };
+
+  return { rows, current, loaded, failure, waiting, byTrainee, load, open, publish };
 });

@@ -102,16 +102,18 @@ const assigning = ref(false);
 /** Dates being typed, by assignment id. */
 const drafts = ref<Record<string, string>>({});
 
-const changeDue = (id: string, current: string) => {
+const changeDue = async (id: string, current: string) => {
   const next = drafts.value[id] ?? current;
   if (next === current) return;
-  if (!store.changeDue(id, next)) return show(t("assigned.badDate"));
+  if (!isTodayOrLater(next, todayIso())) return show(t("assigned.badDate"));
+  const result = await store.changeDue(id, next);
+  if (!result.ok) return show(t(authErrorKey(result.code)));
   delete drafts.value[id];
   show(t("assigned.saved"));
 };
 
-const remove = (id: string) => {
-  store.remove(id);
-  show(t("assigned.removed"));
+const remove = async (id: string) => {
+  const result = await store.remove(id);
+  show(result.ok ? t("assigned.removed") : t(authErrorKey(result.code)));
 };
 </script>

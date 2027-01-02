@@ -1,21 +1,14 @@
+import type { Question } from "~/types/assessments/assessment";
+
+/** One sitting of an assigned assessment, as the API returns it. */
 export interface Attempt {
-  startedAt: number;
+  id: string;
+  number: number;
+  remainingMs: number;
+  submittedAt?: string;
   answers: Record<string, string[]>;
   flagged: string[];
-  submittedAt?: number;
+  questions: Question[];
 }
 
-export interface PracticalTask {
-  id: string;
-  title: string;
-  brief: string;
-  dueOn: string;
-  requirements: string[];
-}
-
-export interface TaskSubmission {
-  repositoryUrl: string;
-  previewUrl: string;
-  notes: string;
-  submittedOn: string;
-}
+export type SaveState = "saved" | "saving" | "failed";

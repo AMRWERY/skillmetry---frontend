@@ -4,7 +4,12 @@ export type CourseInput = Omit<Course, "id"> & { id?: string };
 
 export interface AssignInput {
   courseIds: string[];
-  traineeIds: string[];
+  candidateIds: string[];
   reason: string;
   dueOn: string;
+}
+
+export interface AssignResult {
+  created: number;
+  skipped: number;
 }

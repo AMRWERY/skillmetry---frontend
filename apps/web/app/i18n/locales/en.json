@@ -87,8 +87,7 @@
     "open": "Open",
     "roadmap": "Roadmap progress",
     "viewRoadmap": "View roadmap",
-    "task": "Practical task",
-    "feedback": "Latest feedback from {name}",
+    "feedback": "Latest feedback",
     "courses": "Assigned to you",
     "noCourses": "No open courses.",
     "viewCourses": "View courses"
@@ -106,7 +105,9 @@
       "open": "To do",
       "submitted": "Awaiting results",
       "published": "Published"
-    }
+    },
+    "loadFailed": "Could not load your work. Reload the page to try again.",
+    "empty": "Nothing has been assigned to you yet."
   },
   "intro": {
     "description": "Timed assessment with automatic saving.",
@@ -118,7 +119,10 @@
       "save": "Answers are saved as you choose them.",
       "flag": "Flag a question to come back to it.",
       "final": "Submitting is final. When time runs out it is submitted for you."
-    }
+    },
+    "published": "Your result is published.",
+    "seeResults": "See results",
+    "startFailed": "Could not start. Reload the page and try again."
   },
   "runner": {
     "seo": {
@@ -141,18 +145,16 @@
     "keepGoing": "Keep working",
     "done": "Submitted",
     "doneText": "Your answers are in. Results appear after your evaluator publishes them.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "saving": "Saving…",
+    "failed": "Not saved yet",
+    "submitFailed": "Could not submit. Check your connection and submit again."
   },
   "task": {
-    "description": "Submit your practical work for review.",
-    "due": "Due {date}",
-    "awaiting": "Awaiting review",
     "requirements": "Requirements",
     "repository": "Repository URL",
     "preview": "Preview URL (optional)",
     "notes": "Notes for your evaluator (optional)",
-    "submit": "Submit for review",
-    "submitted": "Submitted on {date}",
     "urlError": "Enter a full link starting with https://"
   },
   "results": {
@@ -163,10 +165,10 @@
     "heading": "Results and skills",
     "lead": "Only results your evaluator has published.",
     "skills": "Skill profile",
-    "evidence": "Evidence: {verified} of {expected} ({coverage}% coverage)",
-    "pending": "{name} is reviewing your next stage. You will see it once it is approved.",
+    "pending": "Your evaluator is reviewing a submission. The result appears here once published.",
     "published": "Published assessments",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "empty": "No published results yet."
   },
   "roadmap": {
     "seo": {
@@ -180,7 +182,7 @@
       "current": "In progress",
       "locked": "Locked"
     },
-    "locked": "Unlocks after {name} approves it.",
+    "locked": "Unlocks after your evaluator approves it.",
     "later": "Resources appear when the stage unlocks."
   },
   "profile": {
@@ -194,9 +196,6 @@
     "cohort": "Cohort",
     "started": "Started",
     "preferences": "Language and theme",
-    "demo": "Demo data is stored in this browser.",
-    "reset": "Reset demo",
-    "resetDone": "Demo data reset.",
     "signOut": "Sign out",
     "name": "Display name",
     "nameError": "Use 2 to 60 characters.",
@@ -222,7 +221,8 @@
     "empty": "Nothing has been assigned to you yet.",
     "why": "Why:",
     "open": "Open",
-    "statusFor": "Progress for {title}"
+    "statusFor": "Progress for {title}",
+    "saveFailed": "Could not save your progress. Try again."
   },
   "auth": {
     "signIn": {

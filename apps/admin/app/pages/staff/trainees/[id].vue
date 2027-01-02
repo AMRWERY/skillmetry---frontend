@@ -77,7 +77,14 @@ definePageMeta({
   middleware: async (to) => {
     const store = useCandidateStore();
     const redirect = useSignInRedirect();
-    const result = await store.open(String(to.params.id));
+    const id = String(to.params.id);
+    const [result] = await Promise.all([
+      store.open(id),
+      useReviewStore().load(),
+      useCourseStore().load(),
+      useRetestStore().load(id),
+      useSkillStore().load(),
+    ]);
     if (!result.ok && result.code === "NOT_FOUND")
       return abortNavigation(createError({ statusCode: 404, statusMessage: "Trainee not found" }));
     to.meta.crumbTitle = store.current?.name;

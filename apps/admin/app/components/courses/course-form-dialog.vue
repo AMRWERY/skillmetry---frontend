@@ -49,8 +49,8 @@
       <label class="grid gap-1 text-xs font-semibold">
         {{ t("courses.form.skill") }}
         <select v-model="skill" class="sm-input" dir="ltr">
-          <option v-for="value in skillIds" :key="value" :value="value">
-            {{ skillNames[value] }}
+          <option v-for="item in skills.skills" :key="item.id" :value="item.id">
+            {{ item.name }}
           </option>
         </select>
       </label>
@@ -85,6 +85,7 @@ import type { Course, CourseKind, SkillId } from "@skillmetry/core/types/learnin
 
 const { t } = useI18n();
 const store = useCourseStore();
+const skills = useSkillStore();
 const { show } = useToastStore();
 
 const props = defineProps<{ course?: Course }>();
@@ -132,14 +133,14 @@ watch(open, (value) => {
   });
 });
 
-const onSubmit = handleSubmit((values) => {
-  const saved = store.save({
+const onSubmit = handleSubmit(async (values) => {
+  const result = await store.save({
     ...values,
     minutes: Number(values.minutes),
     description: values.description ?? "",
     id: props.course?.id,
   });
-  if (!saved) return;
+  if (!result.ok) return show(t(authErrorKey(result.code)));
   open.value = false;
   show(t("courses.saved"));
 });

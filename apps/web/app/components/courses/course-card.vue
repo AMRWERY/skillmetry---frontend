@@ -4,7 +4,7 @@
       <div class="min-w-0">
         <p class="text-xs font-bold text-primary">
           {{ t(`learning.kind.${row.course.kind}`) }} ·
-          <bdi>{{ skillNames[row.course.skill] }}</bdi>
+          <bdi>{{ skillNames[row.course.skill] ?? row.course.skill }}</bdi>
         </p>
         <h2 class="text-base font-bold" dir="auto">{{ row.course.title }}</h2>
       </div>

@@ -1,74 +1,116 @@
-import type { Attempt } from "~/types/assessments/attempt";
+import type { AuthResult } from "@skillmetry/core/types/auth";
+import type { Attempt, SaveState } from "~/types/assessments/attempt";
 
-type Timing = Pick<Attempt, "startedAt" | "submittedAt">;
-type Work = Pick<Attempt, "answers" | "flagged">;
+const AUTOSAVE_DELAY = 600;
 
-const STORAGE_KEY = "skillmetry_answers";
-
-/**
- * Demo attempts, one per test and try. Times go in a cookie so the server can guard the pages;
- * answers go in localStorage, because browsers silently drop a cookie over about 4 KB.
- */
+/** The attempt being taken. The API keeps the answers and the clock; this mirrors them while typing. */
 export const useAttemptStore = defineStore("attempt", () => {
-  const timings = useCookie<Record<string, Timing>>("skillmetry_attempts", {
-    default: () => ({}),
-  });
-  const work = ref<Record<string, Work>>({});
+  const base = `${useRuntimeConfig().public.apiBaseUrl}/me/assessments`;
+  const fail = useCandidateFailure();
+  // useRequestFetch sends the candidate's cookie during server rendering.
+  const request = useRequestFetch();
+  /** Which assigned assessment the attempt belongs to. */
+  const assessmentId = ref("");
+  const attempt = ref<Attempt | null>(null);
+  /** When the time is over, on this device's clock. */
+  const endsAt = ref(0);
+  const saveState = ref<SaveState>("saved");
+  const submitted = computed(() => !!attempt.value?.submittedAt);
+  const url = (id: string, path: string) => `${base}/${encodeURIComponent(id)}${path}`;
 
-  let loaded = false;
-  const load = () => {
-    if (loaded || !import.meta.client) return;
-    loaded = true;
+  const keep = (id: string, next: Attempt) => {
+    assessmentId.value = id;
+    attempt.value = next;
+    endsAt.value = Date.now() + next.remainingMs;
+    saveState.value = "saved";
+  };
+
+  const run = async (work: () => Promise<void>): Promise<AuthResult> => {
     try {
-      work.value = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
-    } catch {
-      work.value = {};
+      await work();
+      return { ok: true };
+    } catch (error) {
+      return fail(error);
     }
   };
-  // After hydration, so the first client render matches the server's.
-  if (import.meta.client) onNuxtReady(load);
-  const persist = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(work.value));
 
-  const get = (key: string): Attempt | undefined => {
-    const timing = timings.value[key];
-    return timing && { answers: {}, flagged: [], ...work.value[key], ...timing };
-  };
-  const isSubmitted = (key: string) => !!timings.value[key]?.submittedAt;
-
-  /** The saved work of an attempt that can still be changed. */
-  const editable = (key: string) => {
-    load();
-    if (!timings.value[key] || isSubmitted(key)) return;
-    return (work.value[key] ??= { answers: {}, flagged: [] });
+  const open = async (id: string): Promise<AuthResult> => {
+    // Send what is still unsaved first, so the answer includes it.
+    await autosave.flush();
+    return run(async () => keep(id, (await request<{ attempt: Attempt }>(url(id, "/attempt"))).attempt));
   };
 
-  const start = (key: string) => {
-    timings.value[key] ??= { startedAt: Date.now() };
+  const start = (id: string) =>
+    run(async () => keep(id, (await $fetch<{ attempt: Attempt }>(url(id, "/start"), { method: "POST" })).attempt));
+
+  const autosave = createAutosave<Pick<Attempt, "answers" | "flagged">>(
+    (id) =>
+      id === assessmentId.value && attempt.value
+        ? { answers: attempt.value.answers, flagged: attempt.value.flagged }
+        : undefined,
+    async (id, body) => {
+      const result = await run(() => $fetch(url(id, "/attempt"), { method: "PUT", body }));
+      if (result.ok) {
+        saveState.value = "saved";
+        return true;
+      }
+      saveState.value = "failed";
+      // Submitted meanwhile, by the clock or in another tab: nothing more can be saved.
+      if (result.code === "SUBMITTED") {
+        autosave.discard(id);
+        await run(async () => keep(id, (await $fetch<{ attempt: Attempt }>(url(id, "/attempt"))).attempt));
+      }
+      return false;
+    },
+    AUTOSAVE_DELAY,
+  );
+
+  const changed = () => {
+    saveState.value = "saving";
+    autosave.touch(assessmentId.value);
   };
-  const answer = (key: string, questionId: string, value: string[]) => {
-    const entry = editable(key);
-    if (!entry) return;
-    entry.answers[questionId] = value;
-    persist();
+  const answer = (questionId: string, value: string[]) => {
+    if (!attempt.value || submitted.value) return;
+    attempt.value.answers = { ...attempt.value.answers, [questionId]: value };
+    changed();
   };
-  const toggleFlag = (key: string, questionId: string) => {
-    const entry = editable(key);
-    if (!entry) return;
-    entry.flagged = entry.flagged.includes(questionId)
-      ? entry.flagged.filter((id) => id !== questionId)
-      : [...entry.flagged, questionId];
-    persist();
+  const toggleFlag = (questionId: string) => {
+    if (!attempt.value || submitted.value) return;
+    const { flagged } = attempt.value;
+    attempt.value.flagged = flagged.includes(questionId)
+      ? flagged.filter((id) => id !== questionId)
+      : [...flagged, questionId];
+    changed();
   };
-  // Submitting twice keeps the first submission time.
-  const submit = (key: string) => {
-    const timing = timings.value[key];
-    if (timing) timing.submittedAt ??= Date.now();
+
+  const submit = async (): Promise<AuthResult> => {
+    const id = assessmentId.value;
+    await autosave.flush();
+    return run(async () => {
+      await $fetch(url(id, "/submit"), { method: "POST" });
+      if (attempt.value) attempt.value.submittedAt = new Date().toISOString();
+      autosave.discard(id);
+    });
   };
+
   const reset = () => {
-    timings.value = {};
-    work.value = {};
-    localStorage.removeItem(STORAGE_KEY);
+    autosave.discard(assessmentId.value);
+    assessmentId.value = "";
+    attempt.value = null;
   };
 
-  return { get, isSubmitted, start, answer, toggleFlag, submit, reset };
+  return {
+    assessmentId,
+    attempt,
+    endsAt,
+    saveState,
+    submitted,
+    open,
+    start,
+    answer,
+    toggleFlag,
+    submit,
+    flush: () => autosave.flush(),
+    reset,
+  };
 });

@@ -102,3 +102,8 @@ test("comparison shows the change, and none when a side is not assessed", () => 
     { skill: "typescript", first: null, latest: 60, change: null },
   ]);
 });
+
+test("skills from the catalog that the built-in list does not name are scored too", () => {
+  const scores = skillScores([{ skills: ["js-core"], weight: 10, fraction: 0.5 }]);
+  assert.equal(scores.find((item) => item.skill === "js-core")?.score, 50);
+});

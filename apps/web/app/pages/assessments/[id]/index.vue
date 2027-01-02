@@ -1,24 +1,14 @@
 <template>
   <div v-if="assessment" class="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-    <nuxt-link-locale
-      to="/assessments"
-      class="text-xs font-semibold text-primary"
-      >{{ t("assessments.back") }}</nuxt-link-locale
-    >
-    <page-heading
-      class="mt-4"
-      :title="assessment.title"
-      :lead="assessment.summary"
-    />
+    <nuxt-link-locale to="/assessments" class="text-xs font-semibold text-primary">{{
+      t("assessments.back")
+    }}</nuxt-link-locale>
+    <page-heading class="mt-4" :title="assessment.title" :lead="t('intro.description')" />
 
     <div class="sm-card p-5">
       <h2 class="text-sm font-bold">{{ t("intro.before") }}</h2>
       <ul class="sm-stagger mt-3 grid gap-3 text-sm">
-        <li
-          v-for="rule in rules"
-          :key="rule.key"
-          class="flex items-start gap-2"
-        >
+        <li v-for="rule in rules" :key="rule.key" class="flex items-start gap-2">
           <Icon :name="rule.icon" class="mt-0.5 size-5 shrink-0 text-primary" />
           {{
             t(`intro.rules.${rule.key}`, {
@@ -29,38 +19,40 @@
         </li>
       </ul>
 
-      <p
-        v-if="attempts.isSubmitted(key)"
-        class="mt-5 rounded-lg bg-info/15 p-3 text-sm"
-      >
-        {{ t("runner.doneText") }}
-      </p>
       <button
-        v-else
+        v-if="store.isOpen(assessment)"
         type="button"
         class="sm-btn sm-btn-primary mt-6 min-h-11 px-5 text-sm"
+        :disabled="starting"
         @click="start"
       >
-        {{ attempts.get(key) ? t("intro.resume") : t("intro.start") }}
+        {{ assessment.started ? t("intro.resume") : t("intro.start") }}
       </button>
+      <template v-else>
+        <p class="mt-5 rounded-lg bg-info/15 p-3 text-sm">
+          {{ assessment.state === "published" ? t("intro.published") : t("runner.doneText") }}
+        </p>
+        <nuxt-link-locale
+          v-if="assessment.state === 'published'"
+          to="/results"
+          class="sm-btn sm-btn-secondary mt-4"
+          >{{ t("intro.seeResults") }}</nuxt-link-locale
+        >
+      </template>
+      <p v-if="failed" class="mt-3 text-xs text-danger" role="alert">{{ t("intro.startFailed") }}</p>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { assessments } from "~/mocks/portal.mock";
-
 const { t } = useI18n();
 const route = useRoute();
 const localePath = useLocalePath();
+const store = useAssessmentStore();
 const attempts = useAttemptStore();
-const retests = useRetestStore();
 
-const assessment = assessments.find((item) => item.id === route.params.id);
-if (!assessment || (assessment.state !== "open" && !retests.find(assessment.id)))
-  throw createError({ statusCode: 404, fatal: true });
-
-const key = computed(() => retests.keyFor(assessment.id));
+// The middleware below has already rejected unknown ids.
+const assessment = computed(() => store.find(String(route.params.id)));
 
 const rules = [
   { key: "time", icon: "material-symbols:timer-outline" },
@@ -69,14 +61,20 @@ const rules = [
   { key: "final", icon: "material-symbols:lock-outline" },
 ];
 
+const starting = ref(false);
+const failed = ref(false);
 const start = async () => {
-  attempts.start(key.value);
-  await navigateTo(localePath(`/assessments/${assessment.id}/attempt`));
+  const id = assessment.value!.id;
+  starting.value = true;
+  const result = await attempts.start(id);
+  starting.value = false;
+  failed.value = !result.ok;
+  if (result.ok) await navigateTo(localePath(`/assessments/${id}/attempt`));
 };
 
 useSeoMeta({
-  title: assessment.title,
-  ogTitle: assessment.title,
+  title: () => assessment.value?.title,
+  ogTitle: () => assessment.value?.title,
   description: () => t("intro.description"),
   ogDescription: () => t("intro.description"),
 });
@@ -84,10 +82,11 @@ useSeoMeta({
 definePageMeta({
   middleware: [
     "trainee",
+    "candidate-work",
     (to) => {
-      // A locked re-test cannot be opened by typing its address.
-      if (useRetestStore().find(String(to.params.id))?.state === "scheduled")
-        return navigateTo(useLocalePath()("/assessments"));
+      // Only what was assigned to this candidate.
+      if (!useAssessmentStore().find(String(to.params.id)))
+        return abortNavigation(createError({ statusCode: 404, fatal: true }));
     },
   ],
 });

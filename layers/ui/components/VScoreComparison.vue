@@ -22,7 +22,7 @@
       <tbody class="divide-y divide-border">
         <tr v-for="row in rows" :key="row.skill">
           <th scope="row" class="py-2 text-start font-semibold">
-            <bdi>{{ skillNames[row.skill] }}</bdi>
+            <bdi>{{ names?.[row.skill] ?? skillNames[row.skill] ?? row.skill }}</bdi>
           </th>
           <td class="ps-3 py-2 text-end">
             <span v-if="row.first !== null" class="sm-num" dir="ltr"
@@ -53,7 +53,7 @@ import type { SkillDelta } from "../../core/types/learning";
 
 const { t } = useI18n();
 
-defineProps<{ rows: SkillDelta[] }>();
+defineProps<{ rows: SkillDelta[]; names?: Record<string, string> }>();
 
 const signed = (change: number | null) => {
   if (change === null) return "—";

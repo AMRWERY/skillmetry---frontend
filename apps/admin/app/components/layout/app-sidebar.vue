@@ -120,6 +120,7 @@ const { notBuilt } = useToastStore();
 const reviews = useReviewStore();
 const passwords = usePasswordRequestStore();
 onMounted(passwords.load);
+onMounted(reviews.load);
 
 const groups = computed<NavGroup[]>(() => [
   {

@@ -1,5 +1,6 @@
 /** Shared by both apps. Only trainee-safe shapes, plus marking inputs that carry no answers by themselves. */
-export type SkillId = "composition" | "pinia" | "typescript" | "nuxtSsr";
+/** An id from the skills catalog, which the admin can add to. */
+export type SkillId = string;
 
 export type CourseKind = "course" | "video" | "article" | "docs";
 export type AssignmentStatus = "notStarted" | "inProgress" | "done";

@@ -1,62 +1,71 @@
+import type { AuthResult } from "@skillmetry/core/types/auth";
 import type { Assignment, Course } from "@skillmetry/core/types/learning";
-import { assignments as assignmentMock, courses as courseMock } from "~/mocks/course.mock";
-import type { AssignInput, CourseInput } from "~/types/learning/course";
+import type { AssignInput, AssignResult, CourseInput } from "~/types/learning/course";
 
 export const useCourseStore = defineStore("course", () => {
-  const courses = ref<Course[]>(structuredClone(courseMock));
-  const assignments = ref<Assignment[]>(structuredClone(assignmentMock));
+  const api = `${useRuntimeConfig().public.apiBaseUrl}/admin`;
+  const fail = useAdminFailure();
+  // useRequestFetch sends the admin's cookie during server rendering.
+  const request = useRequestFetch();
+  const courses = ref<Course[]>([]);
+  const assignments = ref<Assignment[]>([]);
+  /** Why the last load failed; "" when it did not. */
+  const failure = ref("");
 
-  const save = (input: CourseInput) => {
-    const title = input.title.trim();
-    const url = input.url.trim();
-    if (!title || !isWebUrl(url) || !(input.minutes > 0)) return false;
-    const course: Course = {
-      ...input,
-      title,
-      url,
-      description: input.description.trim(),
-      id: input.id ?? `c-${Date.now()}`,
-    };
-    const index = courses.value.findIndex((item) => item.id === course.id);
-    if (index === -1) courses.value.push(course);
-    else courses.value[index] = course;
-    return true;
+  const run = async (work: () => Promise<unknown>): Promise<AuthResult> => {
+    try {
+      await work();
+      return { ok: true };
+    } catch (error) {
+      return fail(error);
+    }
   };
 
-  const assign = (input: AssignInput) => {
-    const reason = input.reason.trim();
-    const today = todayIso();
-    if (!reason || !input.courseIds.length || !input.traineeIds.length) return null;
-    if (!isTodayOrLater(input.dueOn, today)) return null;
-    const { create, skipped } = planAssignments(assignments.value, input.courseIds, input.traineeIds);
-    create.forEach((item, index) =>
-      assignments.value.push({
-        ...item,
-        id: `a-${Date.now()}-${index}`,
-        reason,
-        assignedOn: today,
-        dueOn: input.dueOn,
-        status: "notStarted",
-      }),
-    );
-    return { created: create.length, skipped };
+  const loadAssignments = async () => {
+    assignments.value = (await request<{ assignments: Assignment[] }>(`${api}/course-assignments`)).assignments;
   };
 
-  // Finished work is history, so only unfinished assignments can change.
-  const unfinished = (id: string) =>
-    assignments.value.find((item) => item.id === id && item.status !== "done");
-
-  const changeDue = (id: string, dueOn: string) => {
-    const item = unfinished(id);
-    if (!item || !isTodayOrLater(dueOn, todayIso())) return false;
-    item.dueOn = dueOn;
-    return true;
+  const load = async () => {
+    const result = await run(async () => {
+      courses.value = (await request<{ courses: Course[] }>(`${api}/courses`)).courses;
+      await loadAssignments();
+    });
+    failure.value = result.ok ? "" : result.code;
+    return result;
   };
 
-  const remove = (id: string) => {
-    if (unfinished(id))
-      assignments.value = assignments.value.filter((item) => item.id !== id);
+  const save = ({ id, ...body }: CourseInput) =>
+    run(async () => {
+      const { course } = await $fetch<{ course: Course }>(id ? `${api}/courses/${encodeURIComponent(id)}` : `${api}/courses`, {
+        method: id ? "PUT" : "POST",
+        body,
+      });
+      const index = courses.value.findIndex((item) => item.id === course.id);
+      if (index === -1) courses.value.push(course);
+      else courses.value[index] = course;
+    });
+
+  /** How many were given and how many the candidates already had, or why it failed. */
+  const assign = async (input: AssignInput): Promise<(AssignResult & { ok: true }) | Extract<AuthResult, { ok: false }>> => {
+    let counts: AssignResult = { created: 0, skipped: 0 };
+    const result = await run(async () => {
+      counts = await $fetch<AssignResult>(`${api}/course-assignments`, { method: "POST", body: input });
+      await loadAssignments();
+    });
+    return result.ok ? { ok: true, ...counts } : result;
   };
 
-  return { courses, assignments, save, assign, changeDue, remove };
+  const changeDue = (id: string, dueOn: string) =>
+    run(async () => {
+      await $fetch(`${api}/course-assignments/${encodeURIComponent(id)}`, { method: "PATCH", body: { dueOn } });
+      await loadAssignments();
+    });
+
+  const remove = (id: string) =>
+    run(async () => {
+      await $fetch(`${api}/course-assignments/${encodeURIComponent(id)}`, { method: "DELETE" });
+      await loadAssignments();
+    });
+
+  return { courses, assignments, failure, load, save, assign, changeDue, remove };
 });

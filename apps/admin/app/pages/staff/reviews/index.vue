@@ -53,13 +53,14 @@
       </label>
     </div>
 
-    <review-table :rows="rows" />
+    <p v-if="store.failure" class="sm-card p-5 text-sm text-danger" role="alert">
+      {{ t(authErrorKey(store.failure)) }}
+    </p>
+    <review-table v-else :rows="rows" />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { trainees } from "~/mocks/trainee.mock";
-
 const { t } = useI18n();
 const store = useReviewStore();
 
@@ -68,25 +69,7 @@ const state = ref<(typeof states)[number]>("needsReview");
 const cohort = ref("all");
 const search = ref("");
 
-const all = computed(() =>
-  store.attempts
-    .map((attempt) => {
-      const test = store.testOf(attempt.testId)!;
-      const trainee = trainees.find((x) => x.id === attempt.traineeId);
-      return {
-        id: attempt.id,
-        title: test.title,
-        kind: test.kind,
-        trainee: trainee?.name ?? attempt.traineeId,
-        cohort: trainee?.cohort ?? "",
-        attempt: attempt.attempt,
-        submittedOn: attempt.submittedOn,
-        state: attempt.state,
-        score: store.results(attempt.id).overall,
-      };
-    })
-    .sort((a, b) => b.submittedOn.localeCompare(a.submittedOn)),
-);
+const all = computed(() => store.rows.map((row) => ({ ...row, trainee: row.candidate })));
 
 const rows = computed(() => {
   const query = search.value.trim().toLowerCase();
@@ -100,7 +83,7 @@ const rows = computed(() => {
 
 const cohorts = computed(() => [
   { value: "all", label: t("common.all") },
-  ...[...new Set(trainees.map((x) => x.cohort))]
+  ...[...new Set(store.rows.map((x) => x.cohort).filter(Boolean))]
     .sort()
     .map((value) => ({ value, label: value })),
 ]);
@@ -132,7 +115,15 @@ const stats = computed(() => {
   ];
 });
 
-definePageMeta({ layout: "staff", crumbs: ["nav.reviewQueue"] });
+definePageMeta({
+  layout: "staff",
+  crumbs: ["nav.reviewQueue"],
+  middleware: async () => {
+    const redirect = useSignInRedirect();
+    await useReviewStore().load();
+    return redirect();
+  },
+});
 
 useSeoMeta({
   title: () => t("reviews.title"),
