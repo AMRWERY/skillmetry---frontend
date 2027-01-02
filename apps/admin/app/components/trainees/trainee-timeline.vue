@@ -18,7 +18,7 @@
           <time :datetime="event.date">{{
             formatDate(event.date, locale)
           }}</time>
-          · <bdi>{{ event.detail }}</bdi>
+          <template v-if="event.detail">· <bdi>{{ event.detail }}</bdi></template>
         </p>
       </li>
     </ol>

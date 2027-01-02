@@ -121,7 +121,7 @@ const events = computed<TimelineEvent[]>(() =>
     id: item.id,
     title: t(`dashboard.activity.${item.type}`, { name: item.name, title: item.title }),
     date: item.at.slice(0, 10),
-    detail: item.score === undefined ? item.name : t("profile.submission.score", { score: item.score }),
+    detail: item.score === undefined ? "" : t("profile.submission.score", { score: item.score }),
     tone: tones[item.type] ?? "neutral",
   })),
 );
