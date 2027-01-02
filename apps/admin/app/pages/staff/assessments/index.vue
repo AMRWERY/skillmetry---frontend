@@ -76,8 +76,11 @@ definePageMeta({
   layout: "staff",
   crumbs: ["nav.assessmentBuilder"],
   middleware: async () => {
+    const redirect = useSignInRedirect();
+    const assessments = useAssessmentStore();
     await useQuestionStore().load();
-    await useAssessmentStore().load();
+    await assessments.load();
+    return redirect();
   },
 });
 

@@ -207,7 +207,11 @@ definePageMeta({
   crumbs: ["nav.questionBank"],
   key: (route) => String(route.params.id),
   // Loaded before the page copies the question into its form.
-  middleware: () => useQuestionStore().load(),
+  middleware: async () => {
+    const redirect = useSignInRedirect();
+    await useQuestionStore().load();
+    return redirect();
+  },
 });
 
 useSeoMeta({

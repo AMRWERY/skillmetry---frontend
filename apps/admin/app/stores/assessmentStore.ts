@@ -11,6 +11,8 @@ export const useAssessmentStore = defineStore("assessment", () => {
   const docs = ref<AssessmentDoc[]>([]);
   /** Why the last load or change failed; "" when it did not. */
   const failure = ref("");
+  /** Editing is held back while a version is being published. */
+  const publishing = ref(false);
 
   const find = (id: string) => docs.value.find((doc) => doc.id === id);
   const copy = <V>(value: V) => JSON.parse(JSON.stringify(value)) as V;
@@ -21,11 +23,16 @@ export const useAssessmentStore = defineStore("assessment", () => {
   };
 
   const load = async () => {
-    // Anything still waiting to be saved would otherwise be overwritten.
-    await flush();
+    // Send what is still unsaved first, so the answer includes it.
+    await autosave.flush();
+    const mark = autosave.mark();
     try {
-      docs.value = (await request<{ assessments: AssessmentDoc[] }>(base)).assessments;
-      failure.value = "";
+      const { assessments } = await request<{ assessments: AssessmentDoc[] }>(base);
+      // What is on screen is newer than the answer for anything unsaved or typed meanwhile.
+      docs.value = assessments.map((doc) =>
+        autosave.has(doc.id) || autosave.changedSince(doc.id, mark) ? (find(doc.id) ?? doc) : doc,
+      );
+      if (!autosave.any()) failure.value = "";
     } catch (error) {
       await report(error);
     }
@@ -47,25 +54,20 @@ export const useAssessmentStore = defineStore("assessment", () => {
     }
   };
 
-  // Autosave runs on every keystroke: wait for a pause, and send one change at a time.
-  const pending = new Map<string, ReturnType<typeof setTimeout>>();
   const baselines = new Map<string, AssessmentContent>();
-  let queue: Promise<unknown> = Promise.resolve();
-
-  const push = (id: string) => {
-    clearTimeout(pending.get(id));
-    pending.delete(id);
-    const doc = find(id);
-    if (doc) {
-      const content = copy(latest(doc).content);
-      queue = queue.then(() => change(`/${id}`, "PUT", { content }));
-    }
-    return queue;
-  };
-  const flush = () => {
-    for (const id of [...pending.keys()]) void push(id);
-    return queue;
-  };
+  const autosave = createAutosave<AssessmentContent>(
+    (id) => {
+      const doc = find(id);
+      return doc && latest(doc).content;
+    },
+    async (id, content) => {
+      const saved = await change(`/${id}`, "PUT", { content });
+      // Published elsewhere: this text can no longer be saved, so stop trying.
+      if (!saved && failure.value === "LOCKED") autosave.discard(id);
+      return !!saved;
+    },
+    AUTOSAVE_DELAY,
+  );
 
   /** Published versions are immutable; only an unpublished latest version accepts content. */
   const saveContent = (id: string, content: AssessmentContent) => {
@@ -75,14 +77,14 @@ export const useAssessmentStore = defineStore("assessment", () => {
     if (JSON.stringify(next) === JSON.stringify(latest(doc).content)) return true;
     if (!baselines.has(id)) baselines.set(id, copy(latest(doc).content));
     latest(doc).content = next;
-    clearTimeout(pending.get(id));
-    pending.set(id, setTimeout(() => push(id), AUTOSAVE_DELAY));
+    autosave.touch(id);
     return true;
   };
 
   /** Saves what is waiting and logs one entry per editing session. */
   const endEdit = async (id: string) => {
-    if (pending.has(id)) await push(id);
+    await autosave.flush();
+    if (autosave.has(id)) return;
     const doc = find(id);
     const before = baselines.get(id);
     baselines.delete(id);
@@ -104,15 +106,19 @@ export const useAssessmentStore = defineStore("assessment", () => {
 
   const publish = async (id: string) => {
     const doc = find(id);
-    if (!doc || latest(doc).publishedOn) return false;
-    await endEdit(id);
-    await queue;
-    if (failure.value) return false;
-    const next = await change(`/${id}/publish`, "POST");
-    if (!next) return false;
-    replace(next);
-    log("published", next);
-    return true;
+    if (!doc || latest(doc).publishedOn || publishing.value) return false;
+    publishing.value = true;
+    try {
+      await endEdit(id);
+      if (autosave.has(id)) return false;
+      const next = await change(`/${id}/publish`, "POST");
+      if (!next) return false;
+      replace(next);
+      log("published", next);
+      return true;
+    } finally {
+      publishing.value = false;
+    }
   };
 
   const startDraft = async (id: string) => {
@@ -127,5 +133,5 @@ export const useAssessmentStore = defineStore("assessment", () => {
     if (next) docs.value = docs.value.map((doc) => ({ ...doc, isDefault: doc.id === id }));
   };
 
-  return { docs, failure, find, load, create, saveContent, publish, startDraft, endEdit, setDefault };
+  return { docs, failure, publishing, hasUnsaved: () => autosave.any(), flush: () => autosave.flush(), find, load, create, saveContent, publish, startDraft, endEdit, setDefault };
 });

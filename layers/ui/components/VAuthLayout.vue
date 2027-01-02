@@ -8,12 +8,13 @@
         aria-hidden="true"
       />
       <header class="relative flex items-center justify-between gap-2 p-4 sm:p-6">
-        <NuxtLinkLocale to="/" class="flex items-center gap-2 lg:invisible">
+        <nuxt-link-locale to="/" class="flex items-center gap-2 lg:invisible">
           <img src="/svg/skillmetry-mark-animated.svg" alt="" class="size-8" />
           <span class="text-sm font-bold">{{ t("app.name") }}</span>
-        </NuxtLinkLocale>
+        </nuxt-link-locale>
         <div class="flex gap-2">
           <VToggleLocale />
+          
           <VToggleTheme />
         </div>
       </header>

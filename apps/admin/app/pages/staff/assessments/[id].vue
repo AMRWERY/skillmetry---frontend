@@ -8,7 +8,7 @@
   <div v-else class="space-y-5">
     <page-heading :title="content.name || t('common.untitled')" :subtitle="t('assessments.builderSubtitle')">
       <button type="button" class="sm-btn sm-btn-secondary" @click="previewing = true">{{ t("common.preview") }}</button>
-      <button v-if="!locked" type="button" class="sm-btn sm-btn-primary" @click="publish">{{ t("common.publish") }}</button>
+      <button v-if="!locked" type="button" class="sm-btn sm-btn-primary" :disabled="store.publishing" @click="publish">{{ t("common.publish") }}</button>
       <button v-else-if="latest(doc).publishedOn" type="button" class="sm-btn sm-btn-primary" @click="startDraft">
         {{ t("versions.newDraft") }}
       </button>
@@ -21,7 +21,7 @@
     <issue-list :messages="issues.map((issue) => t(`assessments.issues.${issue}`))" />
 
     <div class="grid gap-5 lg:grid-cols-[1fr_20rem]">
-      <fieldset class="grid min-w-0 content-start gap-4" :disabled="locked">
+      <fieldset class="grid min-w-0 content-start gap-4" :disabled="locked || store.publishing">
         <div class="sm-card grid gap-3 p-4 sm:grid-cols-[1fr_9rem]">
           <label class="grid gap-1 text-xs font-semibold">
             {{ t("assessments.form.name") }}
@@ -29,7 +29,7 @@
           </label>
           <label class="grid gap-1 text-xs font-semibold">
             {{ t("assessments.form.timeLimit") }}
-            <input v-model.number="content.timeLimit" type="number" min="1" class="sm-input w-full" />
+            <input v-model.number="content.timeLimit" type="number" min="1" max="10000" class="sm-input w-full" />
             <span v-if="!isPositive(content.timeLimit)" class="text-danger" role="alert">{{ t("assessments.issues.timeLimit") }}</span>
           </label>
           <label class="flex items-center gap-2 text-xs font-semibold">
@@ -42,7 +42,7 @@
         </p>
         <section v-for="(section, index) in content.sections" :key="section.id" class="sm-card grid gap-3 p-4">
           <div class="flex flex-wrap items-center gap-2">
-            <input v-model="section.title" class="sm-input min-w-0 flex-1 font-bold" dir="auto" :aria-label="t('assessments.form.sectionTitle')" />
+            <input v-model="section.title" maxlength="100" class="sm-input min-w-0 flex-1 font-bold" dir="auto" :aria-label="t('assessments.form.sectionTitle')" />
             <reorder-buttons
               :index="index"
               :count="content.sections.length"
@@ -50,7 +50,7 @@
               @remove="content.sections.splice(index, 1)"
             />
           </div>
-          <textarea v-model="section.instructions" rows="2" dir="auto" class="sm-input" :placeholder="t('assessments.form.instructions')" :aria-label="t('assessments.form.instructions')" />
+          <textarea v-model="section.instructions" maxlength="1000" rows="2" dir="auto" class="sm-input" :placeholder="t('assessments.form.instructions')" :aria-label="t('assessments.form.instructions')" />
           <ol class="divide-y divide-border">
             <li v-for="(questionId, position) in section.questionIds" :key="questionId" class="flex flex-wrap items-center gap-2 py-2 text-xs">
               <span class="min-w-0 flex-1 basis-40 font-semibold" dir="auto">{{ questions.find(questionId)?.title ?? questionId }}</span>
@@ -170,14 +170,24 @@ const startDraft = async () => {
 
 onBeforeUnmount(() => void store.endEdit(id));
 
+// A refresh or closed tab skips unmounting: save now, and ask before losing anything.
+useEventListener("beforeunload", (event: BeforeUnloadEvent) => {
+  if (!store.hasUnsaved()) return;
+  void store.flush();
+  event.preventDefault();
+});
+
 definePageMeta({
   layout: "staff",
   crumbs: ["nav.assessmentBuilder"],
   key: (route) => route.path,
   // Loaded before the page copies the version into its form.
   middleware: async () => {
+    const redirect = useSignInRedirect();
+    const assessments = useAssessmentStore();
     await useQuestionStore().load();
-    await useAssessmentStore().load();
+    await assessments.load();
+    return redirect();
   },
 });
 

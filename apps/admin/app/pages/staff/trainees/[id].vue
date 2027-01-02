@@ -76,10 +76,12 @@ definePageMeta({
   // Runs before render, so the server and the browser agree on the breadcrumb.
   middleware: async (to) => {
     const store = useCandidateStore();
+    const redirect = useSignInRedirect();
     const result = await store.open(String(to.params.id));
     if (!result.ok && result.code === "NOT_FOUND")
       return abortNavigation(createError({ statusCode: 404, statusMessage: "Trainee not found" }));
     to.meta.crumbTitle = store.current?.name;
+    return redirect();
   },
 });
 

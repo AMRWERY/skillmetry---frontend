@@ -131,7 +131,11 @@ const copy = async (id: string) => {
 definePageMeta({
   layout: "staff",
   crumbs: ["nav.questionBank"],
-  middleware: () => useQuestionStore().load(),
+  middleware: async () => {
+    const redirect = useSignInRedirect();
+    await useQuestionStore().load();
+    return redirect();
+  },
 });
 
 useSeoMeta({
