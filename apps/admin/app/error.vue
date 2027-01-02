@@ -22,6 +22,7 @@ const leave = (path: string) => clearError({ redirect: localePath(path) });
 
 // This page replaces app.vue, so it sets the language and theme itself.
 useAppHead();
+
 useSeoMeta({
   title: () => t("errorPage.seoTitle"),
   ogTitle: () => t("errorPage.seoTitle"),
