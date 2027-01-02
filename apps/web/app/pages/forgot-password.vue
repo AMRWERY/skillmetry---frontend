@@ -13,7 +13,7 @@
       <p v-if="failure" class="rounded-xl bg-danger/15 p-3 text-xs" role="alert">
         {{ t(authErrorKey(failure)) }}
       </p>
-      <VEmailField v-model="email" :error="errors.email" />
+      <VEmailField v-model="email" :error="errors.email" placeholder="name@code95.com" />
       <VSubmitButton :loading="loading">{{ t("auth.forgot.submit") }}</VSubmitButton>
     </form>
 
@@ -33,7 +33,7 @@ const failure = ref("");
 const { handleSubmit, errors, defineField } = useForm<{ email: string }>({
   initialValues: { email: "" },
   validationSchema: {
-    email: (value: string) => isEmail(value ?? "") || t("auth.emailError"),
+    email: (value: string) => isWorkEmail(value ?? "") || t("auth.workEmailError"),
   },
 });
 const [email] = defineField("email");

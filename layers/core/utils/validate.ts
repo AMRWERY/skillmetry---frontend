@@ -16,6 +16,11 @@ export function isEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+/** Candidates register and sign in with their company address only. */
+export function isWorkEmail(value: string): boolean {
+  return isEmail(value) && value.toLowerCase().endsWith("@code95.com");
+}
+
 export function isPassword(value: string): boolean {
   return value.length >= 8;
 }

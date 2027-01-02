@@ -12,7 +12,7 @@
         type="email"
         autocomplete="username"
         class="sm-input min-h-12 pl-10"
-        placeholder="name@example.com"
+        :placeholder="placeholder"
         :aria-invalid="!!error"
       />
     </span>
@@ -23,7 +23,9 @@
 <script lang="ts" setup>
 const { t } = useI18n();
 
-defineProps<{ error?: string }>();
+withDefaults(defineProps<{ error?: string; placeholder?: string }>(), {
+  placeholder: "name@example.com",
+});
 
 const model = defineModel<string>({ required: true });
 </script>

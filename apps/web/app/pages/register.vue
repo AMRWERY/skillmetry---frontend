@@ -22,7 +22,7 @@
         />
         <span v-if="errors.name" class="text-danger" role="alert">{{ errors.name }}</span>
       </label>
-      <VEmailField v-model="email" :error="errors.email" />
+      <VEmailField v-model="email" :error="errors.email" placeholder="name@code95.com" />
       <VPasswordField
         v-model="password"
         :label="t('auth.password')"
@@ -64,7 +64,7 @@ const { handleSubmit, errors, defineField, values, setFieldError } = useForm<{
   initialValues: { name: "", email: "", password: "", confirm: "" },
   validationSchema: {
     name: (value: string) => isValidName(value ?? "") || t("profile.nameError"),
-    email: (value: string) => isEmail(value ?? "") || t("auth.emailError"),
+    email: (value: string) => isWorkEmail(value ?? "") || t("auth.workEmailError"),
     password: (value: string) => isPassword(value ?? "") || t("auth.passwordError"),
     confirm: (value: string) => value === values.password || t("auth.confirmError"),
   },

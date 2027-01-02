@@ -10,7 +10,7 @@
       <p v-if="failure" class="rounded-xl bg-danger/15 p-3 text-xs" role="alert">
         {{ t(authErrorKey(failure)) }}
       </p>
-      <VEmailField v-model="email" :error="errors.email" />
+      <VEmailField v-model="email" :error="errors.email" placeholder="name@code95.com" />
       <div class="grid gap-2">
         <VPasswordField
           v-model="password"
@@ -48,7 +48,7 @@ const failure = ref("");
 const { handleSubmit, errors, defineField } = useForm<{ email: string; password: string }>({
   initialValues: { email: "", password: "" },
   validationSchema: {
-    email: (value: string) => isEmail(value ?? "") || t("auth.emailError"),
+    email: (value: string) => isWorkEmail(value ?? "") || t("auth.workEmailError"),
     password: (value: string) => isPassword(value ?? "") || t("auth.passwordError"),
   },
 });

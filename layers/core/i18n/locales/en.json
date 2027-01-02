@@ -95,6 +95,7 @@
     "confirmPassword": "Confirm password",
     "showPassword": "Show password",
     "emailError": "Enter a valid email address.",
+    "workEmailError": "Use your company email, ending with @code95.com.",
     "passwordError": "Use at least 8 characters.",
     "confirmError": "The passwords do not match.",
     "back": "Back to sign in",
